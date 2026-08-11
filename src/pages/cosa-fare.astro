@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { whatsappUrl } from '../data/site.js';
+const alternatePaths = { it: '/cosa-fare/', en: '/en/val-di-sole/', de: '/de/val-di-sole/' };
 ---
-<BaseLayout title="Vivi la Val di Sole | Escursioni, bici, rafting e sci" description="Vivi la Val di Sole da Dimaro Folgarida: escursioni, bici, rafting sul Noce, arrampicata, sapori del Trentino, sci e inverno.">
+<BaseLayout title="Cosa fare in Val di Sole | Escursioni, bici, rafting e sci" description="Vivi la Val di Sole da Dimaro Folgarida: escursioni, bici, rafting sul Noce, arrampicata, sapori del Trentino, sci e inverno." {alternatePaths}>
   <header class="page-hero experience-hero">
     <span class="kicker">La tua esperienza in Trentino</span>
     <h1 class="page-title">Vivi la Val di Sole</h1>

@@ -1,4 +1,5 @@
 export const prerender = true;
+
 export function GET() {
   const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true';
   const body = indexable

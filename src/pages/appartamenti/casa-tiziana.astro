@@ -2,9 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import FeatureStrip from '../../components/FeatureStrip.astro';
-import { site, whatsappUrl } from '../../data/site.js';
+import { site, whatsappUrl, vacationRentalSchema } from '../../data/site.js';
 const title = 'Casa Tiziana | Appartamento vacanze a Dimaro, Val di Sole';
-const description = 'Casa Tiziana è un appartamento vacanze a Carciato, Dimaro Folgarida, in Val di Sole: fino a 6 ospiti, parcheggio privato, animali ammessi e deposito bici e sci.';
+const description = 'Casa Tiziana è un appartamento vacanze a Carciato, Dimaro Folgarida, in Val di Sole: fino a 5 ospiti, parcheggio privato, animali ammessi e deposito bici e sci.';
+const alternatePaths = { it: '/appartamenti/casa-tiziana/', en: '/en/casa-tiziana/', de: '/de/casa-tiziana/' };
+const schema = vacationRentalSchema('https://www.appartamentitiziana.it/appartamenti/casa-tiziana/', description);
 const apartmentPhotos = [
   ['Esterno1', 'Esterno di Casa Tiziana a Carciato'],
   ['Esterno2', 'Esterno di Casa Tiziana a Carciato'],
@@ -23,7 +25,7 @@ const apartmentPhotos = [
   ['Paese', 'Carciato e il paesaggio della Val di Sole'],
 ];
 ---
-<BaseLayout {title} {description} image="/photos/Carciato/webp/Esterno1-1520.webp">
+<BaseLayout {title} {description} image="/photos/Carciato/webp/Esterno1-1520.webp" {alternatePaths} {schema}>
   <header class="page-hero casa-tiziana-hero"><span class="kicker">Appartamento vacanze a Dimaro</span><h1 class="page-title">Casa Tiziana. Sai cosa trovi, ancora prima di arrivare</h1><p class="page-lede">Un appartamento tutto per te. Spazi ampi, cucina attrezzata, parcheggio privato sotto casa e una posizione comoda per vivere tutta la Val di Sole.</p></header>
   <section class="section" style="padding-top:0"><FeatureStrip /><div style="height:34px"></div><PhotoGrid photos={apartmentPhotos} basePath="/photos/Carciato/webp" featureFirst={false} /></section>
   <section class="section cream"><div class="two-col"><div class="prose"><span class="kicker">Dentro casa</span><h2 style="font-size:3rem;letter-spacing:-.05em">Pensata per viverci, non solo per dormirci</h2><p>Casa Tiziana è tutta per te. La cucina è attrezzata per cucinare davvero, il soggiorno ha spazio per stare comodi insieme e c’è posto per bici, sci e attrezzatura senza invadere le camere.

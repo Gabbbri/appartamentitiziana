@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, whatsappUrl } from '../data/site.js';
+const alternatePaths = { it: '/contatti/', en: '/en/contacts/', de: '/de/contacts/' };
 ---
-<BaseLayout title="Contatti | Appartamenti Tiziana, Dimaro Val di Sole" description="Contatta direttamente Appartamenti Tiziana a Carciato, Dimaro Folgarida, Val di Sole. WhatsApp, telefono, email e indicazioni stradali.">
+<BaseLayout title="Contatti | Appartamenti Tiziana, Dimaro Val di Sole" description="Contatta direttamente Appartamenti Tiziana a Carciato, Dimaro Folgarida, Val di Sole. WhatsApp, telefono, email e indicazioni stradali." {alternatePaths}>
   <header class="page-hero contact-hero">
     <span class="kicker">Contatto diretto</span>
     <h1 class="page-title">Niente centralino. Ti rispondiamo noi!</h1>

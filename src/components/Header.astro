@@ -1,10 +1,10 @@
 ---
-const { lang = 'it' } = Astro.props;
+const { lang = 'it', alternatePaths = { it: '/', en: '/en/', de: '/de/' } } = Astro.props;
 const base = lang === 'it' ? '' : `/${lang}`;
 const labels = lang === 'de'
-  ? { home:'Home', apartments:'Casa Tiziana', live:'Val di Sole', availability:'Verfügbarkeit', contact:'Kontakt' }
+  ? { home:'Home', apartments:'Casa Tiziana', live:'Val di Sole erleben', availability:'Verfügbarkeit', contact:'Kontakt' }
   : lang === 'en'
-    ? { home:'Home', apartments:'Casa Tiziana', live:'Val di Sole', availability:'Availability', contact:'Contact' }
+    ? { home:'Home', apartments:'Casa Tiziana', live:'Experience Val di Sole', availability:'Availability', contact:'Contacts' }
     : { home:'Home', apartments:'Casa Tiziana', live:'Vivi la Val di Sole', availability:'Disponibilità', contact:'Contatti' };
 
 const menuRoutes = lang === 'it'
@@ -15,12 +15,12 @@ const menuRoutes = lang === 'it'
     ]
   : [
       [`${base}/`, labels.home],
-      [`${base}/#casa`, labels.apartments],
-      [`${base}/#esperienze`, labels.live],
+      [`${base}/casa-tiziana/`, labels.apartments],
+      [`${base}/val-di-sole/`, labels.live],
     ];
 
-const availabilityHref = lang === 'it' ? '/disponibilita/' : `${base}/#availability`;
-const contactHref = lang === 'it' ? '/contatti/' : `${base}/#contatti`;
+const availabilityHref = lang === 'it' ? '/disponibilita/' : `${base}/availability/`;
+const contactHref = lang === 'it' ? '/contatti/' : `${base}/contacts/`;
 ---
 <header class="site-header">
   <a class="brand" href={`${base}/`} aria-label="Appartamenti Tiziana, home">
@@ -36,15 +36,15 @@ const contactHref = lang === 'it' ? '/contatti/' : `${base}/#contatti`;
     </span>
   </a>
 
-  <nav class="desktop-nav" aria-label="Navigazione principale">
+  <nav class="desktop-nav" aria-label={lang === 'de' ? 'Hauptnavigation' : lang === 'en' ? 'Main navigation' : 'Navigazione principale'}>
     {menuRoutes.map(([href,label]) => <a href={href}>{label}</a>)}
   </nav>
 
   <div class="header-actions">
-    <div class="language language-always" aria-label="Lingua">
-      <a class:list={[lang === 'it' && 'active']} href="/">IT</a>
-      <a class:list={[lang === 'en' && 'active']} href="/en/">EN</a>
-      <a class:list={[lang === 'de' && 'active']} href="/de/">DE</a>
+    <div class="language language-always" aria-label={lang === 'de' ? 'Sprache' : lang === 'en' ? 'Language' : 'Lingua'}>
+      <a class:list={[lang === 'it' && 'active']} href={alternatePaths.it ?? '/'}>IT</a>
+      <a class:list={[lang === 'en' && 'active']} href={alternatePaths.en ?? '/en/'}>EN</a>
+      <a class:list={[lang === 'de' && 'active']} href={alternatePaths.de ?? '/de/'}>DE</a>
     </div>
 
     <a class="header-quick availability-quick" href={availabilityHref}>
@@ -58,7 +58,7 @@ const contactHref = lang === 'it' ? '/contatti/' : `${base}/#contatti`;
     </a>
 
     <details class="mobile-menu">
-      <summary aria-label="Apri il menu"><span></span><span></span><span></span></summary>
+      <summary aria-label={lang === 'de' ? 'Menü öffnen' : lang === 'en' ? 'Open menu' : 'Apri il menu'}><span></span><span></span><span></span></summary>
       <div class="mobile-menu-panel">
         {menuRoutes.map(([href,label]) => <a href={href}>{label}</a>)}
       </div>

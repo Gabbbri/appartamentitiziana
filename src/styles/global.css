@@ -410,3 +410,15 @@ button, input { font: inherit; }
   .experience-copy { padding:24px; }
   .experience-copy h2 { font-size:2.65rem; }
 }
+
+/* ===== Definitive footer: simple, readable, clickable contacts ===== */
+.footer-contact > a {
+  display: block;
+  padding: 3px 0;
+  font-weight: 700;
+  color: white;
+  overflow-wrap: anywhere;
+}
+.footer-contact > a:hover {
+  color: var(--lime);
+}

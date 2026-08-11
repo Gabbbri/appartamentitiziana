@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { whatsappUrl } from '../data/site.js';
+const alternatePaths = { it: '/disponibilita/', en: '/en/availability/', de: '/de/availability/' };
 ---
-<BaseLayout title="Disponibilità Casa Tiziana | Appartamenti Tiziana" description="Controlla le date per Casa Tiziana a Dimaro, Val di Sole, e chiedi direttamente disponibilità e prezzo per il tuo soggiorno.">
+<BaseLayout title="Disponibilità Casa Tiziana | Appartamenti Tiziana" description="Controlla le date per Casa Tiziana a Dimaro, Val di Sole, e chiedi direttamente disponibilità e prezzo per il tuo soggiorno." {alternatePaths}>
   <header class="page-hero availability-hero">
     <span class="kicker">Casa Tiziana · Val di Sole</span>
     <h1 class="page-title">Trova le date giuste per il tuo soggiorno</h1>

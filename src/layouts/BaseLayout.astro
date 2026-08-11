@@ -8,42 +8,81 @@ const {
   title,
   description,
   canonicalPath = Astro.url.pathname,
-  image = '/photos/house-1520.webp',
+  image = '/photos/Carciato/webp/Esterno1-1520.webp',
   lang = 'it',
   schema,
+  alternatePaths = { it: '/', en: '/en/', de: '/de/' },
+  noindex = false,
 } = Astro.props;
 
-const canonical = new URL(canonicalPath, Astro.site ?? 'https://www.appartamentitiziana.it');
-const imageUrl = new URL(image, Astro.site ?? canonical);
-const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true';
+const baseUrl = Astro.site ?? new URL('https://www.appartamentitiziana.it');
+const canonical = new URL(canonicalPath, baseUrl);
+const imageUrl = new URL(image, baseUrl);
+const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true' && !noindex;
+
+const commonSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://www.appartamentitiziana.it/#website',
+    url: 'https://www.appartamentitiziana.it/',
+    name: site.name,
+    inLanguage: ['it', 'en', 'de'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': 'https://www.appartamentitiziana.it/#organization',
+    name: site.name,
+    url: 'https://www.appartamentitiziana.it/',
+    email: site.email,
+    telephone: site.phoneHref,
+  },
+];
+const schemas = schema ? [...commonSchema, ...(Array.isArray(schema) ? schema : [schema])] : commonSchema;
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="robots" content={indexable ? 'index,follow,max-image-preview:large' : 'noindex,nofollow'} />
+    <meta name="robots" content={indexable ? 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' : 'noindex,nofollow'} />
+    <meta name="googlebot" content={indexable ? 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' : 'noindex,nofollow'} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta name="theme-color" content="#173d35" />
+
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content={lang === 'it' ? 'it_IT' : lang === 'de' ? 'de_DE' : 'en_GB'} />
+    {['it_IT', 'en_GB', 'de_DE'].filter((locale) => locale !== (lang === 'it' ? 'it_IT' : lang === 'de' ? 'de_DE' : 'en_GB')).map((locale) => <meta property="og:locale:alternate" content={locale} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content="Casa Tiziana a Carciato, Dimaro Folgarida, Val di Sole" />
+
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="alternate" hreflang="it" href="https://www.appartamentitiziana.it/" />
-    <link rel="alternate" hreflang="en" href="https://www.appartamentitiziana.it/en/" />
-    <link rel="alternate" hreflang="de" href="https://www.appartamentitiziana.it/de/" />
-    <link rel="alternate" hreflang="x-default" href="https://www.appartamentitiziana.it/" />
-    <meta name="theme-color" content="#173d35" />
-    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    {Object.entries(alternatePaths).map(([code, path]) => (
+      <link rel="alternate" hreflang={code} href={new URL(path, baseUrl)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(alternatePaths.it ?? '/', baseUrl)} />
+
+    {schemas.map((entry) => <script type="application/ld+json" set:html={JSON.stringify(entry)} />)}
   </head>
   <body>
-    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
-    <Header lang={lang} />
+    <a class="skip-link" href="#contenuto">{lang === 'de' ? 'Zum Inhalt' : lang === 'en' ? 'Skip to content' : 'Vai al contenuto'}</a>
+    <Header lang={lang} alternatePaths={alternatePaths} />
     <main id="contenuto">
       <slot />
     </main>

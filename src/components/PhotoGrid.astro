@@ -1,7 +1,5 @@
 ---
-import { photos as defaultPhotos } from '../data/site.js';
-
-const { photos = defaultPhotos, basePath = '/photos', featureFirst = true } = Astro.props;
+const { photos = [], basePath = '/photos/Carciato/webp', featureFirst = true } = Astro.props;
 ---
 <div class="photo-grid">
   {photos.map(([id, alt], index) => (
@@ -12,7 +10,7 @@ const { photos = defaultPhotos, basePath = '/photos', featureFirst = true } = As
           sizes={featureFirst && index === 0 ? '(max-width: 900px) 100vw, 66vw' : '(max-width: 900px) 50vw, 33vw'}
           type="image/webp"
         />
-        <img src={`${basePath}/${id}-760.webp`} alt={alt} loading={index < 2 ? 'eager' : 'lazy'} width="760" height="665" />
+        <img src={`${basePath}/${id}-760.webp`} alt={alt} loading={index < 2 ? 'eager' : 'lazy'} width="760" height="665" decoding="async" />
       </picture>
     </figure>
   ))}

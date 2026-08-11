@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { whatsappUrl } from '../../data/site.js';
+const alternatePaths = { it: '/cosa-fare/', en: '/en/val-di-sole/', de: '/de/val-di-sole/' };
+---
+<BaseLayout lang="en" title="Things to do in Val di Sole | Hiking, biking, rafting and skiing" description="Experience Val di Sole from Dimaro Folgarida: hiking, biking, rafting on the Noce, climbing, Trentino food, skiing and winter activities." {alternatePaths} canonicalPath="/en/val-di-sole/">
+  <header class="page-hero experience-hero">
+    <span class="kicker">Your experience in Trentino</span>
+    <h1 class="page-title">Experience Val di Sole</h1>
+    <p class="page-lede">From Casa Tiziana you have the whole Val di Sole within easy reach: hiking, biking, rafting, climbing and, in winter, days on the snow. And when you want to take things more slowly, there are alpine dairies, mountain huts and Trentino flavours.</p>
+  </header>
+
+  <section class="experience-grid section">
+    <article class="experience-card" id="hiking">
+      <img src="/photos/attivita-trekking.webp" alt="Hiking in the Dolomites in Trentino" loading="eager" />
+      <div class="experience-copy">
+        <span>01</span><h2>Hiking</h2>
+        <p>From the easiest paths to higher-altitude hikes, you can decide every day how far you want to go. Woods, lakes, mountain huts and wide-open views are always close to Dimaro.</p>
+      </div>
+    </article>
+
+    <article class="experience-card" id="bike">
+      <img src="/photos/attivita-bike.webp" alt="Mountain biking in the Italian Alps" loading="lazy" />
+      <div class="experience-copy">
+        <span>02</span><h2>Bike rides</h2>
+        <p>You can follow the cycle path along the valley floor with the family or look for something more technical on the MTB trails. Daolasa is one of the main reference points in the area if you come here to ride.</p>
+      </div>
+    </article>
+
+    <article class="experience-card" id="rafting">
+      <img src="/photos/attivita-rafting.webp" alt="Rafting on an alpine river" loading="lazy" />
+      <div class="experience-copy">
+        <span>03</span><h2>Rafting</h2>
+        <p>The Noce runs through the valley and is one of its symbols. You can choose calmer or more intense descents, with options suitable for families and groups trying rafting for the first time.</p>
+      </div>
+    </article>
+
+    <article class="experience-card" id="via-ferrata">
+      <img src="/photos/attivita-ferrata.webp" alt="Climbing and via ferrata in the Dolomites in Trentino" loading="lazy" />
+      <div class="experience-copy">
+        <span>04</span><h2>Climbing and via ferrata</h2>
+        <p>If you want to experience the mountains from a different perspective, you will find crags and equipped routes for different levels and experience, always surrounded by the Dolomites.</p>
+      </div>
+    </article>
+
+    <article class="experience-card" id="food">
+      <img src="/photos/attivita-sapori.webp" alt="Mountain food and local products in Trentino" loading="lazy" />
+      <div class="experience-copy">
+        <span>05</span><h2>Mountain flavours</h2>
+        <p>Alpine dairies, mountain huts, cheeses, cured meats and traditional dishes are as much a part of the holiday as the trails. Ask us for our recommendations to find out where it is really worth stopping.</p>
+      </div>
+    </article>
+
+    <article class="experience-card" id="winter">
+      <img src="/photos/attivita-inverno.webp" alt="Skiers on the slopes in the Dolomites" loading="lazy" />
+      <div class="experience-copy">
+        <span>06</span><h2>Skiing and winter</h2>
+        <p>From Dimaro you can quickly reach Folgarida-Marilleva and from there the large ski area connected with Madonna di Campiglio and Pinzolo. 156 km for skiing, snowboarding or simply a day on the snow.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="section experience-contact">
+    <div class="cta-panel">
+      <div><span class="kicker">Local tips</span><h2>Not sure where to start?</h2></div>
+      <div class="cta-actions">
+        <p>Tell us what you imagine for your stay. We will be able to suggest activities, places and ideas to make the most of your days in Val di Sole.</p>
+        <a class="pill-button dark" href={whatsappUrl('Hi! I would like some advice on what to do during my stay in Val di Sole.')}>Message us on WhatsApp →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

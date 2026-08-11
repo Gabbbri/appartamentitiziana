@@ -13,25 +13,9 @@ const homePhotos = [
   ['CameraMatrim1', 'Camera matrimoniale di Casa Tiziana'],
   ['CameraCastello1', 'Camera con letto a castello di Casa Tiziana'],
 ];
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'VacationRental',
-  name: 'Casa Tiziana',
-  url: 'https://www.appartamentitiziana.it/appartamenti/casa-tiziana/',
-  telephone: site.phoneHref,
-  email: site.email,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Via Blanchette',
-    addressLocality: 'Dimaro Folgarida',
-    addressRegion: 'TN',
-    postalCode: '38027',
-    addressCountry: 'IT',
-  },
-  geo: { '@type': 'GeoCoordinates', latitude: site.coordinates.lat, longitude: site.coordinates.lng },
-};
+const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
 ---
-<BaseLayout {title} {description} {schema}>
+<BaseLayout {title} {description} {alternatePaths} image="/photos/Carciato/webp/Esterno1-1520.webp">
   <section class="hero">
     <div class="hero-card">
       <picture>

@@ -1,0 +1,17 @@
+{
+  "name": "Appartamenti Tiziana",
+  "short_name": "App. Tiziana",
+  "description": "Casa Tiziana a Carciato, Dimaro Folgarida, Val di Sole",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#173d35",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

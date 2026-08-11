@@ -1,7 +1,120 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { whatsappUrl } from '../../data/site.js';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import FeatureStrip from '../../components/FeatureStrip.astro';
+import { site, whatsappUrl } from '../../data/site.js';
+
+const title = 'Appartamenti Tiziana | Holiday apartment in Dimaro, Val di Sole';
+const description = 'Casa Tiziana in Carciato, Dimaro Folgarida, Val di Sole, Trentino. Holiday apartment for 5 guests with private parking, pets welcome and direct contact.';
+const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
+const homePhotos = [
+  ['Esterno2', 'Exterior of Casa Tiziana in Carciato'],
+  ['Soggiorno1', 'Living room at Casa Tiziana'],
+  ['Cucina1', 'Fully equipped kitchen at Casa Tiziana'],
+  ['CameraMatrim1', 'Double bedroom at Casa Tiziana'],
+  ['CameraCastello1', 'Bedroom with bunk beds at Casa Tiziana'],
+];
 ---
-<BaseLayout lang="en" title="Appartamenti Tiziana | Holiday apartment in Val di Sole" description="Casa Tiziana is a holiday apartment in Carciato, Dimaro Folgarida, Val di Sole. Private parking, pet friendly and direct contact." canonicalPath="/en/">
-  <section class="hero"><div class="hero-card"><img src="/photos/village-1520.webp" alt="Carciato and Val di Sole" width="1520" height="1330" /><div class="hero-copy"><span class="kicker">Carciato · Dimaro Folgarida</span><h1>Your place in <em>Val di Sole.</em></h1><p class="hero-lede">A real apartment in a quiet corner of the valley, made for days outside: hiking, bikes, rafting and snow.</p><div class="hero-actions"><a class="pill-button" href={whatsappUrl('Hi! I would like some information about Casa Tiziana.')}>Ask about your dates →</a></div></div></div></section><section class="section" id="casa"><div class="section-head"><div><span class="kicker">Casa Tiziana</span><h2>Simple, spacious, local.</h2></div><p>We are building the full English version alongside the Italian site. The final structure will have dedicated, crawlable URLs rather than a JavaScript language switcher.</p></div></section>
+<BaseLayout lang="en" {title} {description} {alternatePaths} image="/photos/Carciato/webp/Esterno1-1520.webp" canonicalPath="/en/">
+  <section class="hero">
+    <div class="hero-card">
+      <picture>
+        <source srcset="/photos/Carciato/webp/Esterno1-760.webp 760w, /photos/Carciato/webp/Esterno1-1520.webp 1520w" sizes="100vw" type="image/webp" />
+        <img src="/photos/Carciato/webp/Esterno1-1520.webp" alt="Exterior of Casa Tiziana in Carciato" width="1520" height="1330" fetchpriority="high" />
+      </picture>
+      <div class="hero-copy">
+        <span class="kicker">Carciato · Dimaro Folgarida · Trentino</span>
+        <h1>Your home in <em>Val di Sole</em></h1>
+        <p class="hero-lede">Casa Tiziana is in Carciato, in a quiet corner of Dimaro Folgarida. From here you are close to the centre and have the whole Val di Sole ahead of you: hiking, biking, rafting and skiing.</p>
+        <div class="hero-actions">
+          <a class="pill-button" href="/en/casa-tiziana/">Discover Casa Tiziana →</a>
+          <a class="pill-button ghost" href="/en/availability/">Check availability</a>
+        </div>
+      </div>
+      <div class="hero-place">
+        <strong>VAL DI SOLE</strong>
+        <span>Trentino · Italy</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="place-strip" aria-label="Location">
+    <span>CARCIATO</span><i>→</i><span>DIMARO FOLGARIDA</span><i>→</i><span>VAL DI SOLE</span><i>→</i><span>TRENTINO</span>
+  </section>
+
+  <section class="section" id="casa">
+    <div class="section-head">
+      <div><span class="kicker">01 · Casa Tiziana</span><h2>A comfortable, spacious home all to yourself</h2></div>
+      <div>
+        <p>Casa Tiziana is in Carciato, in a quiet and peaceful corner of Dimaro, but just a short walk from the centre. From here you can move easily around the whole valley. You will have private parking right below the house, space for bikes and equipment and a spacious apartment to come back to at the end of the day.</p>
+        <a class="text-link" href="/en/casa-tiziana/">See the rooms, facilities and photos →</a>
+      </div>
+    </div>
+    <FeatureStrip lang="en" />
+    <div style="height: 34px"></div>
+    <PhotoGrid photos={homePhotos} basePath="/photos/Carciato/webp" />
+  </section>
+
+  <section class="section forest" id="esperienze">
+    <div class="section-head">
+      <div><span class="kicker">02 · Val di Sole</span><h2>Experience Val di Sole in every season</h2></div>
+      <div><p>You can shape your holiday exactly as you like. In summer you can walk among lakes and mountain huts, ride the trails and go rafting on the Noce river. In winter, Folgarida-Marilleva and the Madonna di Campiglio ski area are only a few minutes away. And when you want to slow down, there are villages, alpine dairies, thermal baths and, above all, great food.</p></div>
+    </div>
+
+    <div class="activity-teasers">
+      <a class="activity-teaser" href="/en/val-di-sole/#hiking">
+        <img src="/photos/attivita-trekking.webp" alt="Hiking in the Dolomites in Trentino" loading="lazy" />
+        <div><span>Summer</span><h3>Hiking</h3><p>From the easiest walks to full days at altitude among lakes, woods and mountain huts.</p><b>Discover →</b></div>
+      </a>
+      <a class="activity-teaser" href="/en/val-di-sole/#rafting">
+        <img src="/photos/attivita-rafting.webp" alt="Rafting on a mountain river" loading="lazy" />
+        <div><span>Noce river</span><h3>Rafting</h3><p>Rapids, water and one of the most characteristic experiences in Val di Sole.</p><b>Discover →</b></div>
+      </a>
+      <a class="activity-teaser" href="/en/val-di-sole/#bike">
+        <img src="/photos/attivita-bike.webp" alt="Mountain biking in the Italian Alps" loading="lazy" />
+        <div><span>Bike</span><h3>Bike and MTB</h3><p>A cycle path for the whole family, trails and single tracks if you are looking for something more dynamic.</p><b>Discover →</b></div>
+      </a>
+      <a class="activity-teaser" href="/en/val-di-sole/#winter">
+        <img src="/photos/attivita-inverno.webp" alt="Skiers on the slopes in the Dolomites" loading="lazy" />
+        <div><span>Winter</span><h3>Ski and snow</h3><p>156 km of ski-in/ski-out connected slopes between Folgarida-Marilleva, Madonna di Campiglio and Pinzolo.</p><b>Discover →</b></div>
+      </a>
+    </div>
+    <a class="text-link bright-link" href="/en/val-di-sole/">Discover Val di Sole →</a>
+  </section>
+
+  <section class="section cream">
+    <div class="section-head">
+      <div><span class="kicker">03 · Google reviews</span><h2>What our guests think</h2></div>
+      <p>A clean and comfortable home, of course. But above all, you will find someone you can ask: for a recommendation, a place to eat, a hike or simply some help planning your day.</p>
+    </div>
+    <div class="reviews-grid">
+      <article class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>“Very spacious accommodation, spotlessly clean and equipped with everything you need. The location is ideal if you are looking for peace and quiet, surrounded by the beautiful nature of Val di Sole. The owner was extremely kind, helpful and attentive to every need.”</blockquote>
+        <cite>Mihaela · Google</cite>
+      </article>
+      <article class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>“Fantastic nature, apartment was clean and the owners were very helpful and kind. Highly recommend!”</blockquote>
+        <cite>Utku · Google</cite>
+      </article>
+      <article class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>“Fantastic stay. Clean apartment. The owners were extremely kind and very helpful.”</blockquote>
+        <cite>Federico · Google</cite>
+      </article>
+    </div>
+    <p class="review-note">The reviews have been translated from the original text.</p>
+  </section>
+
+  <section class="section" id="contatto">
+    <div class="cta-panel">
+      <div><span class="kicker">Direct contact</span><h2>Do you already know when you would like to come?</h2></div>
+      <div class="cta-actions">
+        <p>Send us your dates and the number of guests to find out straight away if Casa Tiziana is available.</p>
+        <a class="pill-button dark" href={whatsappUrl('Hi! I would like to know if Casa Tiziana is available for my dates.')}>Message us on WhatsApp →</a>
+        <a class="pill-button ghost" href={`tel:${site.phoneHref}`}>Call {site.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -2,10 +2,11 @@
 import { site, whatsappUrl } from '../data/site.js';
 const { lang = 'it' } = Astro.props;
 const text = lang === 'de'
-  ? { line: 'Dein Urlaub in Val di Sole beginnt hier.', contact: 'Direkter Kontakt' }
+  ? { line: 'Dein Urlaub im Val di Sole beginnt hier', contact: 'Direkter Kontakt', call: 'Telefon', directions: 'Anfahrt' }
   : lang === 'en'
-    ? { line: 'Your stay in Val di Sole starts here.', contact: 'Contact us directly' }
-    : { line: 'La tua vacanza in Val di Sole comincia da qui', contact: 'Contatto diretto' };
+    ? { line: 'Your holiday in Val di Sole starts here', contact: 'Direct contact', call: 'Call', directions: 'Directions' }
+    : { line: 'La tua vacanza in Val di Sole comincia da qui', contact: 'Contatto diretto', call: 'Chiama', directions: 'Indicazioni' };
+const whatsappMessage = lang === 'de' ? 'Hallo! Ich hätte gerne Informationen über Casa Tiziana.' : lang === 'en' ? 'Hi! I would like some information about Casa Tiziana.' : 'Ciao! Vorrei informazioni su Casa Tiziana.';
 ---
 <footer class="site-footer">
   <div>
@@ -14,10 +15,10 @@ const text = lang === 'de'
   </div>
   <div class="footer-contact">
     <p>{text.contact}</p>
-    <a class="footer-action" href={whatsappUrl()}>WhatsApp <span>→</span><strong>{site.phoneDisplay}</strong></a>
-    <a class="footer-action" href={`tel:${site.phoneHref}`}>Chiama <span>→</span><strong>{site.phoneDisplay}</strong></a>
-    <a class="footer-action" href={`mailto:${site.email}`}>Email <span>→</span><strong>{site.email}</strong></a>
-    <a class="footer-action" href={site.maps} target="_blank" rel="noreferrer">Indicazioni <span>→</span><strong>{site.addressShort}</strong></a>
+    <a href={whatsappUrl(whatsappMessage)}>WhatsApp · {site.phoneDisplay}</a>
+    <a href={`tel:${site.phoneHref}`}>{text.call} · {site.phoneDisplay}</a>
+    <a href={`mailto:${site.email}`}>Email · {site.email}</a>
+    <a href={site.maps} target="_blank" rel="noreferrer">{text.directions} · {site.addressShort}</a>
   </div>
   <div class="footer-bottom">
     <span>© {new Date().getFullYear()} Appartamenti Tiziana</span>
