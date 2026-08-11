@@ -4,8 +4,15 @@ import PhotoGrid from '../components/PhotoGrid.astro';
 import FeatureStrip from '../components/FeatureStrip.astro';
 import { site, whatsappUrl } from '../data/site.js';
 
-const title = 'Appartamenti Tiziana | Casa vacanze a Dimaro in Val di Sole';
-const description = 'Casa Tiziana: appartamento vacanze a Carciato, Dimaro Folgarida, nel cuore della Val di Sole. Parcheggio privato, animali ammessi e contatto diretto.';
+const title = 'Appartamenti Tiziana | Casa vacanze a Dimaro, Val di Sole';
+const description = 'Casa Tiziana a Carciato, Dimaro Folgarida, in Val di Sole, Trentino. Appartamento vacanze per 5 ospiti con parcheggio privato, animali benvenuti e contatto diretto.';
+const homePhotos = [
+  ['Esterno2', 'Esterno di Casa Tiziana a Carciato'],
+  ['Soggiorno1', 'Soggiorno di Casa Tiziana'],
+  ['Cucina1', 'Cucina attrezzata di Casa Tiziana'],
+  ['CameraMatrim1', 'Camera matrimoniale di Casa Tiziana'],
+  ['CameraCastello1', 'Camera con letto a castello di Casa Tiziana'],
+];
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'VacationRental',
@@ -28,68 +35,101 @@ const schema = {
   <section class="hero">
     <div class="hero-card">
       <picture>
-        <source srcset="/photos/village-760.webp 760w, /photos/village-1520.webp 1520w" sizes="100vw" type="image/webp" />
-        <img src="/photos/village-1520.webp" alt="Carciato e la Val di Sole viste da Casa Tiziana" width="1520" height="1330" fetchpriority="high" />
+        <source srcset="/photos/Carciato/webp/Esterno1-760.webp 760w, /photos/Carciato/webp/Esterno1-1520.webp 1520w" sizes="100vw" type="image/webp" />
+        <img src="/photos/Carciato/webp/Esterno1-1520.webp" alt="Esterno di Casa Tiziana a Carciato" width="1520" height="1330" fetchpriority="high" />
       </picture>
       <div class="hero-copy">
-        <span class="kicker">Carciato · Dimaro Folgarida</span>
-        <h1>La tua casa in <em>Val di Sole.</em></h1>
-        <p class="hero-lede">Un appartamento vero, in un angolo tranquillo della valle. Comodo per partire verso sentieri, piste, bici e giornate sul Noce — con i consigli di chi qui ci vive.</p>
+        <span class="kicker">Carciato · Dimaro Folgarida · Trentino</span>
+        <h1>La tua casa in <em>Val di Sole</em></h1>
+        <p class="hero-lede">Casa Tiziana è a Carciato, in un angolo tranquillo di Dimaro Folgarida. Da qui sei vicino al centro e hai tutta la Val di Sole davanti: trekking, bici, rafting e sci.</p>
         <div class="hero-actions">
           <a class="pill-button" href="/appartamenti/casa-tiziana/">Scopri Casa Tiziana →</a>
-          <a class="pill-button ghost" href="/disponibilita/">Controlla le date</a>
+          <a class="pill-button ghost" href="/disponibilita/">Controlla le disponibilità</a>
         </div>
       </div>
-      <div class="hero-note">Niente reception.<br />Contatto diretto<br />con noi.</div>
+      <div class="hero-place">
+        <strong>VAL DI SOLE</strong>
+        <span>Trentino · Italia</span>
+      </div>
     </div>
+  </section>
+
+  <section class="place-strip" aria-label="Posizione">
+    <span>CARCIATO</span><i>→</i><span>DIMARO FOLGARIDA</span><i>→</i><span>VAL DI SOLE</span><i>→</i><span>TRENTINO</span>
   </section>
 
   <section class="section" id="casa">
     <div class="section-head">
-      <div><span class="kicker">01 · Casa Tiziana</span><h2>Spazio per stare bene. Punto.</h2></div>
+      <div><span class="kicker">01 · Casa Tiziana</span><h2>Una casa comoda, spaziosa e tutta per te</h2></div>
       <div>
-        <p>Casa Tiziana è a Carciato, frazione di Dimaro Folgarida: abbastanza vicina al paese per avere tutto a portata di mano, abbastanza defilata per svegliarsi con la montagna davanti e non con il traffico.</p>
-        <a class="text-link" href="/appartamenti/casa-tiziana/">Vedi l'appartamento →</a>
+        <p>Casa Tiziana è a Carciato, in un angolo tranquillo e silenzioso di Dimaro, ma a due passi dal centro. Da qui puoi muoverti facilmente in tutta la valle. Avrai il parcheggio privato proprio sotto casa, spazio per bici e attrezzatura e un appartamento ampio dove rientrare con calma a fine giornata.</p>
+        <a class="text-link" href="/appartamenti/casa-tiziana/">Guarda camere, servizi e fotografie →</a>
       </div>
     </div>
     <FeatureStrip />
     <div style="height: 34px"></div>
-    <PhotoGrid />
+    <PhotoGrid photos={homePhotos} basePath="/photos/Carciato/webp" />
   </section>
 
   <section class="section forest" id="esperienze">
     <div class="section-head">
-      <div><span class="kicker">02 · Fuori casa</span><h2>La valle non è lo sfondo. È il programma.</h2></div>
-      <div><p>In inverno sci. In estate sentieri, bike e rafting. Nei mesi più tranquilli, boschi e paesi senza la folla. Casa Tiziana è una base da cui muoversi, non un resort in cui restare chiusi.</p></div>
+      <div><span class="kicker">02 · Val di Sole</span><h2>Vivi la Val di Sole, in ogni stagione</h2></div>
+      <div><p>Qui puoi costruire la vacanza come vuoi. In estate puoi camminare tra laghi e rifugi, pedalare lungo i sentieri e fare rafting sul fiume Noce. In inverno hai Folgarida-Marilleva e il comprensorio di Madonna di Campiglio a pochi minuti. E quando vuoi rallentare, restano paesi, malghe, terme e soprattutto la buona cucina.</p></div>
     </div>
-    <div class="experience-grid">
-      <article class="experience"><span class="number">01</span><div><h3>Trekking</h3><p>Dal fondovalle ai gruppi del Brenta e della Presanella, scegliendo il giro giusto per la giornata.</p></div></article>
-      <article class="experience"><span class="number">02</span><div><h3>Bike</h3><p>Ciclabile lungo il Noce per le giornate facili; trail e impianti per chi porta qualcosa di più serio.</p></div></article>
-      <article class="experience"><span class="number">03</span><div><h3>Rafting</h3><p>Il Noce scorre in fondovalle e i centri rafting sono a pochi minuti da casa.</p></div></article>
-      <article class="experience"><span class="number">04</span><div><h3>Neve</h3><p>Folgarida-Marilleva e il collegamento verso Madonna di Campiglio sono il riferimento dell'inverno.</p></div></article>
+
+    <div class="activity-teasers">
+      <a class="activity-teaser" href="/cosa-fare/#escursioni">
+        <img src="/photos/attivita-trekking.webp" alt="Trekking nelle Dolomiti del Trentino" loading="lazy" />
+        <div><span>Estate</span><h3>Escursioni</h3><p>Dalle passeggiate piu' facili fino alle giornate in quota tra laghi, boschi e rifugi.</p><b>Scopri →</b></div>
+      </a>
+      <a class="activity-teaser" href="/cosa-fare/#rafting">
+        <img src="/photos/attivita-rafting.webp" alt="Rafting su un fiume di montagna" loading="lazy" />
+        <div><span>Fiume Noce</span><h3>Rafting</h3><p>Rapide, acqua e una delle esperienze più caratteristiche della Val di Sole.</p><b>Scopri →</b></div>
+      </a>
+      <a class="activity-teaser" href="/cosa-fare/#bike">
+        <img src="/photos/attivita-bike.webp" alt="Mountain bike sulle Alpi italiane" loading="lazy" />
+        <div><span>Bike</span><h3>Bici e MTB</h3><p>Ciclabile per tutta la famiglia, sentieri e trail se cerchi qualcosa di più dinamico.</p><b>Scopri →</b></div>
+      </a>
+      <a class="activity-teaser" href="/cosa-fare/#inverno">
+        <img src="/photos/attivita-inverno.webp" alt="Sciatori sulle piste delle Dolomiti" loading="lazy" />
+        <div><span>Inverno</span><h3>Sci e neve</h3><p>156 km di piste collegate sci ai piedi tra Folgarida-Marilleva, Madonna di Campiglio e Pinzolo.</p><b>Scopri →</b></div>
+      </a>
     </div>
-    <a class="text-link" href="/cosa-fare/">Scopri cosa fare in Val di Sole →</a>
+    <a class="text-link bright-link" href="/cosa-fare/">Scopri la Val di Sole →</a>
   </section>
 
   <section class="section cream">
     <div class="section-head">
-      <div><span class="kicker">03 · Recensioni</span><h2>Meglio dirlo con le parole di chi è già stato qui.</h2></div>
-      <p>Il sito può raccontare la casa. Le recensioni raccontano com'è davvero passarci qualche giorno.</p>
+      <div><span class="kicker">03 · Recensioni Google</span><h2>Cosa ne pensano gli ospiti</h2></div>
+      <p>Casa pulita e comoda, certo. Ma soprattutto trovi qualcuno a cui chiedere: per un consiglio, un posto dove mangiare, un'escursione o semplicemente per capire come organizzare al meglio la tua giornata.</p>
     </div>
-    <article class="review-card">
-      <div class="review-stars">★★★★★</div>
-      <blockquote>“Alloggio molto spazioso, impeccabilmente pulito e dotato di tutto il necessario. La posizione è ideale per chi cerca tranquillità, immersa nella splendida natura della Val di Sole.”</blockquote>
-      <cite>Recensione Google · ospite verificato</cite>
-    </article>
+    <div class="reviews-grid">
+      <article class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>“Alloggio molto spazioso, impeccabilmente pulito e dotato di tutto il necessario. La posizione è ideale per chi cerca tranquillità, immersa nella splendida natura della Val di Sole. Il proprietario si è dimostrato estremamente gentile, disponibile e attento a ogni esigenza.”</blockquote>
+        <cite>Mihaela · Google</cite>
+      </article>
+      <article class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>“Fantastic nature, apartment was clean and the owners were very helpful and kind. Highly recommend!”</blockquote>
+        <cite>Utku · Google</cite>
+      </article>
+      <article class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>“Soggiorno fantastico. Appartamento pulito. Proprietari gentilissimi e molto disponibili.”</blockquote>
+        <cite>Federico · Google</cite>
+      </article>
+    </div>
+    <p class="review-note">Le recensioni sono riportate mantenendo il testo originale.</p>
   </section>
 
-  <section class="section" id="valle">
+  <section class="section" id="contatto">
     <div class="cta-panel">
-      <div><span class="kicker">Dimaro · Val di Sole</span><h2>Hai già le date in testa?</h2></div>
+      <div><span class="kicker">Contatto diretto</span><h2>Hai gia' in mente quando partire?</h2></div>
       <div class="cta-actions">
-        <p>Scrivici direttamente. Ti diciamo subito cosa c'è libero e ti aiutiamo anche a capire cosa fare una volta qui.</p>
-        <a class="pill-button dark" href={whatsappUrl('Ciao! Vorrei sapere se Casa Tiziana è disponibile nelle mie date.')}>Chiedi su WhatsApp →</a>
-        <a class="pill-button ghost" href="/disponibilita/">Vai alla disponibilità</a>
+        <p>Lasciaci le date e quante persone sarete per sapere subito se Casa Tiziana è disponibile.</p>
+        <a class="pill-button dark" href={whatsappUrl('Ciao! Vorrei sapere se Casa Tiziana è disponibile nelle mie date.')}>Scrivici su WhatsApp →</a>
+        <a class="pill-button ghost" href={`tel:${site.phoneHref}`}>Chiama {site.phoneDisplay}</a>
       </div>
     </div>
   </section>

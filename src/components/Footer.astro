@@ -2,24 +2,25 @@
 import { site, whatsappUrl } from '../data/site.js';
 const { lang = 'it' } = Astro.props;
 const text = lang === 'de'
-  ? { line: 'Eine unkomplizierte Basis für Tage in den Bergen.', contact: 'Direkt kontaktieren' }
+  ? { line: 'Dein Urlaub in Val di Sole beginnt hier.', contact: 'Direkter Kontakt' }
   : lang === 'en'
-    ? { line: 'An easy-going base for days in the mountains.', contact: 'Contact us directly' }
-    : { line: 'Una base semplice e autentica per vivere la montagna.', contact: 'Contatto diretto' };
+    ? { line: 'Your stay in Val di Sole starts here.', contact: 'Contact us directly' }
+    : { line: 'La tua vacanza in Val di Sole comincia da qui', contact: 'Contatto diretto' };
 ---
 <footer class="site-footer">
   <div>
-    <p class="footer-kicker">APPARTAMENTI TIZIANA</p>
+    <p class="footer-kicker">APPARTAMENTI TIZIANA · DIMARO FOLGARIDA</p>
     <h2>{text.line}</h2>
   </div>
   <div class="footer-contact">
     <p>{text.contact}</p>
-    <a href={whatsappUrl()}>WhatsApp · {site.phoneDisplay}</a>
-    <a href={`mailto:${site.email}`}>{site.email}</a>
-    <a href={site.maps} target="_blank" rel="noreferrer">{site.addressShort}</a>
+    <a class="footer-action" href={whatsappUrl()}>WhatsApp <span>→</span><strong>{site.phoneDisplay}</strong></a>
+    <a class="footer-action" href={`tel:${site.phoneHref}`}>Chiama <span>→</span><strong>{site.phoneDisplay}</strong></a>
+    <a class="footer-action" href={`mailto:${site.email}`}>Email <span>→</span><strong>{site.email}</strong></a>
+    <a class="footer-action" href={site.maps} target="_blank" rel="noreferrer">Indicazioni <span>→</span><strong>{site.addressShort}</strong></a>
   </div>
   <div class="footer-bottom">
     <span>© {new Date().getFullYear()} Appartamenti Tiziana</span>
-    <span>Carciato · Dimaro Folgarida · Val di Sole</span>
+    <span>Carciato · Dimaro Folgarida · Val di Sole · Trentino</span>
   </div>
 </footer>

@@ -2,30 +2,66 @@
 const { lang = 'it' } = Astro.props;
 const base = lang === 'it' ? '' : `/${lang}`;
 const labels = lang === 'de'
-  ? { apartments: 'Apartment', valley: 'Val di Sole', do: 'Erleben', availability: 'Verfügbarkeit', contact: 'Kontakt' }
+  ? { home:'Home', apartments:'Casa Tiziana', live:'Val di Sole', availability:'Verfügbarkeit', contact:'Kontakt' }
   : lang === 'en'
-    ? { apartments: 'Apartment', valley: 'Val di Sole', do: 'Things to do', availability: 'Availability', contact: 'Contact' }
-    : { apartments: 'Casa Tiziana', valley: 'Val di Sole', do: 'Cosa fare', availability: 'Disponibilità', contact: 'Contatti' };
+    ? { home:'Home', apartments:'Casa Tiziana', live:'Val di Sole', availability:'Availability', contact:'Contact' }
+    : { home:'Home', apartments:'Casa Tiziana', live:'Vivi la Val di Sole', availability:'Disponibilità', contact:'Contatti' };
+
+const menuRoutes = lang === 'it'
+  ? [
+      ['/', labels.home],
+      ['/appartamenti/casa-tiziana/', labels.apartments],
+      ['/cosa-fare/', labels.live],
+    ]
+  : [
+      [`${base}/`, labels.home],
+      [`${base}/#casa`, labels.apartments],
+      [`${base}/#esperienze`, labels.live],
+    ];
+
+const availabilityHref = lang === 'it' ? '/disponibilita/' : `${base}/#availability`;
+const contactHref = lang === 'it' ? '/contatti/' : `${base}/#contatti`;
 ---
 <header class="site-header">
   <a class="brand" href={`${base}/`} aria-label="Appartamenti Tiziana, home">
-    <span class="brand-mark" aria-hidden="true">AT</span>
-    <span><strong>Appartamenti</strong><small>Tiziana · Val di Sole</small></span>
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" role="img">
+        <path d="M7 42 24 20l9 12 8-10 16 20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18 43h28v13H18z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="brand-copy">
+      <strong>Appartamenti Tiziana</strong>
+      <small>Dimaro Folgarida · Val di Sole · Trentino</small>
+    </span>
   </a>
 
   <nav class="desktop-nav" aria-label="Navigazione principale">
-    <a href={lang === 'it' ? '/appartamenti/casa-tiziana/' : `${base}/#casa`}>{labels.apartments}</a>
-    <a href={lang === 'it' ? '/val-di-sole/' : `${base}/#valle`}>{labels.valley}</a>
-    <a href={lang === 'it' ? '/cosa-fare/' : `${base}/#esperienze`}>{labels.do}</a>
-    <a href={lang === 'it' ? '/disponibilita/' : `${base}/#contatti`}>{labels.availability}</a>
+    {menuRoutes.map(([href,label]) => <a href={href}>{label}</a>)}
   </nav>
 
   <div class="header-actions">
-    <div class="language" aria-label="Lingua">
+    <div class="language language-always" aria-label="Lingua">
       <a class:list={[lang === 'it' && 'active']} href="/">IT</a>
       <a class:list={[lang === 'en' && 'active']} href="/en/">EN</a>
       <a class:list={[lang === 'de' && 'active']} href="/de/">DE</a>
     </div>
-    <a class="pill-button small" href={lang === 'it' ? '/contatti/' : `${base}/#contatti`}>{labels.contact}</a>
+
+    <a class="header-quick availability-quick" href={availabilityHref}>
+      <span class="quick-label">{labels.availability}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+
+    <a class="header-quick contact-quick" href={contactHref}>
+      <span class="quick-label">{labels.contact}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+
+    <details class="mobile-menu">
+      <summary aria-label="Apri il menu"><span></span><span></span><span></span></summary>
+      <div class="mobile-menu-panel">
+        {menuRoutes.map(([href,label]) => <a href={href}>{label}</a>)}
+      </div>
+    </details>
   </div>
 </header>

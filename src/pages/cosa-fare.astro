@@ -1,7 +1,71 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { whatsappUrl } from '../data/site.js';
 ---
-<BaseLayout title="Cosa fare in Val di Sole | Trekking, bike, rafting e sci" description="Idee e consigli locali su cosa fare in Val di Sole durante un soggiorno a Dimaro: trekking, mountain bike, rafting, sci e giornate più tranquille.">
-  <header class="page-hero"><span class="kicker">Guide locali</span><h1 class="page-title">Cosa fare, senza lista da brochure.</h1><p class="page-lede">Questa è la pagina che in futuro farà spawnare guide utili e SEO-specifiche: escursioni, bici, rafting, inverno, ristoranti e giornate con meteo storto.</p></header>
-  <section class="section forest"><div class="experience-grid"><article class="experience"><span class="number">01</span><div><h3>Trekking</h3><p>Giri facili, giornate lunghe, rifugi e itinerari da scegliere in base a stagione e livello.</p></div></article><article class="experience"><span class="number">02</span><div><h3>Mountain bike</h3><p>Dalla ciclabile alle giornate in bike park, con Daolasa a pochi chilometri.</p></div></article><article class="experience"><span class="number">03</span><div><h3>Rafting</h3><p>Una delle esperienze più immediate della valle: il Noce è praticamente sotto casa.</p></div></article><article class="experience"><span class="number">04</span><div><h3>Inverno</h3><p>Sci, ciaspole e paesi di montagna, usando Dimaro come base meno congestionata.</p></div></article></div></section>
+<BaseLayout title="Vivi la Val di Sole | Escursioni, bici, rafting e sci" description="Vivi la Val di Sole da Dimaro Folgarida: escursioni, bici, rafting sul Noce, arrampicata, sapori del Trentino, sci e inverno.">
+  <header class="page-hero experience-hero">
+    <span class="kicker">La tua esperienza in Trentino</span>
+    <h1 class="page-title">Vivi la Val di Sole</h1>
+    <p class="page-lede">Da Casa Tiziana hai tutta la Val di Sole a portata di mano: escursioni, bici, rafting, arrampicata e, d’inverno, giornate sulla neve. E quando vuoi prendertela con più calma, restano malghe, rifugi e sapori trentini.</p>
+  </header>
+
+  <section class="experience-grid section">
+    <article class="experience-card" id="escursioni">
+      <img src="/photos/attivita-trekking.webp" alt="Escursioni nelle Dolomiti del Trentino" loading="eager" />
+      <div class="experience-copy">
+        <span>01</span><h2>Escursioni</h2>
+        <p>Dai sentieri più semplici alle camminate in quota, puoi scegliere ogni giorno quanto vuoi spingerti in alto. Boschi, laghi, rifugi e panorami aperti sono sempre a poca distanza da Dimaro.</p>
+      </div>
+    </article>
+
+    <article class="experience-card" id="bike">
+      <img src="/photos/attivita-bike.webp" alt="Mountain bike sulle Alpi italiane" loading="lazy" />
+      <div class="experience-copy">
+        <span>02</span><h2>Gite in bicicletta</h2>
+        <p>Puoi seguire la ciclabile lungo il fondovalle con la famiglia oppure cercare qualcosa di più tecnico sui percorsi MTB. Daolasa è uno dei riferimenti della zona per chi arriva per pedalare.</p>
+      </div>
+    </article>
+
+    <article class="experience-card" id="rafting">
+      <img src="/photos/attivita-rafting.webp" alt="Rafting su un fiume alpino" loading="lazy" />
+      <div class="experience-copy">
+        <span>03</span><h2>Rafting</h2>
+        <p>Il Noce attraversa la valle ed è uno dei suoi simboli. Puoi scegliere discese più tranquille o più intense, con proposte adatte anche a famiglie e gruppi alla prima esperienza.</p>
+      </div>
+    </article>
+
+    <article class="experience-card" id="ferrate">
+      <img src="/photos/attivita-ferrata.webp" alt="Arrampicata e via ferrata nelle Dolomiti del Trentino" loading="lazy" />
+      <div class="experience-copy">
+        <span>04</span><h2>Arrampicata e vie ferrate</h2>
+        <p>Se vuoi vivere la montagna da una prospettiva diversa, tra falesie e percorsi attrezzati trovi alternative per livelli ed esperienze differenti, sempre circondato dalle Dolomiti.</p>
+      </div>
+    </article>
+
+    <article class="experience-card" id="sapori">
+      <img src="/photos/attivita-sapori.webp" alt="Prodotti e sapori di montagna in Trentino" loading="lazy" />
+      <div class="experience-copy">
+        <span>05</span><h2>Sapori di montagna</h2>
+        <p>Malghe, rifugi, formaggi, salumi e piatti della tradizione fanno parte della vacanza quanto i sentieri. Chiedi i nostri consigli per sapere dove vale davvero la pena fermarsi.</p>
+      </div>
+    </article>
+
+    <article class="experience-card" id="inverno">
+      <img src="/photos/attivita-inverno.webp" alt="Sciatori sulle piste delle Dolomiti" loading="lazy" />
+      <div class="experience-copy">
+        <span>06</span><h2>Sci e inverno</h2>
+        <p>Da Dimaro raggiungi rapidamente Folgarida-Marilleva e da lì il grande comprensorio collegato con Madonna di Campiglio e Pinzolo. 156 km tra sci, snowboard o semplicemente per una giornata sulla neve.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="section experience-contact">
+    <div class="cta-panel">
+      <div><span class="kicker">Consigli locali</span><h2>Non sai da dove partire?</h2></div>
+      <div class="cta-actions">
+        <p>Raccontaci come immagini il tuo soggiorno. Sapremo consigliarti attività, posti e idee per vivere al meglio i tuoi giorni in Val di Sole.</p>
+        <a class="pill-button dark" href={whatsappUrl('Ciao! Vorrei un consiglio su cosa fare durante il mio soggiorno in Val di Sole.')}>Scrivimi su WhatsApp →</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

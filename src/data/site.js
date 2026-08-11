@@ -12,10 +12,10 @@ export const site = {
 };
 
 export const apartmentFeatures = [
-  ['6', 'ospiti'],
+  ['5', 'ospiti'],
   ['80 m²', 'di spazio'],
-  ['Privato', 'parcheggio'],
-  ['Pet friendly', 'animali ammessi'],
+  ['Parcheggio', 'privato'],
+  ['Pet friendly', 'animali benvenuti'],
 ];
 
 export const photos = [

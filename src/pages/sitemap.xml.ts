@@ -3,7 +3,6 @@ const paths = [
   '/',
   '/appartamenti/',
   '/appartamenti/casa-tiziana/',
-  '/val-di-sole/',
   '/cosa-fare/',
   '/disponibilita/',
   '/contatti/',
