@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { whatsappUrl } from '../data/site.js';
+---
+<BaseLayout title="Disponibilità Casa Tiziana | Appartamenti Tiziana" description="Controlla la disponibilità di Casa Tiziana a Dimaro, Val di Sole, e richiedi direttamente informazioni per le tue date.">
+  <header class="page-hero"><span class="kicker">Disponibilità</span><h1 class="page-title">Le date prima di tutto.</h1><p class="page-lede">Questa è già la route definitiva. Nella prossima iterazione la collegheremo ai calendari ICS di Booking e Airbnb. Per ora serve a provare layout e flusso di conversione.</p></header>
+  <section class="section" style="padding-top:0"><div class="availability-demo"><form action={whatsappUrl()}><div class="field"><label for="arrivo">Arrivo</label><input id="arrivo" type="date" /></div><div class="field"><label for="partenza">Partenza</label><input id="partenza" type="date" /></div><a class="pill-button dark" href={whatsappUrl('Ciao! Vorrei controllare la disponibilità di Casa Tiziana per queste date: ')}>Chiedi disponibilità</a></form><p class="demo-note">V0: il calendario vero arriverà con sincronizzazione ICS. Non stiamo fingendo disponibilità che non abbiamo verificato.</p></div></section>
+</BaseLayout>

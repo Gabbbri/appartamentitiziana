@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, whatsappUrl } from '../data/site.js';
+---
+<BaseLayout title="Contatti | Appartamenti Tiziana, Dimaro Val di Sole" description="Contatta direttamente Appartamenti Tiziana per informazioni e disponibilità di Casa Tiziana a Dimaro, Val di Sole.">
+  <header class="page-hero"><span class="kicker">Parliamoci</span><h1 class="page-title">Niente centralino. Rispondiamo noi.</h1><p class="page-lede">Per disponibilità, preventivi o semplicemente per capire se la zona fa al caso tuo, scrivi o chiama direttamente.</p></header>
+  <section class="section" style="padding-top:0"><div class="contact-grid"><div class="contact-card"><strong>WhatsApp</strong><a href={whatsappUrl()}>{site.phoneDisplay}</a></div><div class="contact-card"><strong>Telefono</strong><a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a></div><div class="contact-card"><strong>Email</strong><a href={`mailto:${site.email}`}>{site.email}</a></div></div></section>
+</BaseLayout>

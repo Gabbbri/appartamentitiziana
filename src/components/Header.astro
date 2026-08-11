@@ -1,0 +1,31 @@
+---
+const { lang = 'it' } = Astro.props;
+const base = lang === 'it' ? '' : `/${lang}`;
+const labels = lang === 'de'
+  ? { apartments: 'Apartment', valley: 'Val di Sole', do: 'Erleben', availability: 'Verfügbarkeit', contact: 'Kontakt' }
+  : lang === 'en'
+    ? { apartments: 'Apartment', valley: 'Val di Sole', do: 'Things to do', availability: 'Availability', contact: 'Contact' }
+    : { apartments: 'Casa Tiziana', valley: 'Val di Sole', do: 'Cosa fare', availability: 'Disponibilità', contact: 'Contatti' };
+---
+<header class="site-header">
+  <a class="brand" href={`${base}/`} aria-label="Appartamenti Tiziana, home">
+    <span class="brand-mark" aria-hidden="true">AT</span>
+    <span><strong>Appartamenti</strong><small>Tiziana · Val di Sole</small></span>
+  </a>
+
+  <nav class="desktop-nav" aria-label="Navigazione principale">
+    <a href={lang === 'it' ? '/appartamenti/casa-tiziana/' : `${base}/#casa`}>{labels.apartments}</a>
+    <a href={lang === 'it' ? '/val-di-sole/' : `${base}/#valle`}>{labels.valley}</a>
+    <a href={lang === 'it' ? '/cosa-fare/' : `${base}/#esperienze`}>{labels.do}</a>
+    <a href={lang === 'it' ? '/disponibilita/' : `${base}/#contatti`}>{labels.availability}</a>
+  </nav>
+
+  <div class="header-actions">
+    <div class="language" aria-label="Lingua">
+      <a class:list={[lang === 'it' && 'active']} href="/">IT</a>
+      <a class:list={[lang === 'en' && 'active']} href="/en/">EN</a>
+      <a class:list={[lang === 'de' && 'active']} href="/de/">DE</a>
+    </div>
+    <a class="pill-button small" href={lang === 'it' ? '/contatti/' : `${base}/#contatti`}>{labels.contact}</a>
+  </div>
+</header>

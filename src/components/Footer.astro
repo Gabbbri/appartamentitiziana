@@ -1,0 +1,25 @@
+---
+import { site, whatsappUrl } from '../data/site.js';
+const { lang = 'it' } = Astro.props;
+const text = lang === 'de'
+  ? { line: 'Eine unkomplizierte Basis für Tage in den Bergen.', contact: 'Direkt kontaktieren' }
+  : lang === 'en'
+    ? { line: 'An easy-going base for days in the mountains.', contact: 'Contact us directly' }
+    : { line: 'Una base semplice e autentica per vivere la montagna.', contact: 'Contatto diretto' };
+---
+<footer class="site-footer">
+  <div>
+    <p class="footer-kicker">APPARTAMENTI TIZIANA</p>
+    <h2>{text.line}</h2>
+  </div>
+  <div class="footer-contact">
+    <p>{text.contact}</p>
+    <a href={whatsappUrl()}>WhatsApp · {site.phoneDisplay}</a>
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <a href={site.maps} target="_blank" rel="noreferrer">{site.addressShort}</a>
+  </div>
+  <div class="footer-bottom">
+    <span>© {new Date().getFullYear()} Appartamenti Tiziana</span>
+    <span>Carciato · Dimaro Folgarida · Val di Sole</span>
+  </div>
+</footer>

@@ -1,0 +1,17 @@
+---
+import { photos } from '../data/site.js';
+---
+<div class="photo-grid">
+  {photos.map(([id, alt], index) => (
+    <figure class:list={[index === 0 && 'photo-large']}>
+      <picture>
+        <source
+          srcset={`/photos/${id}-760.webp 760w, /photos/${id}-1520.webp 1520w`}
+          sizes={index === 0 ? '(max-width: 900px) 100vw, 66vw' : '(max-width: 900px) 50vw, 33vw'}
+          type="image/webp"
+        />
+        <img src={`/photos/${id}-760.webp`} alt={alt} loading={index < 2 ? 'eager' : 'lazy'} width="760" height="665" />
+      </picture>
+    </figure>
+  ))}
+</div>
