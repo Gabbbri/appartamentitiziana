@@ -20,8 +20,54 @@ const alternatePaths = { it: '/disponibilita/', en: '/en/availability/', de: '/d
       <form>
         <div class="field"><label for="arrivo">Arrivo</label><input id="arrivo" type="date" /></div>
         <div class="field"><label for="partenza">Partenza</label><input id="partenza" type="date" /></div>
-        <a class="pill-button dark" href={whatsappUrl('Ciao! Vorrei controllare la disponibilità di Casa Tiziana per queste date: ')}>Chiedi disponibilità →</a>
+        <a
+          id="whatsapp-availability"
+          class="pill-button dark"
+          href={whatsappUrl('Ciao! Vorrei controllare la disponibilità di Casa Tiziana per queste date: ')}
+        >
+          Chiedi disponibilità →
+        </a>
       </form>
     </div>
   </section>
+
+  <script>
+    const arrivo = document.querySelector('#arrivo');
+    const partenza = document.querySelector('#partenza');
+    const whatsappLink = document.querySelector('#whatsapp-availability');
+
+    const formatDate = (value) => {
+      if (!value) return '';
+      const [year, month, day] = value.split('-');
+      return `${day}/${month}/${year}`;
+    };
+
+    const updateWhatsappLink = () => {
+      if (!(arrivo instanceof HTMLInputElement)) return;
+      if (!(partenza instanceof HTMLInputElement)) return;
+      if (!(whatsappLink instanceof HTMLAnchorElement)) return;
+
+      let message = 'Ciao! Vorrei controllare la disponibilità di Casa Tiziana';
+
+      if (arrivo.value && partenza.value) {
+        message += ` dal ${formatDate(arrivo.value)} al ${formatDate(partenza.value)}.`;
+      } else if (arrivo.value) {
+        message += ` con arrivo il ${formatDate(arrivo.value)}.`;
+      } else if (partenza.value) {
+        message += ` con partenza il ${formatDate(partenza.value)}.`;
+      } else {
+        message += ' per queste date:';
+      }
+
+      const url = new URL(whatsappLink.href);
+      url.searchParams.set('text', message);
+      whatsappLink.href = url.toString();
+    };
+
+    arrivo?.addEventListener('change', updateWhatsappLink);
+    partenza?.addEventListener('change', updateWhatsappLink);
+    whatsappLink?.addEventListener('click', updateWhatsappLink);
+
+    updateWhatsappLink();
+  </script>
 </BaseLayout>
