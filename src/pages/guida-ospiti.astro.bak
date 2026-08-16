@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuestGuide from '../components/GuestGuide.astro';
+const alternatePaths = { it: '/guida-ospiti/', en: '/en/guest-guide/', de: '/de/gaesteguide/' };
+---
+<BaseLayout
+  title="Guida alla Val di Sole | I consigli di Appartamenti Tiziana"
+  description="Escursioni, laghi, attività, relax, ristoranti e idee per organizzare le tue giornate in Val di Sole: una guida pratica curata da Appartamenti Tiziana."
+  {alternatePaths}
+  canonicalPath="/guida-ospiti/"
+>
+  <GuestGuide lang="it" />
+</BaseLayout>
