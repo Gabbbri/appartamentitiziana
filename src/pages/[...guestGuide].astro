@@ -1,0 +1,769 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { guestGuideActivities } from '../data/guestGuideActivities.js';
+
+export function getStaticPaths() {
+  return [
+    { params: { guestGuide: 'guida-ospiti' }, props: { lang: 'it' } },
+    { params: { guestGuide: 'en/guest-guide' }, props: { lang: 'en' } },
+    { params: { guestGuide: 'de/gaesteguide' }, props: { lang: 'de' } },
+  ];
+}
+
+const { lang } = Astro.props;
+
+const alternatePaths = {
+  it: '/guida-ospiti/',
+  en: '/en/guest-guide/',
+  de: '/de/gaesteguide/',
+};
+
+const routeByLang = {
+  it: '/guida-ospiti/',
+  en: '/en/guest-guide/',
+  de: '/de/gaesteguide/',
+};
+
+const copyByLang = {
+  it: {
+    eyebrow: 'La guida di Appartamenti Tiziana',
+    title: "Trova l'idea giusta per la tua giornata",
+    intro: 'A corto di idee? Abbiamo raccolto i posti e le attività che consigliamo per vivere al meglio le tue giornate in Val di Sole.',
+    seasonTitle: 'Stagione',
+    summer: 'Estate',
+    winter: 'Inverno',
+    filtersTitle: 'Cosa stai cercando?',
+    clear: 'Rimuovi filtri',
+    results: 'idee trovate',
+    booking: 'Prenotazione consigliata',
+    drive: 'da Casa Tiziana',
+    site: 'Sito / informazioni',
+    maps: 'Apri su Maps',
+    noResults: 'Nessun consiglio corrisponde a questa combinazione. Prova a togliere un filtro.',
+    backKicker: 'Cerchi altre idee?',
+    backTitle: 'Scopri cosa offre la Val di Sole',
+    backText: 'Questa guida è pensata per aiutare i nostri ospiti a scegliere concretamente cosa fare durante il soggiorno. Per una panoramica più generale sulla valle e le sue attività, torna alla nostra pagina dedicata.',
+    backLink: 'Vivi la Val di Sole →',
+    featuresLabel: 'Caratteristiche',
+    titleMeta: 'Guida alla Val di Sole | I consigli di Appartamenti Tiziana',
+    descriptionMeta: 'Escursioni, laghi, attività, relax, ristoranti e idee per organizzare le tue giornate in Val di Sole: una guida pratica curata da Appartamenti Tiziana.',
+    tags: {
+      easy_hikes: 'Escursioni semplici',
+      challenging_hikes: 'Escursioni impegnative',
+      adventure: 'Avventura',
+      relax: 'Relax',
+      high_altitude: 'Gite in quota',
+      lakes: 'Laghi',
+      evening: 'Sera',
+      rain: 'Pioggia',
+      ski_snowboard: 'Sci e snowboard',
+      restaurants: 'Ristoranti e pizzerie',
+      typical_food: 'Malghe e cucina tipica',
+    },
+  },
+  en: {
+    eyebrow: 'The Appartamenti Tiziana guide',
+    title: 'Find the right idea for your day',
+    intro: 'Short on ideas? We collected the places and activities we recommend for making the most of your days in Val di Sole.',
+    seasonTitle: 'Season',
+    summer: 'Summer',
+    winter: 'Winter',
+    filtersTitle: 'What are you looking for?',
+    clear: 'Clear filters',
+    results: 'ideas found',
+    booking: 'Booking recommended',
+    drive: 'from Casa Tiziana',
+    site: 'Website / information',
+    maps: 'Open in Maps',
+    noResults: 'Nothing matches this combination. Try removing a filter.',
+    backKicker: 'Looking for more ideas?',
+    backTitle: 'Discover what Val di Sole has to offer',
+    backText: 'This guide is made to help our guests decide what to do during their stay. For a broader overview of the valley and its activities, visit our main Val di Sole page.',
+    backLink: 'Experience Val di Sole →',
+    featuresLabel: 'Features',
+    titleMeta: 'Val di Sole guest guide | Appartamenti Tiziana local tips',
+    descriptionMeta: 'Hikes, lakes, adventure, relaxation, restaurants and practical ideas for your days in Val di Sole, personally selected by Appartamenti Tiziana.',
+    tags: {
+      easy_hikes: 'Easy hikes',
+      challenging_hikes: 'Challenging hikes',
+      adventure: 'Adventure',
+      relax: 'Relax',
+      high_altitude: 'High-altitude trips',
+      lakes: 'Lakes',
+      evening: 'Evening',
+      rain: 'Rainy day',
+      ski_snowboard: 'Ski & snowboard',
+      restaurants: 'Restaurants & pizza',
+      typical_food: 'Alpine huts & local food',
+    },
+  },
+  de: {
+    eyebrow: 'Der Guide von Appartamenti Tiziana',
+    title: 'Finde die passende Idee für deinen Tag',
+    intro: 'Keine Idee, was du unternehmen möchtest? Wir haben die Orte und Aktivitäten gesammelt, die wir für deine Tage im Val di Sole empfehlen.',
+    seasonTitle: 'Jahreszeit',
+    summer: 'Sommer',
+    winter: 'Winter',
+    filtersTitle: 'Was suchst du?',
+    clear: 'Filter löschen',
+    results: 'Ideen gefunden',
+    booking: 'Reservierung empfohlen',
+    drive: 'von Casa Tiziana',
+    site: 'Website / Informationen',
+    maps: 'In Maps öffnen',
+    noResults: 'Für diese Kombination gibt es keinen Treffer. Entferne einen Filter und versuche es erneut.',
+    backKicker: 'Noch mehr Ideen?',
+    backTitle: 'Entdecke das Val di Sole',
+    backText: 'Dieser Guide hilft unseren Gästen ganz konkret bei der Tagesplanung. Für einen allgemeineren Überblick über das Tal und seine Aktivitäten findest du unsere Val-di-Sole-Seite.',
+    backLink: 'Val di Sole erleben →',
+    featuresLabel: 'Eigenschaften',
+    titleMeta: 'Val di Sole Gästeguide | Lokale Tipps von Appartamenti Tiziana',
+    descriptionMeta: 'Wanderungen, Seen, Abenteuer, Entspannung, Restaurants und praktische Ideen für deine Tage im Val di Sole – ausgewählt von Appartamenti Tiziana.',
+    tags: {
+      easy_hikes: 'Einfache Wanderungen',
+      challenging_hikes: 'Anspruchsvolle Touren',
+      adventure: 'Abenteuer',
+      relax: 'Entspannung',
+      high_altitude: 'Ausflüge in die Höhe',
+      lakes: 'Seen',
+      evening: 'Abends',
+      rain: 'Regen',
+      ski_snowboard: 'Ski & Snowboard',
+      restaurants: 'Restaurants & Pizza',
+      typical_food: 'Almen & regionale Küche',
+    },
+  },
+};
+
+const copy = copyByLang[lang];
+const canonicalPath = routeByLang[lang];
+const valDiSoleHref = lang === 'it' ? '/cosa-fare/' : `/${lang}/val-di-sole/`;
+
+const filterOrder = [
+  'easy_hikes',
+  'challenging_hikes',
+  'adventure',
+  'relax',
+  'high_altitude',
+  'lakes',
+  'evening',
+  'rain',
+  'ski_snowboard',
+  'restaurants',
+  'typical_food',
+];
+
+const iconByTag = {
+  easy_hikes: '/icons/guide/easy-hikes.svg',
+  challenging_hikes: '/icons/guide/challenging-hikes.svg',
+  adventure: '/icons/guide/adventure.svg',
+  relax: '/icons/guide/relax.svg',
+  high_altitude: '/icons/guide/high-altitude.svg',
+  lakes: '/icons/guide/lakes.svg',
+  evening: '/icons/guide/evening.svg',
+  rain: '/icons/guide/rain.svg',
+  ski_snowboard: '/icons/guide/ski-snowboard.svg',
+  restaurants: '/icons/guide/restaurants.svg',
+  typical_food: '/icons/guide/typical-food.svg',
+};
+---
+<BaseLayout
+  lang={lang}
+  title={copy.titleMeta}
+  description={copy.descriptionMeta}
+  {alternatePaths}
+  canonicalPath={canonicalPath}
+>
+  <section
+    class="guest-guide"
+    data-guest-guide
+    data-results-label={copy.results}
+  >
+    <header class="page-hero guest-guide-hero">
+      <span class="kicker">{copy.eyebrow}</span>
+      <h1 class="page-title">{copy.title}</h1>
+      <p class="page-lede">{copy.intro}</p>
+    </header>
+
+    <section class="section guide-browser-section">
+      <div class="guide-browser">
+        <aside class="guide-filters" aria-label={copy.filtersTitle}>
+          <div class="filter-group">
+            <div class="filter-heading-row">
+              <h2>{copy.seasonTitle}</h2>
+              <button type="button" class="clear-filters" data-clear-filters disabled>{copy.clear}</button>
+            </div>
+            <div class="season-buttons" role="group" aria-label={copy.seasonTitle}>
+              <button type="button" class="season-button" data-season-button="summer" aria-pressed="false">{copy.summer}</button>
+              <button type="button" class="season-button" data-season-button="winter" aria-pressed="false">{copy.winter}</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h2>{copy.filtersTitle}</h2>
+            <div class="filter-chips">
+              {filterOrder.map((tag) => (
+                <button type="button" class="filter-chip" data-filter={tag} aria-pressed="false">
+                  <img class="filter-icon" src={iconByTag[tag]} alt="" width="20" height="20" aria-hidden="true" />
+                  <span>{copy.tags[tag]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+        <div class="guide-results">
+          <div class="results-toolbar" aria-live="polite">
+            <strong class="results-count" data-results-count>{guestGuideActivities.length} {copy.results}</strong>
+          </div>
+
+          <div class="guide-grid" data-guide-grid>
+            {guestGuideActivities.map((activity) => {
+              const primaryTag = activity.tags.find((tag) => iconByTag[tag]) ?? 'adventure';
+              return (
+                <article
+                  class="guide-card"
+                  data-guide-card
+                  data-season={activity.season}
+                  data-tags={activity.tags.join(' ')}
+                >
+                  <div class="guide-card-head">
+                    <div class="guide-card-icon" aria-hidden="true">
+                      <img src={iconByTag[primaryTag]} alt="" width="38" height="38" />
+                    </div>
+                    <div class="guide-card-topline">
+                      <span class="guide-location">{activity.location}</span>
+                      {activity.bookingRecommended && <span class="booking-badge">{copy.booking}</span>}
+                    </div>
+                  </div>
+
+                  <h2>{activity.name}</h2>
+                  <p class="guide-description">{activity.description[lang]}</p>
+
+                  <div class="guide-tags" aria-label={copy.featuresLabel}>
+                    {activity.tags.slice(0, 4).map((tag) => (
+                      <span class="guide-tag">
+                        <img src={iconByTag[tag]} alt="" width="15" height="15" aria-hidden="true" />
+                        {copy.tags[tag]}
+                      </span>
+                    ))}
+                  </div>
+
+                  {activity.driveMinutes && (
+                    <p class="drive-time"><strong>{activity.driveMinutes} min</strong> {copy.drive}</p>
+                  )}
+
+                  <div class="guide-card-actions">
+                    <a href={activity.mapsUrl} target="_blank" rel="noopener noreferrer">{copy.maps} ↗</a>
+                    {activity.website && <a href={activity.website} target="_blank" rel="noopener noreferrer">{copy.site} ↗</a>}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <p class="no-results" data-no-results hidden>{copy.noResults}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guide-back-section">
+      <div class="guide-back-panel">
+        <div>
+          <span class="kicker">{copy.backKicker}</span>
+          <h2>{copy.backTitle}</h2>
+        </div>
+        <div>
+          <p>{copy.backText}</p>
+          <a class="pill-button dark" href={valDiSoleHref}>{copy.backLink}</a>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    const roots = document.querySelectorAll('[data-guest-guide]');
+
+    roots.forEach((root) => {
+      if (!(root instanceof HTMLElement)) return;
+
+      const seasonButtons = [...root.querySelectorAll('[data-season-button]')];
+      const filterButtons = [...root.querySelectorAll('[data-filter]')];
+      const cards = [...root.querySelectorAll('[data-guide-card]')];
+      const grid = root.querySelector('[data-guide-grid]');
+
+      if (grid instanceof HTMLElement) {
+        for (let i = cards.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+
+        cards.forEach((card) => grid.appendChild(card));
+      }
+
+      const clearButton = root.querySelector('[data-clear-filters]');
+      const count = root.querySelector('[data-results-count]');
+      const noResults = root.querySelector('[data-no-results]');
+
+      let season = '';
+      const activeTags = new Set();
+      const resultLabel = root.dataset.resultsLabel || '';
+
+      const update = () => {
+        let visible = 0;
+
+        cards.forEach((card) => {
+          if (!(card instanceof HTMLElement)) return;
+
+          const cardSeason = card.dataset.season || 'both';
+          const tags = new Set((card.dataset.tags || '').split(' ').filter(Boolean));
+          const seasonMatches = !season || cardSeason === season || cardSeason === 'both';
+          const tagsMatch = [...activeTags].every((tag) => tags.has(tag));
+          const show = seasonMatches && tagsMatch;
+
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (count instanceof HTMLElement) {
+          count.textContent = `${visible} ${resultLabel}`.trim();
+        }
+
+        if (noResults instanceof HTMLElement) {
+          noResults.hidden = visible > 0;
+        }
+
+        if (clearButton instanceof HTMLButtonElement) {
+          clearButton.disabled = !season && activeTags.size === 0;
+        }
+      };
+
+      seasonButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          if (!(button instanceof HTMLButtonElement)) return;
+
+          const selected = button.dataset.seasonButton || '';
+          season = season === selected ? '' : selected;
+
+          seasonButtons.forEach((item) => {
+            if (!(item instanceof HTMLButtonElement)) return;
+            const active = item.dataset.seasonButton === season;
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-pressed', String(active));
+          });
+
+          update();
+        });
+      });
+
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          if (!(button instanceof HTMLButtonElement)) return;
+          const tag = button.dataset.filter;
+          if (!tag) return;
+
+          if (activeTags.has(tag)) activeTags.delete(tag);
+          else activeTags.add(tag);
+
+          const active = activeTags.has(tag);
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+          update();
+        });
+      });
+
+      clearButton?.addEventListener('click', () => {
+        season = '';
+        activeTags.clear();
+
+        seasonButtons.forEach((item) => {
+          item.classList.remove('active');
+          if (item instanceof HTMLButtonElement) item.setAttribute('aria-pressed', 'false');
+        });
+
+        filterButtons.forEach((item) => {
+          item.classList.remove('active');
+          if (item instanceof HTMLButtonElement) item.setAttribute('aria-pressed', 'false');
+        });
+
+        update();
+      });
+
+      update();
+    });
+  </script>
+
+  <style>
+    .guest-guide-hero {
+      padding-bottom: 56px;
+      background: transparent;
+    }
+
+    .guide-browser-section {
+      padding-top: 34px;
+      background: var(--cream);
+    }
+
+    .guide-browser {
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+      gap: clamp(28px, 4vw, 58px);
+      max-width: 1400px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .guide-filters {
+      position: sticky;
+      top: 104px;
+      padding: 22px;
+      border: 1px solid rgba(36, 82, 71, .22);
+      border-radius: 22px;
+      background: rgba(251, 250, 246, .88);
+    }
+
+    .filter-group + .filter-group {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .filter-heading-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .filter-group h2 {
+      margin: 0 0 13px;
+      font-size: .78rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--forest);
+    }
+
+    .season-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .season-button,
+    .filter-chip,
+    .clear-filters {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .season-button {
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--forest);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--forest);
+      font-size: .78rem;
+      font-weight: 800;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+
+    .season-button:hover,
+    .filter-chip:hover {
+      transform: translateY(-1px);
+      background: rgba(23, 61, 53, .07);
+    }
+
+    .season-button.active {
+      background: var(--forest);
+      color: white;
+    }
+
+    .filter-chips {
+      display: grid;
+      gap: 7px;
+    }
+
+    .filter-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      border: 1px solid rgba(23, 61, 53, .42);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--forest);
+      text-align: left;
+      font-size: .76rem;
+      font-weight: 760;
+      transition: background .18s ease, color .18s ease, transform .18s ease, border-color .18s ease;
+    }
+
+    .filter-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+    }
+
+    .filter-chip.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: white;
+    }
+
+    .filter-chip.active .filter-icon {
+      filter: brightness(0) invert(1);
+    }
+
+    .clear-filters {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--forest-2);
+      font-size: .68rem;
+      font-weight: 780;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .clear-filters:disabled {
+      opacity: .32;
+      cursor: default;
+    }
+
+    .results-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      min-height: 34px;
+      margin-bottom: 16px;
+    }
+
+    .results-count {
+      color: var(--forest-2);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .guide-card {
+      min-height: 410px;
+      padding: 26px;
+      border: 2.5px solid rgba(92, 151, 119, .58);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 12px 30px rgba(17, 34, 30, .055);
+    }
+
+    .guide-card:not([hidden]) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .guide-card[hidden] {
+      display: none !important;
+    }
+
+    .guide-card-head {
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .guide-card-icon {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: #e9f2df;
+      border: 1px solid rgba(92, 151, 119, .28);
+    }
+
+    .guide-card-icon img {
+      width: 29px;
+      height: 29px;
+    }
+
+    .guide-card-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .guide-location {
+      color: var(--muted);
+      font-size: .71rem;
+      font-weight: 820;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .booking-badge {
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: #e9f2df;
+      color: var(--forest);
+      font-size: .61rem;
+      font-weight: 850;
+    }
+
+    .guide-card h2 {
+      margin: 22px 0 12px;
+      font-size: clamp(1.55rem, 2vw, 2.15rem);
+      line-height: 1.04;
+      letter-spacing: -.045em;
+    }
+
+    .guide-description {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .guide-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 21px;
+    }
+
+    .guide-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border: 1px solid rgba(92, 151, 119, .25);
+      border-radius: 999px;
+      background: #f2f6eb;
+      color: var(--forest);
+      font-size: .68rem;
+      font-weight: 760;
+    }
+
+    .guide-tag img {
+      width: 14px;
+      height: 14px;
+    }
+
+    .drive-time {
+      margin: 17px 0 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .guide-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .guide-card-actions a {
+      padding-bottom: 3px;
+      border-bottom: 1px solid currentColor;
+      font-size: .76rem;
+      font-weight: 850;
+    }
+
+    .no-results {
+      margin: 28px 0 0;
+      padding: 24px;
+      border-radius: 18px;
+      background: var(--paper);
+      color: var(--muted);
+    }
+
+    .guide-back-section {
+      padding-top: 50px;
+    }
+
+    .guide-back-panel {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 7vw;
+      padding: clamp(30px, 5vw, 64px);
+      border-radius: var(--radius);
+      background: var(--lime);
+    }
+
+    .guide-back-panel h2 {
+      margin: 16px 0 0;
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+
+    .guide-back-panel p {
+      max-width: 640px;
+      margin: 0 0 24px;
+      font-size: 1.06rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1050px) {
+      .guide-browser {
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .guide-browser-section {
+        padding-top: 22px;
+      }
+
+      .guide-browser {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .guide-filters {
+        position: static;
+        padding: 18px;
+      }
+
+      .filter-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .filter-chip {
+        width: auto;
+        min-height: 36px;
+        border-radius: 999px;
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .guide-card {
+        min-height: 0;
+        padding: 22px;
+      }
+
+      .guide-back-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</BaseLayout>

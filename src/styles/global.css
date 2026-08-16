@@ -188,7 +188,10 @@ button, input { font: inherit; }
 .mobile-menu summary span { display:block; height:2px; background:white; margin:4px 0; border-radius:3px; }
 .mobile-menu-panel { position:absolute; right:0; top:50px; width:min(310px,calc(100vw - 28px)); padding:14px; background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); }
 .mobile-menu-panel > a { display:block; padding:14px 12px; border-bottom:1px solid var(--line); font-weight:780; }
-.mobile-menu-panel .mobile-contact { margin-top:10px; border:0; border-radius:14px; background:var(--lime); }
+.mobile-menu-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding-top:12px; }
+.mobile-menu-actions a { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:13px 12px; border-radius:14px; font-size:.78rem; font-weight:850; }
+.mobile-menu-actions .mobile-availability { background:var(--forest); color:white; }
+.mobile-menu-actions .mobile-contact { background:var(--lime); color:var(--ink); }
 .mobile-langs { display:flex; gap:18px; padding:15px 12px 5px; font-size:.8rem; font-weight:850; }
 
 .hero-place { position:absolute; right:clamp(25px,4vw,58px); top:clamp(25px,4vw,52px); z-index:3; color:white; text-align:right; }
@@ -384,14 +387,7 @@ button, input { font: inherit; }
   .site-header { grid-template-columns:1fr auto; }
 }
 @media (max-width: 900px) {
-  .quick-label { display:none; }
-  .header-quick {
-    width:42px;
-    padding:0;
-    justify-content:center;
-    border-radius:12px;
-    font-size:1rem;
-  }
+  .header-quick { display:none; }
   .language-always { gap:8px !important; font-size:.7rem; }
   .experience-grid { grid-template-columns:1fr; }
   .experience-card { min-height:500px; }
@@ -404,7 +400,6 @@ button, input { font: inherit; }
   .brand-mark { width:38px; height:38px; }
   .language-always { gap:6px !important; }
   .language-always a { font-size:.62rem; }
-  .header-quick { width:36px; min-height:36px; height:36px; }
   .mobile-menu summary { width:36px; height:36px; padding:8px; }
   .experience-card { min-height:440px; border-radius:22px; }
   .experience-copy { padding:24px; }

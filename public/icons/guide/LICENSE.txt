@@ -1,0 +1,4 @@
+Category icons in this folder are custom SVG artwork created for Appartamenti Tiziana.
+Their visual direction was chosen after reviewing Lucide, an open-source icon toolkit
+licensed under the ISC License: https://lucide.dev/
+No Lucide source SVG files are redistributed in this folder.

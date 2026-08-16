@@ -2,21 +2,23 @@
 const { lang = 'it', alternatePaths = { it: '/', en: '/en/', de: '/de/' } } = Astro.props;
 const base = lang === 'it' ? '' : `/${lang}`;
 const labels = lang === 'de'
-  ? { home:'Home', apartments:'Casa Tiziana', live:'Val di Sole erleben', availability:'Verfügbarkeit', contact:'Kontakt' }
+  ? { home:'Home', apartments:'Casa Tiziana', live:'Val di Sole erleben', guide:'Unsere Tipps', availability:'Verfügbarkeit', contact:'Kontakt' }
   : lang === 'en'
-    ? { home:'Home', apartments:'Casa Tiziana', live:'Experience Val di Sole', availability:'Availability', contact:'Contacts' }
-    : { home:'Home', apartments:'Casa Tiziana', live:'Vivi la Val di Sole', availability:'Disponibilità', contact:'Contatti' };
+    ? { home:'Home', apartments:'Casa Tiziana', live:'Experience Val di Sole', guide:'Our tips', availability:'Availability', contact:'Contacts' }
+    : { home:'Home', apartments:'Casa Tiziana', live:'Vivi la Val di Sole', guide:'I nostri consigli', availability:'Disponibilità', contact:'Contatti' };
 
 const menuRoutes = lang === 'it'
   ? [
       ['/', labels.home],
       ['/appartamenti/casa-tiziana/', labels.apartments],
       ['/cosa-fare/', labels.live],
+      ['/guida-ospiti/', labels.guide],
     ]
   : [
       [`${base}/`, labels.home],
       [`${base}/casa-tiziana/`, labels.apartments],
       [`${base}/val-di-sole/`, labels.live],
+      [lang === 'de' ? '/de/gaesteguide/' : '/en/guest-guide/', labels.guide],
     ];
 
 const availabilityHref = lang === 'it' ? '/disponibilita/' : `${base}/availability/`;
@@ -61,6 +63,10 @@ const contactHref = lang === 'it' ? '/contatti/' : `${base}/contacts/`;
       <summary aria-label={lang === 'de' ? 'Menü öffnen' : lang === 'en' ? 'Open menu' : 'Apri il menu'}><span></span><span></span><span></span></summary>
       <div class="mobile-menu-panel">
         {menuRoutes.map(([href,label]) => <a href={href}>{label}</a>)}
+        <div class="mobile-menu-actions">
+          <a class="mobile-availability" href={availabilityHref}>{labels.availability}<span aria-hidden="true">↗</span></a>
+          <a class="mobile-contact" href={contactHref}>{labels.contact}<span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </details>
   </div>

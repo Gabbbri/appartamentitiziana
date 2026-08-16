@@ -16,6 +16,7 @@ const groups = [
   },
   { it: '/disponibilita/', en: '/en/availability/', de: '/de/availability/', images: [] },
   { it: '/contatti/', en: '/en/contacts/', de: '/de/contacts/', images: [] },
+  { it: '/guida-ospiti/', en: '/en/guest-guide/', de: '/de/gaesteguide/', images: [] },
 ];
 
 const escapeXml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');

@@ -88,7 +88,7 @@ export const guestGuideActivities = [
     tags: ['easy_hikes', 'typical_food'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/pagine/il-gusto-dell-inverno-in-val-di-sole/malghe-in-estate',
+    website: 'https://www.visitvaldisole.it/it/activity/malgastablasolo-15289',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.4299888,10.7689657',
     description: {
       it: 'Malga nel Parco Nazionale dello Stelvio, facilmente abbinabile alle Cascate di Saènt. È una meta semplice per unire passeggiata, paesaggio e cucina di montagna nella stessa giornata.',
@@ -131,23 +131,6 @@ export const guestGuideActivities = [
     }
   },
   {
-    id: 'il-tempo-delle-mele',
-    name: 'Agritur Il Tempo delle Mele',
-    location: 'Samoclevo, Caldes',
-    coordinates: { lat: 46.3678507, lng: 10.9386526 },
-    season: 'both',
-    tags: ['restaurants', 'typical_food', 'relax', 'rain'],
-    bookingRecommended: true,
-    driveMinutes: null,
-    website: 'https://www.agriturdellemele.it/it/',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3678507,10.9386526',
-    description: {
-      it: 'Agriturismo tra i meleti di Samoclevo con cucina trentina e area wellness. Interessante soprattutto per una giornata più lenta, per il relax o quando vuoi affiancare al territorio anche un’esperienza gastronomica.',
-      en: 'An agriturismo among the apple orchards of Samoclevo, with Trentino cuisine and a wellness area. A good choice for a slower day, some relaxation or a food-focused local experience.',
-      de: 'Agriturismo zwischen den Apfelgärten von Samoclevo mit Trentiner Küche und Wellnessbereich. Besonders passend für einen ruhigeren Tag, Entspannung oder ein genussorientiertes Erlebnis.'
-    }
-  },
-  {
     id: 'malga-mondent',
     name: 'Restor Natura Malga Mondent',
     location: 'Val di Rabbi',
@@ -162,23 +145,6 @@ export const guestGuideActivities = [
       it: 'Malga panoramica in quota in Val di Rabbi, immersa nei pascoli e orientata a cucina genuina e prodotti locali. Da scegliere quando vuoi trasformare una semplice uscita in montagna in una vera tappa di gusto.',
       en: 'A panoramic high-altitude malga in Val di Rabbi, surrounded by pastures and focused on genuine local food. A good choice when you want to turn a mountain outing into a proper food experience.',
       de: 'Panoramische Alm im Val di Rabbi, umgeben von Weiden und mit Schwerpunkt auf ehrlicher regionaler Küche. Ideal, wenn du einen Bergausflug mit einer echten Genusspause verbinden möchtest.'
-    }
-  },
-  {
-    id: 'bucaneve',
-    name: 'Ristorante Pizzeria Bucaneve',
-    location: 'Commezzadura',
-    coordinates: { lat: 46.320392, lng: 10.8359042 },
-    season: 'both',
-    tags: ['restaurants', 'evening', 'rain'],
-    bookingRecommended: true,
-    driveMinutes: null,
-    website: 'https://www.ilbucanevedicommezzadura.com/',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.320392,10.8359042',
-    description: {
-      it: 'Ristorante, pizzeria e bar a Commezzadura con impostazione familiare e cucina di montagna. Utile anche per famiglie grazie agli spazi esterni e al parco giochi nella bella stagione.',
-      en: 'A family-style restaurant, pizzeria and bar in Commezzadura with mountain cuisine. Particularly convenient for families in good weather thanks to its outdoor space and playground.',
-      de: 'Familienfreundliches Restaurant, Pizzeria und Bar in Commezzadura mit Bergküche. Bei gutem Wetter auch für Familien praktisch, dank Außenbereich und Spielplatz.'
     }
   },
   {
@@ -326,7 +292,7 @@ export const guestGuideActivities = [
     tags: ['relax', 'easy_hikes'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/',
+    website: 'https://www.valdirabbi.com/it/percorso-kneipp',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3997157,10.8442666',
     description: {
       it: 'Percorso benessere all’aperto in Val di Rabbi, pensato per camminare nell’acqua e alternare stimoli diversi secondo il metodo Kneipp. Funziona bene come tappa leggera da abbinare a una giornata nella valle.',
@@ -394,7 +360,7 @@ export const guestGuideActivities = [
     tags: ['easy_hikes', 'high_altitude', 'typical_food'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/stelviobus-rabbi',
+    website: 'https://www.malgamontesole.it/',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3908914,10.7712158',
     description: {
       it: 'Malga panoramica sopra la Val di Rabbi, raggiungibile attraverso la rete di strade e sentieri della valle. Una meta adatta quando vuoi salire di quota ma mantenere la giornata centrata su paesaggio e cucina di montagna.',
@@ -414,7 +380,7 @@ export const guestGuideActivities = [
     website: 'https://www.visitvaldisole.it/it/lakebus',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.2919444,10.7669444',
     description: {
-      it: 'Uno dei laghi più conosciuti della Val di Sole, circondato dal bosco sopra Pellizzano. Puoi raggiungerlo come semplice gita oppure a piedi con itinerari più lunghi; in alta stagione conviene controllare mobilità e parcheggi prima di partire.',
+      it: 'Uno dei laghi più conosciuti della Val di Sole, circondato dal bosco sopra Pellizzano. Puoi raggiungerlo in auto come semplice gita oppure a piedi con itinerari più lunghi; in alta stagione conviene controllare mobilità e parcheggi prima di partire.',
       en: 'One of Val di Sole’s best-known lakes, set in the woods above Pellizzano. You can visit it as an easy outing or reach it on foot via longer routes; in peak season check transport and parking arrangements before leaving.',
       de: 'Einer der bekanntesten Seen im Val di Sole, oberhalb von Pellizzano im Wald gelegen. Als einfache Ausfahrt oder über längere Wanderwege erreichbar; in der Hochsaison vorher Mobilität und Parkregelung prüfen.'
     }
@@ -505,60 +471,145 @@ export const guestGuideActivities = [
     }
   },
   {
-    id: 'torrione-albiolo',
-    name: 'Torrione d’Albiolo',
-    location: 'Passo del Tonale',
-    coordinates: { lat: 46.2996441, lng: 10.5840256 },
-    season: 'summer',
-    tags: ['challenging_hikes', 'high_altitude', 'adventure'],
-    bookingRecommended: false,
-    driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/activity/sentierodegliaustriaciedeglialpini-10443',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.2996441,10.5840256',
-    description: {
-      it: 'Itinerario d’alta quota legato ai sentieri e alle fortificazioni della Grande Guerra, con tratti attrezzati e terreno esposto. È una proposta per escursionisti preparati, non una passeggiata da improvvisare.',
-      en: 'A high-altitude route through First World War paths and fortifications, including equipped and exposed sections. This is for experienced hikers and is not an outing to improvise.',
-      de: 'Hochgebirgstour auf Wegen und Befestigungen des Ersten Weltkriegs, mit gesicherten und ausgesetzten Abschnitten. Nur für vorbereitete Wanderer – keine Tour zum spontanen Losgehen.'
-    }
-  },
-  {
-    id: 'lago-nero-cevedale',
-    name: 'Lago Nero – Laghi del Cevedale',
-    location: 'Val di Peio',
-    coordinates: { lat: 46.427303, lng: 10.6934947 },
-    season: 'summer',
-    tags: ['challenging_hikes', 'high_altitude', 'lakes'],
-    bookingRecommended: false,
-    driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/activity/ilaghidelcevedale-10049',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.427303,10.6934947',
-    description: {
-      it: 'Uno dei laghi glaciali dell’itinerario dei Laghi del Cevedale, in ambiente decisamente alpino. Da inserire solo in una giornata di trekking ben preparata: qui distanza, quota e meteo contano davvero.',
-      en: 'One of the glacial lakes on the Laghi del Cevedale route, in a genuinely alpine setting. Best included only in a properly planned trekking day, where distance, altitude and weather really matter.',
-      de: 'Einer der Gletscherseen auf der Tour zu den Cevedale-Seen, in echtem Hochgebirgsambiente. Nur als gut geplante Trekkingtour – Distanz, Höhe und Wetter spielen hier eine echte Rolle.'
-    }
-  },
-  {
-    id: 'passo-cercen',
-    name: 'Passo Cercen',
-    location: 'Val di Peio / Val di Rabbi',
-    coordinates: { lat: 46.3824757, lng: 10.7256194 },
-    season: 'summer',
-    tags: ['challenging_hikes', 'high_altitude'],
-    bookingRecommended: false,
-    driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/activity/malgaborche-41559',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3824757,10.7256194',
-    description: {
-      it: 'Passo a 2.623 metri tra Val di Peio e Val di Rabbi, raggiunto con una lunga salita attraverso malghe e praterie alpine. Panorama notevole, ma è una vera escursione di montagna e richiede gamba e condizioni adatte.',
-      en: 'A 2,623-metre pass between Val di Peio and Val di Rabbi, reached via a long climb through alpine pastures and mountain huts. Great views, but this is a real mountain hike requiring fitness and suitable conditions.',
-      de: '2.623 Meter hoher Pass zwischen Val di Peio und Val di Rabbi, erreichbar über einen langen Anstieg durch Almen und alpine Wiesen. Großartiges Panorama, aber eine echte Bergtour mit entsprechendem Konditions- und Wetteranspruch.'
-    }
-  },
+  id: 'diga-careser',
+  name: 'Diga e Lago del Careser',
+  location: 'Val di Peio',
+  coordinates: { lat: 46.415111, lng: 10.680992 },
+  season: 'summer',
+  tags: ['challenging_hikes', 'high_altitude', 'lakes'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/esperienze/andar-per-monti-larici-di-cavaion-laghi-del-cevedale',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Diga+del+Careser+Peio',
+  description: {
+    it: 'Una delle escursioni più belle nella zona del Cevedale: si sale fino alla grande diga del Careser, circondata da un ambiente alpino aperto e spettacolare. È una vera giornata di trekking, con quota e dislivello importanti, quindi meglio partire preparati e con meteo stabile.',
+    en: 'One of the most rewarding hikes in the Cevedale area, leading to the large Careser reservoir in a wide and spectacular alpine setting. This is a proper trekking day with significant altitude and elevation gain, so good preparation and stable weather are important.',
+    de: 'Eine der schönsten Wanderungen im Cevedale-Gebiet führt zum großen Careser-Stausee in einer offenen und eindrucksvollen Hochgebirgslandschaft. Eine richtige Tagestour mit beträchtlicher Höhe und Höhendifferenz – gute Vorbereitung und stabiles Wetter sind wichtig.'
+  }
+},
+{
+  id: 'ghiacciaio-presena',
+  name: 'Ghiacciaio Presena e Panorama 3000',
+  location: 'Passo del Tonale',
+  coordinates: { lat: 46.2208, lng: 10.5788 },
+  season: 'summer',
+  tags: ['easy_hikes', 'high_altitude'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/activity/presena_gletscher-24338',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ghiacciaio+Presena+Passo+del+Tonale',
+  description: {
+    it: 'Uno dei modi più semplici per arrivare davvero in alta montagna: dal Passo del Tonale si sale con gli impianti fino a Passo Paradiso e poi verso il Presena, sfiorando quota 3000 metri. Panorami enormi sull’Adamello-Presanella e possibilità di fare anche brevi passeggiate in quota.',
+    en: 'One of the easiest ways to experience real high mountains: lifts take you from Passo del Tonale to Passo Paradiso and then towards Presena, almost reaching 3,000 metres. Expect huge views over the Adamello-Presanella group and the option of short walks at altitude.',
+    de: 'Eine der einfachsten Möglichkeiten, echtes Hochgebirge zu erleben: Vom Passo del Tonale geht es mit den Liften zum Passo Paradiso und weiter Richtung Presena bis fast auf 3.000 Meter. Große Ausblicke auf die Adamello-Presanella-Gruppe und kurze Wanderungen in der Höhe sind möglich.'
+  }
+},
+{
+  id: 'cascate-valorz',
+  name: 'Cascate di Valorz',
+  location: 'Val di Rabbi',
+  coordinates: { lat: 46.407, lng: 10.833 },
+  season: 'both',
+  tags: ['easy_hikes'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/activity/kneippcourse_valorzwaterfalls-41657',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cascate+di+Valorz+Rabbi',
+  description: {
+    it: 'Una passeggiata molto piacevole nella parte più vicina della Val di Rabbi, tra bosco, masi e il torrente Valorz. Le cascate sono belle d’estate e ancora più particolari in inverno quando il gelo trasforma la conca in un piccolo anfiteatro di ghiaccio.',
+    en: 'A very pleasant walk in the lower Val di Rabbi, through woods, traditional farmhouses and the Valorz stream. The waterfalls are beautiful in summer and especially striking in winter when the cold turns the valley into a small amphitheatre of ice.',
+    de: 'Eine sehr schöne Wanderung im unteren Val di Rabbi durch Wald, traditionelle Höfe und entlang des Valorz-Bachs. Im Sommer sind die Wasserfälle sehenswert, im Winter verwandelt Frost das Tal in ein kleines Amphitheater aus Eis.'
+  }
+},
+{
+  id: 'croce-della-pace',
+  name: 'Croce della Pace e Laghi del Malghet',
+  location: 'Marilleva',
+  coordinates: { lat: 46.295, lng: 10.801 },
+  season: 'summer',
+  tags: ['challenging_hikes', 'high_altitude', 'lakes'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/activity/tour-26292',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Croce+della+Pace+Mezzana',
+  description: {
+    it: 'Escursione panoramica sopra Marilleva che passa dai due Laghi del Malghet e sale fino alla Croce della Pace. Il tratto finale raggiunge una cresta rocciosa e richiede passo sicuro: una bella scelta per chi cerca una giornata di montagna più impegnativa.',
+    en: 'A panoramic hike above Marilleva passing the two Malghet lakes before climbing to the Cross of Peace. The final section reaches a rocky ridge and requires a confident step, making this a good choice for a more demanding mountain day.',
+    de: 'Panoramische Wanderung oberhalb von Marilleva über die beiden Malghet-Seen bis zum Friedenskreuz. Der letzte Abschnitt führt auf einen felsigen Grat und verlangt Trittsicherheit – eine gute Wahl für einen anspruchsvolleren Bergtag.'
+  }
+},
+{
+  id: 'rifugio-vioz',
+  name: 'Rifugio Mantova al Vioz',
+  location: 'Peio',
+  coordinates: { lat: 46.3993132, lng: 10.635833 },
+  season: 'summer',
+  tags: ['challenging_hikes', 'high_altitude'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.prenotarifugi.cai.it/dettaglio/?id_cai=921800101',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3993132,10.635833',
+  description: {
+    it: 'Una delle grandi escursioni dell’alta Val di Peio: il Rifugio Vioz si trova a 3535 metri, poco sotto la cima. Conviene salire da Peio Fonti prima con la telecabina fino a Tarlenta e poi con la seggiovia Doss dei Gembri, ma da lì resta comunque una lunga salita in alta montagna. Solo per escursionisti allenati e con condizioni meteo adatte.',
+    en: 'One of the major hikes of upper Val di Peio: Rifugio Vioz sits at 3,535 metres, just below the summit. It makes sense to use the gondola from Peio Fonti to Tarlenta and then the Doss dei Gembri chairlift, but a long high-altitude climb still remains. Recommended only for fit hikers and suitable weather conditions.',
+    de: 'Eine der großen Touren im oberen Val di Peio: Das Rifugio Vioz liegt auf 3.535 Metern knapp unterhalb des Gipfels. Sinnvoll ist die Auffahrt von Peio Fonti mit der Gondel nach Tarlenta und anschließend mit dem Sessellift Doss dei Gembri, doch danach bleibt noch ein langer Aufstieg im Hochgebirge. Nur für trainierte Wanderer bei geeigneten Wetterbedingungen.'
+  }
+},
+{
+  id: 'malga-valbiolo',
+  name: 'Malga Valbiolo e Villaggio delle Marmotte',
+  location: 'Passo del Tonale',
+  coordinates: { lat: 46.265, lng: 10.602 },
+  season: 'summer',
+  tags: ['easy_hikes', 'high_altitude', 'relax'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/activity/tour-28072',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Malga+Valbiolo+Passo+del+Tonale',
+  description: {
+    it: 'Passeggiata panoramica dal Passo del Tonale attraverso i prati d’alta quota fino a Malga Valbiolo. In cima trovi anche un piccolo lago e il Villaggio delle Marmotte, particolarmente adatto alle famiglie. Se vuoi accorciare la giornata puoi utilizzare la seggiovia Valbiolo.',
+    en: 'A panoramic walk from Passo del Tonale through high-altitude meadows to Malga Valbiolo. At the top there is also a small lake and the Marmot Village, especially suitable for families. The Valbiolo chairlift can be used to make the outing shorter.',
+    de: 'Panoramische Wanderung vom Passo del Tonale durch Hochgebirgswiesen zur Malga Valbiolo. Oben befinden sich auch ein kleiner See und das Murmeltierdorf, besonders schön für Familien. Wer die Tour verkürzen möchte, kann den Valbiolo-Sessellift nutzen.'
+  }
+},
+{
+  id: 'castello-san-michele',
+  name: 'Castello San Michele - Ossana',
+  location: 'Ossana',
+  coordinates: { lat: 46.306, lng: 10.737 },
+  season: 'both',
+  tags: ['relax'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/castello-san-michele',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Castello+San+Michele+Ossana',
+  description: {
+    it: 'Il castello che domina Ossana è una delle visite culturali più interessanti della valle. Puoi salire nel mastio, visitare le mura con audioguida e poi fare due passi nel borgo. In estate ospita spesso laboratori ed eventi; nel periodo natalizio Ossana si riempie dei suoi famosi presepi.',
+    en: 'The castle overlooking Ossana is one of the most interesting cultural visits in the valley. You can climb the tower, explore the walls with an audio guide and then walk through the village. Summer often brings events and workshops, while at Christmas Ossana becomes famous for its nativity displays.',
+    de: 'Die Burg oberhalb von Ossana gehört zu den interessantesten kulturellen Zielen im Tal. Du kannst den Turm besteigen, die Mauern mit Audioguide erkunden und anschließend durch das Dorf spazieren. Im Sommer gibt es häufig Veranstaltungen, zur Weihnachtszeit ist Ossana für seine vielen Krippen bekannt.'
+  }
+},
+{
+  id: 'acquacenter-male',
+  name: 'Acquacenter Val di Sole',
+  location: 'Malé',
+  coordinates: { lat: 46.350, lng: 10.916 },
+  season: 'both',
+  tags: ['relax', 'rain'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.acquacentermale.com/',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Acquacenter+Val+di+Sole+Male',
+  description: {
+    it: 'La piscina pubblica di Malé è una soluzione molto comoda quando vuoi rallentare o quando il meteo rovina i programmi. Ci sono una vasca da 25 metri, una piscina relax con idromassaggio e una vasca dedicata ai bambini, tutte al coperto.',
+    en: 'Malé’s public swimming centre is a very convenient option for a slower day or when the weather ruins outdoor plans. It has a 25-metre pool, a relaxation pool with hydromassage and a children’s pool, all indoors.',
+    de: 'Das öffentliche Schwimmbad von Malé ist ideal für einen ruhigen Tag oder wenn das Wetter die Outdoor-Pläne durchkreuzt. Es gibt ein 25-Meter-Becken, ein Entspannungsbecken mit Hydromassage und ein Kinderbecken, alle überdacht.'
+  }
+},
   {
     id: 'rifugio-tuckett',
     name: 'Rifugio Tuckett e Sella',
-    location: 'Dolomiti di Brenta',
+    location: 'Dolomiti di Brenta - Vallesinella',
     coordinates: { lat: 46.191932, lng: 10.882039 },
     season: 'summer',
     tags: ['easy_hikes', 'high_altitude'],
@@ -581,10 +632,10 @@ export const guestGuideActivities = [
     tags: ['lakes', 'easy_hikes', 'relax'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.pnab.it/poi/val-di-tovel/',
+    website: 'https://www.visittrentino.info/it/guida/natura/laghi/lago-di-tovel_md_2273',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.2604138,10.9489099',
     description: {
-      it: 'Grande lago naturale ai piedi delle Dolomiti di Brenta, fuori dalla Val di Sole ma abbastanza vicino per una gita di giornata. In estate accessi, parcheggi e navette sono regolati: meglio controllare il sito del Parco prima di partire.',
+      it: 'Grande lago naturale ai piedi delle Dolomiti di Brenta, fuori dalla Val di Sole ma abbastanza vicino per una gita in giornata. In estate accessi, parcheggi e navette sono regolati: meglio controllare il sito del Parco prima di partire.',
       en: 'A large natural lake beneath the Brenta Dolomites, outside Val di Sole but close enough for a day trip. Summer access, parking and shuttle services are regulated, so check the Park website before leaving.',
       de: 'Großer Natursee am Fuß der Brenta-Dolomiten, außerhalb des Val di Sole, aber gut für einen Tagesausflug erreichbar. Im Sommer sind Zufahrt, Parken und Shuttle geregelt – vorher die Park-Website prüfen.'
     }
