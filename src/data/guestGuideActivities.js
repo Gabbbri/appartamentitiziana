@@ -590,6 +590,108 @@ export const guestGuideActivities = [
   }
 },
 {
+  id: 'castel-thun',
+  name: 'Castel Thun',
+  location: 'Vigo di Ton – Val di Non',
+  coordinates: { lat: 46.2877, lng: 11.0905 },
+  season: 'both',
+  tags: ['relax', 'rain'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.buonconsiglio.it/castel-thun/organizza-la-tua-visita/',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Castel+Thun+Vigo+di+Ton',
+  description: {
+    it: 'Uno dei castelli più belli del Trentino, immerso nei meleti della Val di Non. Vale la visita sia per gli ambienti interni e gli arredi storici sia per il complesso di mura, cortili e giardini che domina la valle. Una bella alternativa quando vuoi fare qualcosa di diverso dalla montagna.',
+    en: 'One of the most beautiful castles in Trentino, surrounded by the apple orchards of Val di Non. It is worth visiting both for its historic interiors and furnishings and for the walls, courtyards and gardens overlooking the valley. A great alternative when you want a break from mountain activities.',
+    de: 'Eines der schönsten Schlösser im Trentino, umgeben von den Apfelgärten des Val di Non. Sehenswert sind sowohl die historischen Innenräume und Möbel als auch Mauern, Höfe und Gärten mit Blick über das Tal. Eine schöne Abwechslung zu einem Tag in den Bergen.'
+  }
+},
+{
+  id: 'forti-del-tonale',
+  name: 'Forti del Tonale',
+  location: 'Passo del Tonale',
+  coordinates: { lat: 46.257, lng: 10.584 },
+  season: 'summer',
+  tags: ['easy_hikes', 'high_altitude'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/activity/passotonalefortemeroefortezaccarana-38242',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ospizio+San+Bartolomeo+Passo+Tonale',
+  description: {
+    it: 'Una camminata molto particolare sull’altopiano del Tonale, seguendo le vecchie strade militari tra Forte Mero, le Caserme di Strino e Forte Zaccarana. Il percorso è panoramico e quasi sempre comodo, con resti della Prima Guerra Mondiale sparsi lungo il tragitto. Se ti interessa la storia, lungo la strada che sale da Vermiglio trovi anche Forte Strino, il meglio conservato della zona.',
+    en: 'A very unusual walk across the Tonale plateau, following old military roads between Forte Mero, the Strino barracks and Forte Zaccarana. The route is panoramic and mostly easy underfoot, with First World War remains scattered along the way. If you are interested in history, Forte Strino, the best-preserved fort in the area, is also found along the road up from Vermiglio.',
+    de: 'Eine besondere Wanderung über das Tonale-Plateau auf alten Militärstraßen zwischen Forte Mero, den Strino-Kasernen und Forte Zaccarana. Die Strecke ist aussichtsreich und überwiegend angenehm zu gehen, mit zahlreichen Überresten aus dem Ersten Weltkrieg. Wer sich für Geschichte interessiert, findet an der Straße von Vermiglio außerdem Forte Strino, die am besten erhaltene Festung der Gegend.'
+  }
+},
+{
+  id: 'case-volanti-pejo',
+  name: 'Le Case Volanti',
+  location: 'Peio',
+  coordinates: { lat: 46.363, lng: 10.666 },
+  season: 'summer',
+  tags: ['easy_hikes', 'adventure', 'relax'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/le-case-volanti-pejo',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pejo+Kinderland+Tarlenta',
+  description: {
+    it: 'Un percorso nel bosco pensato soprattutto per le famiglie, con cinque casette sospese tra i larici e piccoli giochi e attività lungo il sentiero. Si raggiunge comodamente con la telecabina da Peio Fonti fino a Tarlenta e il giro richiede circa 2-3 ore senza dislivelli impegnativi.',
+    en: 'A woodland trail designed especially for families, with five small houses suspended among the larch trees and games and activities along the route. It is easily reached by gondola from Peio Fonti to Tarlenta, and the full loop takes around 2-3 hours without demanding elevation gain.',
+    de: 'Ein Waldweg speziell für Familien mit fünf zwischen den Lärchen schwebenden Häuschen sowie Spielen und kleinen Aktivitäten entlang der Strecke. Er ist bequem mit der Gondel von Peio Fonti nach Tarlenta erreichbar; für die Runde solltest du etwa 2-3 Stunden einplanen, ohne größere Höhenunterschiede.'
+  }
+},
+{
+  id: 'bike-park-daolasa',
+  name: 'Bike Park Val di Sole',
+  location: 'Daolasa – Commezzadura',
+  coordinates: { lat: 46.312, lng: 10.839 },
+  season: 'summer',
+  tags: ['adventure'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/bike-park-val-di-sole',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Daolasa+Bike+Park+Val+di+Sole',
+  description: {
+    it: 'Se ti piace la mountain bike, qui sei nel posto giusto: da Daolasa parte la telecabina che serve il Bike Park Val di Sole, teatro delle gare di Coppa del Mondo. Ci sono quattro trail di diversa difficoltà, compresa la leggendaria Black Snake. È downhill vero: servono tecnica, protezioni e una bici adatta.',
+    en: 'If you are into mountain biking, this is the place to be. The Daolasa gondola serves the Val di Sole Bike Park, home to World Cup races. There are four downhill trails of different difficulty levels, including the legendary Black Snake. This is proper downhill riding, so skills, protection and a suitable bike are essential.',
+    de: 'Wenn du Mountainbike liebst, bist du hier genau richtig. Die Gondel von Daolasa erschließt den Bike Park Val di Sole, Austragungsort von Weltcup-Rennen. Es gibt vier Downhill-Strecken unterschiedlicher Schwierigkeit, darunter die legendäre Black Snake. Das ist echter Downhill-Sport – Fahrtechnik, Protektoren und ein geeignetes Bike sind Pflicht.'
+  }
+},
+{
+  id: 'area-faunistica-runcal',
+  name: 'Area Faunistica Runcal',
+  location: 'Peio',
+  coordinates: { lat: 46.365, lng: 10.673 },
+  season: 'both',
+  tags: ['easy_hikes', 'relax'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/info/area-faunistica',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Area+Faunistica+Runcal+Peio',
+  description: {
+    it: 'Una piccola area faunistica del Parco Nazionale dello Stelvio dove puoi osservare da vicino soprattutto cervi e caprioli. Si trova tra Peio Fonti e Peio Paese e si raggiunge anche con una breve passeggiata: una bella idea per famiglie o per una giornata più tranquilla.',
+    en: 'A small wildlife area of Stelvio National Park where you can see mainly deer and roe deer at close range. It lies between Peio Fonti and Peio Paese and can also be reached with a short walk, making it a nice option for families or a quieter day.',
+    de: 'Ein kleines Wildgehege des Nationalparks Stilfserjoch, in dem man vor allem Hirsche und Rehe aus der Nähe beobachten kann. Es liegt zwischen Peio Fonti und Peio Paese und ist auch über einen kurzen Spaziergang erreichbar – ideal für Familien oder einen ruhigeren Tag.'
+  }
+},
+{
+  id: 'val-maleda',
+  name: 'Val Maleda e Malga Maleda Alta',
+  location: 'Val di Rabbi',
+  coordinates: { lat: 46.425, lng: 10.851 },
+  season: 'summer',
+  tags: ['challenging_hikes', 'high_altitude', 'typical_food'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/activity/malgamaleda_baitforborida-38697',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Malga+Maleda+Alta+Rabbi',
+  description: {
+    it: 'Una delle valli laterali più belle e tranquille della Val di Rabbi. Il sentiero sale tra boschi, pascoli, ruscelli e cascate fino a Malga Maleda Alta, a oltre 2000 metri, con grandi panorami sul gruppo dell’Ortles-Cevedale. È una camminata vera, ma il posto ripaga ampiamente la fatica.',
+    en: 'One of the most beautiful and peaceful side valleys of Val di Rabbi. The trail climbs through woods, pastures, streams and waterfalls to Malga Maleda Alta, above 2,000 metres, with wide views over the Ortles-Cevedale group. It is a proper hike, but the scenery easily rewards the effort.',
+    de: 'Eines der schönsten und ruhigsten Seitentäler des Val di Rabbi. Der Weg führt durch Wälder, Almwiesen, Bäche und Wasserfälle hinauf zur Malga Maleda Alta auf über 2.000 Metern, mit weitem Blick auf die Ortler-Cevedale-Gruppe. Eine richtige Wanderung, deren Landschaft die Mühe mehr als belohnt.'
+  }
+},
+{
   id: 'acquacenter-male',
   name: 'Acquacenter Val di Sole',
   location: 'Malé',
@@ -640,6 +742,74 @@ export const guestGuideActivities = [
       de: 'Großer Natursee am Fuß der Brenta-Dolomiten, außerhalb des Val di Sole, aber gut für einen Tagesausflug erreichbar. Im Sommer sind Zufahrt, Parken und Shuttle geregelt – vorher die Park-Website prüfen.'
     }
   },
+  {
+  id: 'ciaspolate-val-di-sole',
+  name: 'Ciaspolate in Val di Sole',
+  location: 'Val di Sole',
+  coordinates: { lat: 46.309, lng: 10.800 },
+  season: 'winter',
+  tags: ['easy_hikes', 'relax'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/outdoor/scegli-la-tua-avventura/ciaspole-e-passeggiate',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Val+di+Sole',
+  description: {
+    it: 'Quando la valle è coperta di neve, le ciaspole sono uno dei modi più belli per viverla lontano dalle piste. Ci sono itinerari facili tra boschi e masi, passeggiate verso malghe e percorsi più lunghi in quota. Nel link trovi una raccolta di itinerari e informazioni aggiornate: scegli sempre il percorso in base alle condizioni della neve e alla tua esperienza.',
+    en: 'When snow covers the valley, snowshoeing is one of the best ways to explore it away from the ski slopes. There are easy routes through woods and traditional farmhouses, walks to alpine huts and longer high-altitude itineraries. The link includes a selection of routes and updated information: always choose according to snow conditions and your experience.',
+    de: 'Wenn Schnee das Tal bedeckt, gehören Schneeschuhwanderungen zu den schönsten Möglichkeiten, die Landschaft abseits der Skipisten zu entdecken. Es gibt leichte Wege durch Wälder und Höfe, Touren zu Almen und längere Routen in höheren Lagen. Über den Link findest du verschiedene Touren und aktuelle Informationen – wähle die Strecke immer passend zu Schneelage und Erfahrung.'
+  }
+},
+{
+  id: 'freeride-tonale-presena',
+  name: 'Freeride al Tonale e Presena',
+  location: 'Passo del Tonale',
+  coordinates: { lat: 46.258, lng: 10.580 },
+  season: 'winter',
+  tags: ['adventure', 'ski_snowboard', 'high_altitude'],
+  bookingRecommended: true,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/freeride',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Passo+del+Tonale+Presena',
+  description: {
+    it: 'Il Tonale e il Presena sono tra le zone più interessanti per il freeride, con grandi pendii d’alta quota e itinerari fuoripista come la famosa Sgualdrina. È però vera montagna invernale: questa non è un’attività da improvvisare. Se vuoi provarla, fallo con una guida o un maestro esperto di freeride e con tutta l’attrezzatura di sicurezza necessaria.',
+    en: 'Tonale and Presena are among the most interesting freeride areas in the region, with wide high-altitude slopes and off-piste itineraries such as the famous Sgualdrina. This is real winter mountain terrain, not something to improvise. If you want to try it, go with a qualified freeride guide or instructor and the appropriate safety equipment.',
+    de: 'Tonale und Presena gehören zu den interessantesten Freeride-Gebieten der Region, mit weiten Hängen im Hochgebirge und bekannten Varianten wie der Sgualdrina. Das ist echtes winterliches Hochgebirge und nichts für spontane Alleingänge. Wer es ausprobieren möchte, sollte mit einem erfahrenen Freeride-Guide oder Skilehrer und vollständiger Sicherheitsausrüstung unterwegs sein.'
+  }
+},
+{
+  id: 'fat-bike-inverno',
+  name: 'Fat bike sulla neve',
+  location: 'Val di Sole',
+  coordinates: { lat: 46.325, lng: 10.870 },
+  season: 'winter',
+  tags: ['adventure'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/fat-bike',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Val+di+Sole+Fat+Bike',
+  description: {
+    it: 'Se la bici non la vuoi lasciare in garage nemmeno d’inverno, puoi provare una fat bike o una e-fat bike sulle strade e sui percorsi innevati della valle. Le gomme molto larghe lavorano bene sulla neve battuta e rendono l’esperienza completamente diversa dalla MTB estiva. In valle trovi anche noleggi e proposte accompagnate.',
+    en: 'If you do not want to leave the bike in the garage during winter, try a fat bike or e-fat bike on the valley’s snowy roads and trails. The very wide tyres work particularly well on packed snow and make the experience completely different from summer mountain biking. Rentals and guided experiences are also available locally.',
+    de: 'Wenn du auch im Winter nicht auf das Rad verzichten möchtest, kannst du die verschneiten Wege des Tals mit Fatbike oder E-Fatbike erkunden. Die besonders breiten Reifen funktionieren vor allem auf festgefahrenem Schnee gut und sorgen für ein ganz anderes Fahrgefühl als beim sommerlichen Mountainbiken. Im Tal gibt es auch Verleihmöglichkeiten und geführte Touren.'
+  }
+},
+{
+  id: 'stadio-del-ghiaccio-male',
+  name: 'Stadio del Ghiaccio di Malé',
+  location: 'Malé',
+  coordinates: { lat: 46.350, lng: 10.915 },
+  season: 'winter',
+  tags: ['relax'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: 'https://www.visitvaldisole.it/it/info/stadio-del-ghiaccio',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Stadio+del+Ghiaccio+Male+TN',
+  description: {
+    it: 'Per una serata diversa o una giornata più tranquilla, a Malé trovi lo Stadio del Ghiaccio con pista artificiale e noleggio pattini. È comodo anche se non hai mai pattinato e, oltre al pattinaggio libero, vengono organizzate attività e corsi. Controlla gli orari prima di andare perché variano durante la stagione.',
+    en: 'For a different evening or a more relaxed winter day, Malé has its own ice rink with an artificial surface and skate rental. It is a good option even if you have never skated before, with public skating as well as organised activities and lessons. Check the opening times before going, as they vary during the season.',
+    de: 'Für einen etwas anderen Abend oder einen ruhigeren Wintertag gibt es in Malé ein eigenes Eisstadion mit künstlich gekühlter Eisfläche und Schlittschuhverleih. Es eignet sich auch für Anfänger; neben freiem Eislaufen werden verschiedene Aktivitäten und Kurse angeboten. Die Öffnungszeiten solltest du vorher prüfen, da sie sich im Laufe der Saison ändern.'
+  }
+},
   {
     id: 'san-romedio',
     name: 'Santuario di San Romedio',

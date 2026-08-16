@@ -153,6 +153,67 @@ const filterOrder = [
   'typical_food',
 ];
 
+const officialSitesCopy = {
+  it: {
+    kicker: 'Non fermarti ai nostri consigli',
+    title: 'Se vuoi approfondire',
+    text: 'I nostri consigli sono solo un punto di partenza. Qui trovi i principali siti del territorio per scoprire eventi, attività e tante altre idee durante il tuo soggiorno.',
+    descriptions: {
+      valDiSole: 'Tutta la Val di Sole',
+      valDiPejo: 'Peio e Parco dello Stelvio',
+      campiglio: 'Campiglio e Dolomiti di Brenta',
+      trentino: 'Idee in tutto il Trentino',
+    },
+  },
+  en: {
+    kicker: 'Go beyond our recommendations',
+    title: 'If you want to explore further',
+    text: 'Our recommendations are only a starting point. Here you’ll find the main local tourism websites for events, activities and plenty more ideas during your stay.',
+    descriptions: {
+      valDiSole: 'Everything around Val di Sole',
+      valDiPejo: 'Peio and Stelvio National Park',
+      campiglio: 'Campiglio and the Brenta Dolomites',
+      trentino: 'Ideas from across Trentino',
+    },
+  },
+  de: {
+    kicker: 'Mehr als nur unsere Tipps',
+    title: 'Wenn du noch tiefer eintauchen möchtest',
+    text: 'Unsere Empfehlungen sind nur ein Ausgangspunkt. Hier findest du die wichtigsten Tourismusseiten der Region mit Veranstaltungen, Aktivitäten und vielen weiteren Ideen für deinen Aufenthalt.',
+    descriptions: {
+      valDiSole: 'Alles rund ums Val di Sole',
+      valDiPejo: 'Peio und Nationalpark Stilfserjoch',
+      campiglio: 'Campiglio und Brenta-Dolomiten',
+      trentino: 'Ideen aus dem ganzen Trentino',
+    },
+  },
+};
+
+const officialCopy = officialSitesCopy[lang];
+
+const officialSites = [
+  {
+    name: 'Visit Val di Sole',
+    description: officialCopy.descriptions.valDiSole,
+    href: `https://www.visitvaldisole.it/${lang}`,
+  },
+  {
+    name: 'Visit Val di Pejo',
+    description: officialCopy.descriptions.valDiPejo,
+    href: `https://www.visitvaldipejo.it/${lang}`,
+  },
+  {
+    name: 'Campiglio Dolomiti',
+    description: officialCopy.descriptions.campiglio,
+    href: `https://www.campigliodolomiti.it/${lang}`,
+  },
+  {
+    name: 'Visit Trentino',
+    description: officialCopy.descriptions.trentino,
+    href: `https://www.visittrentino.info/${lang}`,
+  },
+];
+
 const iconByTag = {
   easy_hikes: '/icons/guide/easy-hikes.svg',
   challenging_hikes: '/icons/guide/challenging-hikes.svg',
@@ -184,6 +245,33 @@ const iconByTag = {
       <h1 class="page-title">{copy.title}</h1>
       <p class="page-lede">{copy.intro}</p>
     </header>
+
+    <section class="section guide-resources-section">
+      <div class="guide-resources">
+        <div class="guide-resources-copy">
+          <span class="kicker">{officialCopy.kicker}</span>
+          <h2>{officialCopy.title}</h2>
+          <p>{officialCopy.text}</p>
+        </div>
+
+        <div class="guide-resource-links">
+          {officialSites.map((site) => (
+            <a
+              class="guide-resource-link"
+              href={site.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="guide-resource-text">
+                <strong>{site.name}</strong>
+                <span>{site.description}</span>
+              </span>
+              <span class="guide-resource-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
 
     <section class="section guide-browser-section">
       <div class="guide-browser">
@@ -397,6 +485,84 @@ const iconByTag = {
     .guest-guide-hero {
       padding-bottom: 56px;
       background: transparent;
+    }
+
+    .guide-resources-section {
+      padding-top: 12px;
+      padding-bottom: 48px;
+      background: white;
+    }
+
+    .guide-resources {
+      display: grid;
+      grid-template-columns: minmax(240px, .85fr) minmax(0, 1.15fr);
+      gap: clamp(28px, 5vw, 72px);
+      max-width: 1400px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .guide-resources-copy h2 {
+      margin: 14px 0 12px;
+      max-width: 560px;
+      font-size: clamp(1.7rem, 3vw, 2.7rem);
+      line-height: 1.04;
+      letter-spacing: -.045em;
+    }
+
+    .guide-resources-copy p {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .guide-resource-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .guide-resource-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      min-height: 88px;
+      padding: 17px 18px;
+      border: 1.5px solid rgba(92, 151, 119, .46);
+      border-radius: 16px;
+      background: #fbfcf8;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .guide-resource-link:hover {
+      transform: translateY(-2px);
+      background: #f2f6eb;
+      border-color: rgba(92, 151, 119, .72);
+    }
+
+    .guide-resource-text {
+      display: grid;
+      gap: 4px;
+    }
+
+    .guide-resource-text strong {
+      color: var(--forest);
+      font-size: .94rem;
+    }
+
+    .guide-resource-text span {
+      color: var(--muted);
+      font-size: .75rem;
+      line-height: 1.35;
+    }
+
+    .guide-resource-arrow {
+      flex: 0 0 auto;
+      color: var(--forest);
+      font-size: 1rem;
+      font-weight: 900;
     }
 
     .guide-browser-section {
@@ -726,6 +892,25 @@ const iconByTag = {
     }
 
     @media (max-width: 760px) {
+      .guide-resources-section {
+        padding-top: 0;
+        padding-bottom: 34px;
+      }
+
+      .guide-resources {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .guide-resource-links {
+        grid-template-columns: 1fr;
+      }
+
+      .guide-resource-link {
+        min-height: 76px;
+        padding: 14px 16px;
+      }
+
       .guide-browser-section {
         padding-top: 22px;
       }
