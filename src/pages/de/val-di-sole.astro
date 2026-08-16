@@ -110,6 +110,23 @@ const activityLinks = {
     </a>
   </section>
 
+
+  <section class="section events-highlight-section">
+    <div class="events-highlight">
+      <div class="events-highlight-copy">
+        <span class="kicker">Hier ist immer etwas los</span>
+        <h2>Schau nach, was während deines Aufenthalts stattfindet</h2>
+        <p>Konzerte, Feste, Märkte, Veranstaltungen in den Bergen und Termine in den Dörfern wechseln im Laufe der Saison. Bevor du deinen Tag planst, wirf einen Blick in den Kalender: Vielleicht ist genau während deines Aufenthalts etwas Schönes dabei.</p>
+      </div>
+      <a
+        class="events-highlight-cta"
+        href="https://www.visitvaldisole.it/de/veranstaltungen"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Events entdecken ↗</a>
+    </div>
+  </section>
+
   <section class="section guide-promo-section">
     <div class="guide-promo-panel">
       <div>
@@ -139,6 +156,13 @@ const activityLinks = {
     .experience-card-link:hover { transform: translateY(-3px); }
     .experience-more { display: inline-block; margin-top: 16px; color: white; font-size: .72rem; font-weight: 850; letter-spacing: .02em; }
     .experience-card .experience-copy h2 { color: white; }
+    .events-highlight-section { padding-top: 24px; padding-bottom: 8px; }
+    .events-highlight { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 36px; align-items: end; padding: clamp(28px, 4vw, 48px); border: 2px solid rgba(92, 151, 119, .58); border-radius: var(--radius); background: #fbfcf8; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .events-highlight:hover { transform: translateY(-2px); background: #f2f6eb; border-color: rgba(92, 151, 119, .82); }
+    .events-highlight-copy h2 { margin: 14px 0 12px; max-width: 760px; font-size: clamp(1.9rem, 3.5vw, 3.5rem); line-height: 1; letter-spacing: -.05em; }
+    .events-highlight-copy p { max-width: 820px; margin: 0; color: var(--muted); line-height: 1.6; }
+    .events-highlight-cta { white-space: nowrap; color: var(--forest); font-size: .82rem; font-weight: 850; border-bottom: 1px solid currentColor; padding-bottom: 4px; text-decoration: none; transition: opacity .18s ease; }
+    .events-highlight-cta:hover { opacity: .68; }
     .guide-promo-section { padding-top: 24px; }
     .guide-promo-panel { display: grid; grid-template-columns: .8fr 1.2fr; gap: 7vw; padding: clamp(30px, 5vw, 64px); border-radius: var(--radius); background: var(--lime); }
     .guide-promo-panel h2 { margin: 16px 0 0; font-size: clamp(2rem, 4vw, 4rem); line-height: .98; letter-spacing: -.055em; }
@@ -148,6 +172,8 @@ const activityLinks = {
       .experience-resources { grid-template-columns: 1fr; gap: 22px; }
       .experience-resource-links { grid-template-columns: 1fr; }
       .experience-resource-link { min-height: 76px; padding: 14px 16px; }
+      .events-highlight { grid-template-columns: 1fr; gap: 20px; align-items: start; }
+      .events-highlight-cta { justify-self: start; }
       .guide-promo-panel { grid-template-columns: 1fr; }
     }
   </style>

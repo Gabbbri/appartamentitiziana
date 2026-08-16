@@ -153,66 +153,31 @@ const filterOrder = [
   'typical_food',
 ];
 
-const officialSitesCopy = {
+const eventsByLang = {
   it: {
-    kicker: 'Non fermarti ai nostri consigli',
-    title: 'Se vuoi approfondire',
-    text: 'I nostri consigli sono solo un punto di partenza. Qui trovi i principali siti del territorio per scoprire eventi, attività e tante altre idee durante il tuo soggiorno.',
-    descriptions: {
-      valDiSole: 'Tutta la Val di Sole',
-      valDiPejo: 'Peio e Parco dello Stelvio',
-      campiglio: 'Campiglio e Dolomiti di Brenta',
-      trentino: 'Idee in tutto il Trentino',
-    },
+    kicker: 'Succede in questi giorni',
+    lead: 'Dai anche un’occhiata agli eventi in programma.',
+    text: 'Prima di decidere cosa fare, dai un’occhiata al calendario: potrebbe esserci qualcosa di bello proprio nei giorni in cui sei qui.',
+    link: 'Scopri gli eventi ↗',
+    href: 'https://www.visitvaldisole.it/it/eventi',
   },
   en: {
-    kicker: 'Go beyond our recommendations',
-    title: 'If you want to explore further',
-    text: 'Our recommendations are only a starting point. Here you’ll find the main local tourism websites for events, activities and plenty more ideas during your stay.',
-    descriptions: {
-      valDiSole: 'Everything around Val di Sole',
-      valDiPejo: 'Peio and Stelvio National Park',
-      campiglio: 'Campiglio and the Brenta Dolomites',
-      trentino: 'Ideas from across Trentino',
-    },
+    kicker: 'What’s happening while you’re here',
+    lead: 'Take a look at the events coming up.',
+    text: 'Before deciding what to do, check the calendar: there might be something great happening while you’re here.',
+    link: 'Discover the events ↗',
+    href: 'https://www.visitvaldisole.it/en/events',
   },
   de: {
-    kicker: 'Mehr als nur unsere Tipps',
-    title: 'Wenn du noch tiefer eintauchen möchtest',
-    text: 'Unsere Empfehlungen sind nur ein Ausgangspunkt. Hier findest du die wichtigsten Tourismusseiten der Region mit Veranstaltungen, Aktivitäten und vielen weiteren Ideen für deinen Aufenthalt.',
-    descriptions: {
-      valDiSole: 'Alles rund ums Val di Sole',
-      valDiPejo: 'Peio und Nationalpark Stilfserjoch',
-      campiglio: 'Campiglio und Brenta-Dolomiten',
-      trentino: 'Ideen aus dem ganzen Trentino',
-    },
+    kicker: 'Was gerade im Tal los ist',
+    lead: 'Schau auch nach, welche Veranstaltungen anstehen.',
+    text: 'Bevor du entscheidest, was du unternehmen möchtest, wirf einen Blick in den Kalender: Vielleicht findet genau während deines Aufenthalts etwas Schönes statt.',
+    link: 'Events entdecken ↗',
+    href: 'https://www.visitvaldisole.it/de/veranstaltungen',
   },
 };
 
-const officialCopy = officialSitesCopy[lang];
-
-const officialSites = [
-  {
-    name: 'Visit Val di Sole',
-    description: officialCopy.descriptions.valDiSole,
-    href: `https://www.visitvaldisole.it/${lang}`,
-  },
-  {
-    name: 'Visit Val di Pejo',
-    description: officialCopy.descriptions.valDiPejo,
-    href: `https://www.visitvaldipejo.it/${lang}`,
-  },
-  {
-    name: 'Campiglio Dolomiti',
-    description: officialCopy.descriptions.campiglio,
-    href: `https://www.campigliodolomiti.it/${lang}`,
-  },
-  {
-    name: 'Visit Trentino',
-    description: officialCopy.descriptions.trentino,
-    href: `https://www.visittrentino.info/${lang}`,
-  },
-];
+const eventsCopy = eventsByLang[lang];
 
 const iconByTag = {
   easy_hikes: '/icons/guide/easy-hikes.svg',
@@ -246,30 +211,20 @@ const iconByTag = {
       <p class="page-lede">{copy.intro}</p>
     </header>
 
-    <section class="section guide-resources-section">
-      <div class="guide-resources">
-        <div class="guide-resources-copy">
-          <span class="kicker">{officialCopy.kicker}</span>
-          <h2>{officialCopy.title}</h2>
-          <p>{officialCopy.text}</p>
-        </div>
 
-        <div class="guide-resource-links">
-          {officialSites.map((site) => (
-            <a
-              class="guide-resource-link"
-              href={site.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="guide-resource-text">
-                <strong>{site.name}</strong>
-                <span>{site.description}</span>
-              </span>
-              <span class="guide-resource-arrow" aria-hidden="true">↗</span>
-            </a>
-          ))}
+
+    <section class="section guide-events-section">
+      <div class="guide-events-note">
+        <div class="guide-events-copy">
+          <span class="kicker">{eventsCopy.kicker}</span>
+          <p><strong>{eventsCopy.lead}</strong> {eventsCopy.text}</p>
         </div>
+        <a
+          class="guide-events-link"
+          href={eventsCopy.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >{eventsCopy.link}</a>
       </div>
     </section>
 
@@ -308,6 +263,10 @@ const iconByTag = {
           <div class="guide-grid" data-guide-grid>
             {guestGuideActivities.map((activity) => {
               const primaryTag = activity.tags.find((tag) => iconByTag[tag]) ?? 'adventure';
+              const websiteHref =
+                typeof activity.website === 'string'
+                  ? activity.website
+                  : activity.website?.[lang] ?? activity.website?.it;
               return (
                 <article
                   class="guide-card"
@@ -343,7 +302,7 @@ const iconByTag = {
 
                   <div class="guide-card-actions">
                     <a href={activity.mapsUrl} target="_blank" rel="noopener noreferrer">{copy.maps} ↗</a>
-                    {activity.website && <a href={activity.website} target="_blank" rel="noopener noreferrer">{copy.site} ↗</a>}
+                    {websiteHref && <a href={websiteHref} target="_blank" rel="noopener noreferrer">{copy.site} ↗</a>}
                   </div>
                 </article>
               );
@@ -394,8 +353,51 @@ const iconByTag = {
       const noResults = root.querySelector('[data-no-results]');
 
       let season = '';
-      const activeTags = new Set();
+      let activeTag = '';
       const resultLabel = root.dataset.resultsLabel || '';
+
+      const cardMatchesSeason = (card, selectedSeason) => {
+        if (!(card instanceof HTMLElement)) return false;
+        const cardSeason = card.dataset.season || 'both';
+        return !selectedSeason || cardSeason === selectedSeason || cardSeason === 'both';
+      };
+
+      const cardHasTag = (card, tag) => {
+        if (!(card instanceof HTMLElement)) return false;
+        if (!tag) return true;
+        const tags = new Set((card.dataset.tags || '').split(' ').filter(Boolean));
+        return tags.has(tag);
+      };
+
+      const syncControls = () => {
+        seasonButtons.forEach((button) => {
+          if (!(button instanceof HTMLButtonElement)) return;
+
+          const candidateSeason = button.dataset.seasonButton || '';
+          const available = cards.some(
+            (card) => cardMatchesSeason(card, candidateSeason) && cardHasTag(card, activeTag)
+          );
+
+          button.disabled = !available;
+          const active = candidateSeason === season;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+
+        filterButtons.forEach((button) => {
+          if (!(button instanceof HTMLButtonElement)) return;
+
+          const tag = button.dataset.filter || '';
+          const available = cards.some(
+            (card) => cardMatchesSeason(card, season) && cardHasTag(card, tag)
+          );
+
+          button.disabled = !available;
+          const active = tag === activeTag;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+      };
 
       const update = () => {
         let visible = 0;
@@ -403,11 +405,9 @@ const iconByTag = {
         cards.forEach((card) => {
           if (!(card instanceof HTMLElement)) return;
 
-          const cardSeason = card.dataset.season || 'both';
-          const tags = new Set((card.dataset.tags || '').split(' ').filter(Boolean));
-          const seasonMatches = !season || cardSeason === season || cardSeason === 'both';
-          const tagsMatch = [...activeTags].every((tag) => tags.has(tag));
-          const show = seasonMatches && tagsMatch;
+          const show =
+            cardMatchesSeason(card, season) &&
+            cardHasTag(card, activeTag);
 
           card.hidden = !show;
           if (show) visible += 1;
@@ -422,58 +422,35 @@ const iconByTag = {
         }
 
         if (clearButton instanceof HTMLButtonElement) {
-          clearButton.disabled = !season && activeTags.size === 0;
+          clearButton.disabled = !season && !activeTag;
         }
+
+        syncControls();
       };
 
       seasonButtons.forEach((button) => {
         button.addEventListener('click', () => {
-          if (!(button instanceof HTMLButtonElement)) return;
+          if (!(button instanceof HTMLButtonElement) || button.disabled) return;
 
           const selected = button.dataset.seasonButton || '';
           season = season === selected ? '' : selected;
-
-          seasonButtons.forEach((item) => {
-            if (!(item instanceof HTMLButtonElement)) return;
-            const active = item.dataset.seasonButton === season;
-            item.classList.toggle('active', active);
-            item.setAttribute('aria-pressed', String(active));
-          });
-
           update();
         });
       });
 
       filterButtons.forEach((button) => {
         button.addEventListener('click', () => {
-          if (!(button instanceof HTMLButtonElement)) return;
-          const tag = button.dataset.filter;
-          if (!tag) return;
+          if (!(button instanceof HTMLButtonElement) || button.disabled) return;
 
-          if (activeTags.has(tag)) activeTags.delete(tag);
-          else activeTags.add(tag);
-
-          const active = activeTags.has(tag);
-          button.classList.toggle('active', active);
-          button.setAttribute('aria-pressed', String(active));
+          const tag = button.dataset.filter || '';
+          activeTag = activeTag === tag ? '' : tag;
           update();
         });
       });
 
       clearButton?.addEventListener('click', () => {
         season = '';
-        activeTags.clear();
-
-        seasonButtons.forEach((item) => {
-          item.classList.remove('active');
-          if (item instanceof HTMLButtonElement) item.setAttribute('aria-pressed', 'false');
-        });
-
-        filterButtons.forEach((item) => {
-          item.classList.remove('active');
-          if (item instanceof HTMLButtonElement) item.setAttribute('aria-pressed', 'false');
-        });
-
+        activeTag = '';
         update();
       });
 
@@ -487,82 +464,59 @@ const iconByTag = {
       background: transparent;
     }
 
-    .guide-resources-section {
-      padding-top: 12px;
-      padding-bottom: 48px;
+    .guide-events-section {
+      padding-top: 0;
+      padding-bottom: 26px;
       background: white;
     }
 
-    .guide-resources {
-      display: grid;
-      grid-template-columns: minmax(240px, .85fr) minmax(0, 1.15fr);
-      gap: clamp(28px, 5vw, 72px);
-      max-width: 1400px;
-      margin: 0 auto;
-      align-items: start;
-    }
-
-    .guide-resources-copy h2 {
-      margin: 14px 0 12px;
-      max-width: 560px;
-      font-size: clamp(1.7rem, 3vw, 2.7rem);
-      line-height: 1.04;
-      letter-spacing: -.045em;
-    }
-
-    .guide-resources-copy p {
-      max-width: 620px;
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .guide-resource-links {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .guide-resource-link {
+    .guide-events-note {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 18px;
-      min-height: 88px;
-      padding: 17px 18px;
+      gap: 28px;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 22px;
       border: 1.5px solid rgba(92, 151, 119, .46);
-      border-radius: 16px;
+      border-radius: 18px;
       background: #fbfcf8;
       transition: transform .18s ease, background .18s ease, border-color .18s ease;
     }
 
-    .guide-resource-link:hover {
+    .guide-events-note:hover {
       transform: translateY(-2px);
       background: #f2f6eb;
       border-color: rgba(92, 151, 119, .72);
     }
 
-    .guide-resource-text {
-      display: grid;
-      gap: 4px;
+    .guide-events-copy {
+      min-width: 0;
     }
 
-    .guide-resource-text strong {
-      color: var(--forest);
-      font-size: .94rem;
+    .guide-events-copy .kicker {
+      display: block;
+      margin-bottom: 7px;
     }
 
-    .guide-resource-text span {
+    .guide-events-copy p {
+      margin: 0;
       color: var(--muted);
-      font-size: .75rem;
-      line-height: 1.35;
+      line-height: 1.55;
     }
 
-    .guide-resource-arrow {
+    .guide-events-copy strong {
+      color: var(--ink);
+    }
+
+    .guide-events-link {
       flex: 0 0 auto;
+      white-space: nowrap;
       color: var(--forest);
-      font-size: 1rem;
-      font-weight: 900;
+      font-size: .78rem;
+      font-weight: 850;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 3px;
     }
 
     .guide-browser-section {
@@ -644,6 +598,23 @@ const iconByTag = {
     .season-button.active {
       background: var(--forest);
       color: white;
+    }
+
+    .season-button:disabled,
+    .filter-chip:disabled {
+      opacity: .28;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .season-button:disabled:hover,
+    .filter-chip:disabled:hover {
+      transform: none;
+      background: transparent;
+    }
+
+    .filter-chip:disabled .filter-icon {
+      opacity: .55;
     }
 
     .filter-chips {
@@ -892,23 +863,15 @@ const iconByTag = {
     }
 
     @media (max-width: 760px) {
-      .guide-resources-section {
-        padding-top: 0;
-        padding-bottom: 34px;
+      .guide-events-section {
+        padding-bottom: 22px;
       }
 
-      .guide-resources {
-        grid-template-columns: 1fr;
-        gap: 22px;
-      }
-
-      .guide-resource-links {
-        grid-template-columns: 1fr;
-      }
-
-      .guide-resource-link {
-        min-height: 76px;
-        padding: 14px 16px;
+      .guide-events-note {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px;
       }
 
       .guide-browser-section {

@@ -34,10 +34,14 @@ export const guestGuideActivities = [
     location: 'Malé',
     coordinates: { lat: 46.3511712, lng: 10.9123234 },
     season: 'both',
-    tags: ['restaurants', 'evening', 'rain'],
+    tags: ['restaurants', 'evening'],
     bookingRecommended: true,
     driveMinutes: null,
-    website: 'https://www.vecchiacanonica.it/it/',
+    website: {
+      it: 'https://www.vecchiacanonica.it/it/',
+      en: 'https://www.vecchiacanonica.it/it/',
+      de: 'https://www.vecchiacanonica.it/it/',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3511712,10.9123234',
     description: {
       it: 'Ristorante e pizzeria nel centro di Malé, con cucina che combina tradizione trentina e proposte più contemporanee. Una scelta comoda per una cena in paese, anche quando il meteo non invita a stare all’aperto.',
@@ -51,10 +55,14 @@ export const guestGuideActivities = [
     location: 'Malé',
     coordinates: { lat: 46.352548, lng: 10.9125409 },
     season: 'both',
-    tags: ['restaurants', 'evening', 'rain'],
+    tags: ['restaurants', 'evening'],
     bookingRecommended: true,
     driveMinutes: null,
-    website: 'https://la-tana-del-barba.eatbu.com/?lang=it',
+    website: {
+      it: 'https://la-tana-del-barba.eatbu.com/?lang=it',
+      en: 'https://la-tana-del-barba.eatbu.com/?lang=en',
+      de: 'https://la-tana-del-barba.eatbu.com/?lang=de',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.352548,10.9125409',
     description: {
       it: 'Locale nel centro storico di Malé con ristorante e pizzeria, conosciuto soprattutto per le carni e per una proposta che affianca cucina italiana e sapori locali. Buona opzione per una cena informale in centro.',
@@ -68,10 +76,14 @@ export const guestGuideActivities = [
     location: 'Val di Rabbi',
     coordinates: { lat: 46.4083886, lng: 10.8247018 },
     season: 'both',
-    tags: ['restaurants', 'typical_food', 'evening', 'rain'],
+    tags: ['restaurants', 'typical_food', 'evening'],
     bookingRecommended: true,
     driveMinutes: null,
-    website: 'https://ristorantealcervo.com/',
+    website: {
+      it: 'https://ristorantealcervo.com/',
+      en: 'https://ristorantealcervo.com/',
+      de: 'https://ristorantealcervo.com/',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.4083886,10.8247018',
     description: {
       it: 'Cucina trentina in Val di Rabbi, con piatti della tradizione preparati in un ambiente familiare. È una buona tappa se vuoi abbinare una giornata in Rabbi a una cena o a un pranzo dai sapori locali.',
@@ -84,16 +96,20 @@ export const guestGuideActivities = [
     name: 'Malga Stablasolo',
     location: 'Val di Rabbi',
     coordinates: { lat: 46.4299888, lng: 10.7689657 },
-    season: 'summer',
+    season: 'both',
     tags: ['easy_hikes', 'typical_food'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/activity/malgastablasolo-15289',
+    website: {
+      it: 'https://www.visitvaldisole.it/it/activity/malgastablasolo-15289',
+      en: 'https://www.visitvaldisole.it/en/activity/malgastablasolo-15289',
+      de: 'https://www.visitvaldisole.it/de/activity/malgastablasolo-15289',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.4299888,10.7689657',
     description: {
-      it: 'Malga nel Parco Nazionale dello Stelvio, facilmente abbinabile alle Cascate di Saènt. È una meta semplice per unire passeggiata, paesaggio e cucina di montagna nella stessa giornata.',
-      en: 'An alpine dairy hut in Stelvio National Park that pairs naturally with a visit to the Saènt waterfalls. An easy way to combine a walk, mountain scenery and traditional food in one outing.',
-      de: 'Almhütte im Nationalpark Stilfserjoch, die sich sehr gut mit den Saènt-Wasserfällen verbinden lässt. Ideal, um Spaziergang, Berglandschaft und traditionelle Küche an einem Tag zu kombinieren.'
+      it: 'Malga nel Parco Nazionale dello Stelvio, facilmente abbinabile alle Cascate di Saènt. È una meta semplice per unire passeggiata, paesaggio e cucina di montagna nella stessa giornata. In inverno puoi anche salire in motoslitta: chiedi alla malga per il transfer!',
+      en: 'An alpine dairy hut in Stelvio National Park that pairs naturally with a visit to the Saènt waterfalls. An easy way to combine a walk, mountain scenery and traditional food in one outing. In winter, you can also ride up by snowmobile: ask the hut about the transfer!',
+      de: 'Almhütte im Nationalpark Stilfserjoch, die sich sehr gut mit den Saènt-Wasserfällen verbinden lässt. Ideal, um Spaziergang, Berglandschaft und traditionelle Küche an einem Tag zu kombinieren. Im Winter kannst du auch mit dem Motorschlitten hinauffahren: Frag bei der Alm nach dem Transfer!'
     }
   },
   {
@@ -102,10 +118,14 @@ export const guestGuideActivities = [
     location: 'San Bernardo di Rabbi',
     coordinates: { lat: 46.4006954, lng: 10.8471712 },
     season: 'both',
-    tags: ['restaurants', 'evening', 'rain'],
+    tags: ['restaurants', 'evening'],
     bookingRecommended: true,
     driveMinutes: null,
-    website: 'https://www.tripadvisor.it/Restaurant_Review-g1604040-d6948283-Reviews-Ristorante_Bar_Pizzeria_800-Rabbi_Province_of_Trento_Trentino_Alto_Adige.html',
+    website: {
+      it: 'https://www.tripadvisor.it/Restaurant_Review-g1604040-d6948283-Reviews-Ristorante_Bar_Pizzeria_800-Rabbi_Province_of_Trento_Trentino_Alto_Adige.html',
+      en: 'https://www.tripadvisor.it/Restaurant_Review-g1604040-d6948283-Reviews-Ristorante_Bar_Pizzeria_800-Rabbi_Province_of_Trento_Trentino_Alto_Adige.html',
+      de: 'https://www.tripadvisor.it/Restaurant_Review-g1604040-d6948283-Reviews-Ristorante_Bar_Pizzeria_800-Rabbi_Province_of_Trento_Trentino_Alto_Adige.html',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.4006954,10.8471712',
     description: {
       it: 'Ristorante e pizzeria a San Bernardo di Rabbi. Comodo se trascorri la giornata in valle e vuoi fermarti a mangiare senza rientrare subito verso Dimaro.',
@@ -119,10 +139,14 @@ export const guestGuideActivities = [
     location: 'Terzolas',
     coordinates: { lat: 46.3621011, lng: 10.925609 },
     season: 'both',
-    tags: ['restaurants', 'typical_food', 'evening', 'rain'],
+    tags: ['restaurants', 'evening'],
     bookingRecommended: true,
     driveMinutes: null,
-    website: 'https://www.cortedeitoldi.it/',
+    website: {
+      it: 'https://www.cortedeitoldi.it/',
+      en: 'https://www.cortedeitoldi.it/',
+      de: 'https://www.cortedeitoldi.it/',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3621011,10.925609',
     description: {
       it: 'Osteria a Terzolas che lavora molto sui prodotti trentini e sulla reinterpretazione della cucina tradizionale. Da considerare quando cerchi una cena più gastronomica rispetto alla classica pizzeria.',
@@ -139,7 +163,11 @@ export const guestGuideActivities = [
     tags: ['easy_hikes', 'high_altitude', 'typical_food', 'relax'],
     bookingRecommended: true,
     driveMinutes: null,
-    website: 'https://www.malgamondent.it/',
+    website: {
+      it: 'https://www.malgamondent.it/',
+      en: 'https://www.malgamondent.it/',
+      de: 'https://www.malgamondent.it/',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3907498,10.8938417',
     description: {
       it: 'Malga panoramica in quota in Val di Rabbi, immersa nei pascoli e orientata a cucina genuina e prodotti locali. Da scegliere quando vuoi trasformare una semplice uscita in montagna in una vera tappa di gusto.',
@@ -156,7 +184,11 @@ export const guestGuideActivities = [
     tags: ['restaurants', 'evening', 'rain', 'relax'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://enotecatrentino.it/',
+    website: {
+      it: 'https://enotecatrentino.it/',
+      en: 'https://enotecatrentino.it/',
+      de: 'https://enotecatrentino.it/',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3524126,10.9126206',
     description: {
       it: 'Enoteca e slow bistrot nel centro di Malé, con una selezione dedicata soprattutto a vini, birre artigianali e prodotti trentini. Adatto per un aperitivo, una degustazione o una serata tranquilla.',
@@ -173,7 +205,11 @@ export const guestGuideActivities = [
     tags: ['relax', 'rain'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://ciocomiti.com/pages/ciocomiti-points',
+    website: {
+      it: 'https://ciocomiti.com/pages/ciocomiti-points',
+      en: 'https://ciocomiti.com/pages/ciocomiti-points',
+      de: 'https://ciocomiti.com/pages/ciocomiti-points',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3297222,10.8752778',
     description: {
       it: 'Caffè e cioccolateria di un produttore nato in Val di Sole, con lavorazione bean-to-bar e forte legame con il territorio. Una pausa facile da inserire in una giornata a Dimaro, soprattutto con meteo incerto.',
@@ -190,7 +226,11 @@ export const guestGuideActivities = [
     tags: ['easy_hikes', 'adventure'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/ponte-sospeso',
+    website: {
+      it: 'https://www.visitvaldisole.it/it/ponte-sospeso',
+      en: 'https://www.visitvaldisole.it/en/suspension-bridge',
+      de: 'https://www.visitvaldisole.it/de/haengebruecke',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.4062575,10.7896954',
     description: {
       it: 'Passeggiata breve e scenografica in Val di Rabbi che porta al ponte sospeso sopra la cascata del Ragaiolo. Facile da inserire in mezza giornata e combinabile con altre tappe della valle.',
@@ -207,7 +247,11 @@ export const guestGuideActivities = [
     tags: ['easy_hikes'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/stelviobus-rabbi',
+    website: {
+      it: 'https://www.visitvaldisole.it/it/stelviobus-rabbi',
+      en: 'https://www.visitvaldisole.it/en/stelviobus-rabbi',
+      de: 'https://www.visitvaldisole.it/de/stelviobus-rabbi',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.4367478,10.7688761',
     description: {
       it: 'Una delle escursioni classiche della Val di Rabbi: sentiero nel Parco Nazionale dello Stelvio fino ai grandi salti d’acqua del Saènt. È una giornata di montagna accessibile senza essere una semplice passeggiata urbana.',
@@ -224,7 +268,11 @@ export const guestGuideActivities = [
     tags: ['adventure'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.flyingpark.it/',
+    website: {
+      it: 'https://www.flyingpark.it/',
+      en: 'https://www.flyingpark.it/',
+      de: 'https://www.flyingpark.it/',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.349601,10.922814',
     description: {
       it: 'Parco avventura tra i larici di Malé con percorsi acrobatici, ponti sospesi, carrucole e attività adatte a età diverse. Una delle opzioni più immediate quando vuoi qualcosa di attivo senza organizzare un’intera escursione.',
@@ -241,7 +289,11 @@ export const guestGuideActivities = [
     tags: ['adventure'],
     bookingRecommended: true,
     driveMinutes: null,
-    website: 'https://trentinowild.it/it/',
+    website: {
+      it: 'https://trentinowild.it/it/',
+      en: 'https://trentinowild.it/en/',
+      de: 'https://trentinowild.it/de/',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3612823,10.9439916',
     description: {
       it: 'Una delle basi di Trentino Wild, centro outdoor con rafting e numerose attività d’avventura. Da guardare quando vuoi organizzare una giornata più adrenalinica sul Noce o provare più esperienze nello stesso centro.',
@@ -258,7 +310,11 @@ export const guestGuideActivities = [
     tags: ['adventure'],
     bookingRecommended: true,
     driveMinutes: null,
-    website: 'https://trentinowild.it/it/',
+    website: {
+      it: 'https://trentinowild.it/it/',
+      en: 'https://trentinowild.it/en/',
+      de: 'https://trentinowild.it/de/',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3257112,10.8626048',
     description: {
       it: 'Base outdoor vicinissima a Casa Tiziana, utile soprattutto per rafting e attività organizzate sul territorio. È una delle opzioni più comode quando vuoi aggiungere avventura alla giornata senza allontanarti molto.',
@@ -275,7 +331,11 @@ export const guestGuideActivities = [
     tags: ['adventure'],
     bookingRecommended: true,
     driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/info/ursus-adventures',
+    website: {
+      it: 'https://www.visitvaldisole.it/it/info/ursus-adventures',
+      en: 'https://www.visitvaldisole.it/en/info/ursus-adventures',
+      de: 'https://www.visitvaldisole.it/de/info/ursus-adventures',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3100576,10.7411102',
     description: {
       it: 'Centro outdoor di Ossana con rafting, canyoning, ferrate, bike, trekking e diverse attività anche invernali. Utile quando vuoi scegliere l’esperienza in base al livello di adrenalina e non soltanto una singola disciplina.',
@@ -289,10 +349,14 @@ export const guestGuideActivities = [
     location: 'Val di Rabbi',
     coordinates: { lat: 46.3997157, lng: 10.8442666 },
     season: 'summer',
-    tags: ['relax', 'easy_hikes'],
+    tags: ['relax'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.valdirabbi.com/it/percorso-kneipp',
+    website: {
+      it: 'https://www.valdirabbi.com/it/percorso-kneipp',
+      en: 'https://www.valdirabbi.com/it/percorso-kneipp',
+      de: 'https://www.valdirabbi.com/it/percorso-kneipp',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3997157,10.8442666',
     description: {
       it: 'Percorso benessere all’aperto in Val di Rabbi, pensato per camminare nell’acqua e alternare stimoli diversi secondo il metodo Kneipp. Funziona bene come tappa leggera da abbinare a una giornata nella valle.',
@@ -309,7 +373,11 @@ export const guestGuideActivities = [
     tags: ['adventure', 'relax'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/activity/pistaciclabilevaldisole-10085',
+    website: {
+      it: 'https://www.visitvaldisole.it/it/activity/pistaciclabilevaldisole-10085',
+      en: 'https://www.visitvaldisole.it/en/activity/pistaciclabilevaldisole-10085',
+      de: 'https://www.visitvaldisole.it/de/activity/pistaciclabilevaldisole-10085',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3198153,10.8371135',
     description: {
       it: 'La ciclabile segue in gran parte il Fiume Noce e permette di attraversare la valle con pendenze generalmente contenute. Puoi usarla per una pedalata tranquilla oppure costruire un’uscita più lunga combinandola con treno o bici.',
@@ -326,7 +394,11 @@ export const guestGuideActivities = [
     tags: ['relax', 'rain'],
     bookingRecommended: true,
     driveMinutes: null,
-    website: 'https://www.termepejo.it/',
+    website: {
+      it: 'https://www.termepejo.it/',
+      en: 'https://www.termepejo.it/',
+      de: 'https://www.termepejo.it/',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3544237,10.6631559',
     description: {
       it: 'Centro termale nel Parco Nazionale dello Stelvio con area wellness, trattamenti e acque minerali di Pejo. È una delle alternative migliori quando vuoi rallentare o il meteo rovina i programmi all’aperto.',
@@ -335,39 +407,89 @@ export const guestGuideActivities = [
     }
   },
   {
-    id: 'malga-mare',
-    name: 'Malga Mare',
-    location: 'Val di Peio',
-    coordinates: { lat: 46.4179597, lng: 10.6804569 },
-    season: 'summer',
-    tags: ['easy_hikes', 'high_altitude', 'typical_food'],
-    bookingRecommended: false,
-    driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/activity/ilaghidelcevedale-10049',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.4179597,10.6804569',
-    description: {
-      it: 'Punto di partenza e tappa classica per entrare nell’ambiente d’alta montagna del Cevedale. Da qui si aprono itinerari molto più impegnativi, quindi è un buon riferimento sia per una gita breve sia per trekking seri.',
-      en: 'A classic starting point for entering the high-mountain landscape of the Cevedale group. From here several much harder routes begin, so it works both as a short outing and as the gateway to serious trekking.',
-      de: 'Klassischer Ausgangspunkt für die Hochgebirgslandschaft der Cevedale-Gruppe. Von hier starten auch deutlich anspruchsvollere Touren – geeignet sowohl für einen kürzeren Ausflug als auch als Einstieg in längere Trekkings.'
-    }
+  id: 'bike-park-pontedilegno-tonale',
+  name: 'Bike Park Pontedilegno-Tonale',
+  location: 'Passo Tonale · Temù',
+  coordinates: null,
+  season: 'summer',
+  tags: ['adventure'],
+  bookingRecommended: false,
+  driveMinutes: 45,
+  website: {
+    it: 'https://www.visitvaldisole.it/it/bike-park-pontedilegno-tonale',
+    en: 'https://www.visitvaldisole.it/en/pontedilegnotonale-bike-park',
+    de: 'https://www.visitvaldisole.it/de/bike-park-ponte-di-legno-tonale',
   },
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bike+Park+Pontedilegno+Tonale',
+  description: {
+    it: 'Un bike park che si sviluppa dal Passo Tonale fino a Temù, con 8 trail di difficoltà diversa tra downhill, freeride, paraboliche e tratti flow. È pensato sia per rider esperti sia per chi vuole provare qualcosa di più accessibile, ed è una bella alternativa al Bike Park di Daolasa.',
+    en: 'A bike park stretching from Passo Tonale all the way to Temù, with 8 trails of different difficulty levels featuring downhill, freeride, berms and flow sections. It works both for experienced riders and for those looking for something more approachable, making it a great alternative to the Daolasa Bike Park.',
+    de: 'Ein Bikepark, der sich vom Passo Tonale bis nach Temù erstreckt, mit 8 Trails unterschiedlicher Schwierigkeitsgrade, Downhill, Freeride, Steilkurven und flowigen Abschnitten. Er eignet sich sowohl für erfahrene Fahrer als auch für alle, die etwas Zugänglicheres ausprobieren möchten, und ist eine schöne Alternative zum Bikepark in Daolasa.'
+  }
+},
+  {
+  id: 'malga-mare-rifugio-larcher',
+  name: 'Malga Mare e Rifugio Larcher',
+  location: 'Val de la Mare · Peio',
+  coordinates: null,
+  season: 'summer',
+  tags: ['challenging_hikes', 'high_altitude'],
+  bookingRecommended: false,
+  driveMinutes: 50,
+  website: {
+    it: 'https://www.visitvaldisole.it/it/activity/rifugiolarcher___laforcola-10726',
+    en: 'https://www.visitvaldisole.it/en/activity/rifugiolarcher___laforcola-10726',
+    de: 'https://www.visitvaldisole.it/de/activity/rifugiolarcher___laforcola-10726',
+  },
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Malga+Mare+Peio',
+  description: {
+    it: 'Malga Mare è già una bellissima meta a oltre 2000 metri, immersa nella Val de la Mare. Se hai voglia di salire ancora, da qui parte il sentiero per il Rifugio Larcher, tra cascate, boschi di larici e panorami sempre più aperti sul gruppo del Cevedale. Se invece vuoi prendertela con calma, puoi anche fermarti alla malga e goderti semplicemente il paesaggio.',
+    en: 'Malga Mare is already a beautiful destination at over 2,000 metres, set in the Val de la Mare. If you feel like going higher, the trail to Rifugio Larcher starts from here, passing waterfalls and larch woods before opening onto increasingly wide views of the Cevedale group. If you prefer a more relaxed day, you can simply stay at the malga and enjoy the scenery.',
+    de: 'Malga Mare ist bereits ein wunderschönes Ziel auf über 2.000 Metern in der Val de la Mare. Wenn du noch höher hinaus möchtest, startet von hier der Weg zum Rifugio Larcher, vorbei an Wasserfällen und Lärchenwäldern mit immer weiteren Ausblicken auf die Cevedale-Gruppe. Wenn du es gemütlicher angehen möchtest, kannst du auch einfach bei der Malga bleiben und die Landschaft genießen.'
+  }
+},
   {
     id: 'malga-monte-sole',
     name: 'Malga Monte Sole',
     location: 'Val di Rabbi',
     coordinates: { lat: 46.3908914, lng: 10.7712158 },
-    season: 'summer',
+    season: 'both',
     tags: ['easy_hikes', 'high_altitude', 'typical_food'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.malgamontesole.it/',
+    website: {
+      it: 'https://www.malgamontesole.it/',
+      en: 'https://www.malgamontesole.it/',
+      de: 'https://www.malgamontesole.it/',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3908914,10.7712158',
     description: {
-      it: 'Malga panoramica sopra la Val di Rabbi, raggiungibile attraverso la rete di strade e sentieri della valle. Una meta adatta quando vuoi salire di quota ma mantenere la giornata centrata su paesaggio e cucina di montagna.',
-      en: 'A panoramic alpine hut above Val di Rabbi, reached through the valley’s network of mountain roads and trails. Good when you want some altitude while keeping the day focused on scenery and mountain food.',
-      de: 'Panoramische Alm oberhalb des Val di Rabbi, erreichbar über das Netz aus Bergwegen und Forststraßen. Gut, wenn du in die Höhe möchtest, aber Landschaft und Almküche im Mittelpunkt stehen sollen.'
+      it: 'Malga panoramica sopra la Val di Rabbi, raggiungibile attraverso la rete di strade e sentieri della valle. Una meta adatta quando vuoi salire di quota ma mantenere la giornata centrata su paesaggio e cucina di montagna. In inverno puoi anche salire in motoslitta: chiedi alla malga per il transfer!',
+      en: 'A panoramic alpine hut above Val di Rabbi, reached through the valley’s network of mountain roads and trails. Good when you want some altitude while keeping the day focused on scenery and mountain food. In winter, you can also ride up by snowmobile: ask the hut about the transfer!',
+      de: 'Panoramische Alm oberhalb des Val di Rabbi, erreichbar über das Netz aus Bergwegen und Forststraßen. Gut, wenn du in die Höhe möchtest, aber Landschaft und Almküche im Mittelpunkt stehen sollen. Im Winter kannst du auch mit dem Motorschlitten hinauffahren: Frag bei der Alm nach dem Transfer!'
     }
   },
+  {
+  id: 'malga-fratte',
+  name: 'Malga Fratte',
+  location: 'Val di Rabbi',
+  coordinates: { lat: 46.4139, lng: 10.8487 },
+  season: 'both',
+  tags: ['easy_hikes', 'typical_food'],
+  bookingRecommended: false,
+  driveMinutes: 30,
+  website: {
+      it: 'https://www.malgafratte.com/',
+      en: 'https://www.malgafratte.com/',
+      de: 'https://www.malgafratte.com/',
+    },
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Malga+Fratte+Val+di+Rabbi',
+  description: {
+    it: 'Una malga tradizionale immersa nei boschi della Val di Rabbi, raggiungibile con una passeggiata semplice. Perfetta se vuoi unire una camminata tranquilla a un pranzo con piatti e prodotti tipici del territorio. In inverno puoi anche salire in motoslitta: chiedi alla malga per il transfer!',
+    en: 'A traditional alpine hut surrounded by the woods of Val di Rabbi, reached by an easy walk. A great choice if you want to combine a relaxed hike with a lunch of local dishes and products. In winter, you can also ride up by snowmobile: ask the hut about the transfer!',
+    de: 'Eine traditionelle Alm inmitten der Wälder des Val di Rabbi, die du über einen einfachen Spaziergang erreichst. Ideal, wenn du eine gemütliche Wanderung mit einem Mittagessen aus regionalen Gerichten und Produkten verbinden möchtest. Im Winter kannst du auch mit dem Motorschlitten hinauffahren: Frag bei der Alm nach dem Transfer!',
+  },
+},
   {
     id: 'lago-caprioli',
     name: 'Lago dei Caprioli',
@@ -377,7 +499,11 @@ export const guestGuideActivities = [
     tags: ['lakes', 'easy_hikes', 'relax'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/lakebus',
+    website: {
+      it: 'https://www.visitvaldisole.it/it/lakebus',
+      en: 'https://www.visitvaldisole.it/en/lakebus',
+      de: 'https://www.visitvaldisole.it/de/lakebus',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.2919444,10.7669444',
     description: {
       it: 'Uno dei laghi più conosciuti della Val di Sole, circondato dal bosco sopra Pellizzano. Puoi raggiungerlo in auto come semplice gita oppure a piedi con itinerari più lunghi; in alta stagione conviene controllare mobilità e parcheggi prima di partire.',
@@ -386,15 +512,40 @@ export const guestGuideActivities = [
     }
   },
   {
+  id: 'giro-lago-pian-palu',
+  name: 'Giro del Lago di Pian Palù',
+  location: 'Val di Peio',
+  coordinates: null,
+  season: 'summer',
+  tags: ['easy_hikes', 'lakes'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: {
+    it: 'https://www.visitvaldisole.it/it/activity/girodellagodipianpal__-28239',
+    en: 'https://www.visitvaldisole.it/en/activity/girodellagodipianpal__-28239',
+    de: 'https://www.visitvaldisole.it/de/activity/girodellagodipianpal__-28239',
+  },
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lago+di+Pian+Palu+Peio',
+  description: {
+    it: 'Un giro ad anello semplice attorno al Lago di Pian Palù, nel Parco Nazionale dello Stelvio. Circa 7 km tra boschi, larici secolari e scorci sulle acque color smeraldo del lago: una passeggiata molto bella anche senza cercare una giornata impegnativa.',
+    en: 'An easy circular walk around Lake Pian Palù inside Stelvio National Park. About 7 km through woods, centuries-old larches and beautiful views over the lake’s emerald waters: a great choice when you want a scenic walk without a demanding day.',
+    de: 'Eine einfache Rundwanderung um den Pian-Palù-See im Nationalpark Stilfserjoch. Rund 7 km durch Wälder, jahrhundertealte Lärchen und mit schönen Blicken auf das smaragdgrüne Wasser – ideal für einen aussichtsreichen, aber entspannten Wandertag.'
+  }
+},
+  {
     id: 'lago-malghette',
     name: 'Lago delle Malghette',
     location: 'Folgarida / Madonna di Campiglio',
     coordinates: { lat: 46.2668457, lng: 10.8189001 },
     season: 'summer',
-    tags: ['lakes', 'easy_hikes', 'high_altitude'],
+    tags: ['lakes', 'easy_hikes'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/activity/malghetaut_lagodellemalghette-26247',
+    website: {
+      it: 'https://www.visitvaldisole.it/it/activity/malghetaut_lagodellemalghette-26247',
+      en: 'https://www.visitvaldisole.it/en/activity/malghetaut_lagodellemalghette-26247',
+      de: 'https://www.visitvaldisole.it/de/activity/malghetaut_lagodellemalghette-26247',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.2668457,10.8189001',
     description: {
       it: 'Lago alpino con vista sulle Dolomiti di Brenta, raggiungibile con diversi itinerari da Folgarida, Malghet Aut e zone vicine. È una delle gite in quota più facili da adattare al tempo e alla voglia di camminare.',
@@ -408,10 +559,14 @@ export const guestGuideActivities = [
     location: 'Alpe Daolasa',
     coordinates: { lat: 46.2810065, lng: 10.833104 },
     season: 'both',
-    tags: ['high_altitude', 'easy_hikes', 'ski_snowboard'],
+    tags: ['high_altitude', 'easy_hikes'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/activity/passeggiataalrifugiosolander-10305',
+    website: {
+      it: 'https://www.visitvaldisole.it/it/activity/passeggiataalrifugiosolander-10305',
+      en: 'https://www.visitvaldisole.it/en/activity/passeggiataalrifugiosolander-10305',
+      de: 'https://www.visitvaldisole.it/de/activity/passeggiataalrifugiosolander-10305',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.2810065,10.833104',
     description: {
       it: 'Rifugio in quota nell’area Folgarida-Marilleva, raggiungibile comodamente con gli impianti e poi a piedi. In estate è una base semplice per passeggiate panoramiche; in inverno si trova direttamente nel comprensorio sciistico.',
@@ -425,10 +580,14 @@ export const guestGuideActivities = [
     location: 'Monte Vigo',
     coordinates: { lat: 46.2867832, lng: 10.8193827 },
     season: 'both',
-    tags: ['high_altitude', 'easy_hikes', 'ski_snowboard'],
+    tags: ['high_altitude', 'easy_hikes'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.visitvaldisole.it/it/activity/trekkingalrifugioorsobruno-10552',
+    website: {
+      it: 'https://www.visitvaldisole.it/it/activity/trekkingalrifugioorsobruno-10552',
+      en: 'https://www.visitvaldisole.it/en/activity/trekkingalrifugioorsobruno-10552',
+      de: 'https://www.visitvaldisole.it/de/activity/trekkingalrifugioorsobruno-10552',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.2867832,10.8193827',
     description: {
       it: 'Rifugio sul Monte Vigo, sopra l’area di Folgarida-Marilleva. In estate si raggiunge con una bella camminata in quota; in inverno diventa una tappa naturale durante una giornata sugli sci.',
@@ -445,7 +604,11 @@ export const guestGuideActivities = [
     tags: ['challenging_hikes', 'high_altitude', 'lakes'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.campigliodolomiti.it/it/itinerari/giro-dei-5-laghi',
+    website: {
+      it: 'https://www.campigliodolomiti.it/it/itinerari/giro-dei-5-laghi',
+      en: 'https://www.campigliodolomiti.it/en/itinerari/giro-dei-5-laghi',
+      de: 'https://www.campigliodolomiti.it/de/itinerari/giro-dei-5-laghi',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.2259233,10.801027',
     description: {
       it: 'Grande classico di Madonna di Campiglio: un itinerario lungo e impegnativo tra laghi alpini e rocce del gruppo Presanella. È una giornata intera e richiede una buona preparazione fisica, quindi va pianificato con meteo stabile.',
@@ -459,10 +622,14 @@ export const guestGuideActivities = [
     location: 'Madonna di Campiglio',
     coordinates: { lat: 46.2116111, lng: 10.9028497 },
     season: 'both',
-    tags: ['high_altitude', 'easy_hikes', 'ski_snowboard'],
+    tags: ['high_altitude', 'easy_hikes'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.campigliodolomiti.it/it/landing/photopark/dettagli/sentiero-groste-rifugio-tuckett',
+    website: {
+      it: 'https://www.campigliodolomiti.it/it/landing/photopark/dettagli/sentiero-groste-rifugio-tuckett',
+      en: 'https://www.campigliodolomiti.it/en/landing/photopark/dettagli/sentiero-groste-rifugio-tuckett',
+      de: 'https://www.campigliodolomiti.it/de/landing/photopark/dettagli/sentiero-groste-rifugio-tuckett',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.2116111,10.9028497',
     description: {
       it: 'Una delle porte più spettacolari alle Dolomiti di Brenta, raggiungibile in quota con la telecabina del Grostè. Da qui puoi fermarti per il panorama oppure partire per escursioni come il sentiero verso il Rifugio Tuckett.',
@@ -479,7 +646,11 @@ export const guestGuideActivities = [
   tags: ['challenging_hikes', 'high_altitude', 'lakes'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/esperienze/andar-per-monti-larici-di-cavaion-laghi-del-cevedale',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/esperienze/andar-per-monti-larici-di-cavaion-laghi-del-cevedale',
+      en: 'https://www.visitvaldisole.it/en/experiences/andar-per-monti-larici-di-cavaion-laghi-del-cevedale',
+      de: 'https://www.visitvaldisole.it/de/seiten/5-top-exkursionen',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Diga+del+Careser+Peio',
   description: {
     it: 'Una delle escursioni più belle nella zona del Cevedale: si sale fino alla grande diga del Careser, circondata da un ambiente alpino aperto e spettacolare. È una vera giornata di trekking, con quota e dislivello importanti, quindi meglio partire preparati e con meteo stabile.',
@@ -496,7 +667,11 @@ export const guestGuideActivities = [
   tags: ['easy_hikes', 'high_altitude'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/activity/presena_gletscher-24338',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/activity/presena_gletscher-24338',
+      en: 'https://www.visitvaldisole.it/en/activity/presena_gletscher-24338',
+      de: 'https://www.visitvaldisole.it/de/activity/presena_gletscher-24338',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ghiacciaio+Presena+Passo+del+Tonale',
   description: {
     it: 'Uno dei modi più semplici per arrivare davvero in alta montagna: dal Passo del Tonale si sale con gli impianti fino a Passo Paradiso e poi verso il Presena, sfiorando quota 3000 metri. Panorami enormi sull’Adamello-Presanella e possibilità di fare anche brevi passeggiate in quota.',
@@ -513,7 +688,11 @@ export const guestGuideActivities = [
   tags: ['easy_hikes'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/activity/kneippcourse_valorzwaterfalls-41657',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/activity/kneippcourse_valorzwaterfalls-41657',
+      en: 'https://www.visitvaldisole.it/en/activity/kneippcourse_valorzwaterfalls-41657',
+      de: 'https://www.visitvaldisole.it/de/activity/kneippcourse_valorzwaterfalls-41657',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cascate+di+Valorz+Rabbi',
   description: {
     it: 'Una passeggiata molto piacevole nella parte più vicina della Val di Rabbi, tra bosco, masi e il torrente Valorz. Le cascate sono belle d’estate e ancora più particolari in inverno quando il gelo trasforma la conca in un piccolo anfiteatro di ghiaccio.',
@@ -527,10 +706,14 @@ export const guestGuideActivities = [
   location: 'Marilleva',
   coordinates: { lat: 46.295, lng: 10.801 },
   season: 'summer',
-  tags: ['challenging_hikes', 'high_altitude', 'lakes'],
+  tags: ['challenging_hikes', 'high_altitude'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/activity/tour-26292',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/activity/tour-26292',
+      en: 'https://www.visitvaldisole.it/en/activity/tour-26292',
+      de: 'https://www.visitvaldisole.it/de/activity/tour-26292',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Croce+della+Pace+Mezzana',
   description: {
     it: 'Escursione panoramica sopra Marilleva che passa dai due Laghi del Malghet e sale fino alla Croce della Pace. Il tratto finale raggiunge una cresta rocciosa e richiede passo sicuro: una bella scelta per chi cerca una giornata di montagna più impegnativa.',
@@ -547,7 +730,11 @@ export const guestGuideActivities = [
   tags: ['challenging_hikes', 'high_altitude'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.prenotarifugi.cai.it/dettaglio/?id_cai=921800101',
+  website: {
+      it: 'https://www.prenotarifugi.cai.it/dettaglio/?id_cai=921800101',
+      en: 'https://www.prenotarifugi.cai.it/dettaglio/?id_cai=921800101',
+      de: 'https://www.prenotarifugi.cai.it/dettaglio/?id_cai=921800101',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3993132,10.635833',
   description: {
     it: 'Una delle grandi escursioni dell’alta Val di Peio: il Rifugio Vioz si trova a 3535 metri, poco sotto la cima. Conviene salire da Peio Fonti prima con la telecabina fino a Tarlenta e poi con la seggiovia Doss dei Gembri, ma da lì resta comunque una lunga salita in alta montagna. Solo per escursionisti allenati e con condizioni meteo adatte.',
@@ -564,7 +751,11 @@ export const guestGuideActivities = [
   tags: ['easy_hikes', 'high_altitude', 'relax'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/activity/tour-28072',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/activity/tour-28072',
+      en: 'https://www.visitvaldisole.it/en/activity/tour-28072',
+      de: 'https://www.visitvaldisole.it/de/activity/tour-28072',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Malga+Valbiolo+Passo+del+Tonale',
   description: {
     it: 'Passeggiata panoramica dal Passo del Tonale attraverso i prati d’alta quota fino a Malga Valbiolo. In cima trovi anche un piccolo lago e il Villaggio delle Marmotte, particolarmente adatto alle famiglie. Se vuoi accorciare la giornata puoi utilizzare la seggiovia Valbiolo.',
@@ -578,10 +769,14 @@ export const guestGuideActivities = [
   location: 'Ossana',
   coordinates: { lat: 46.306, lng: 10.737 },
   season: 'both',
-  tags: ['relax'],
+  tags: ['relax', 'rain'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/castello-san-michele',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/castello-san-michele',
+      en: 'https://www.visitvaldisole.it/en/castle-san-michele',
+      de: 'https://www.visitvaldisole.it/de/seiten/eventi-culturali-de',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Castello+San+Michele+Ossana',
   description: {
     it: 'Il castello che domina Ossana è una delle visite culturali più interessanti della valle. Puoi salire nel mastio, visitare le mura con audioguida e poi fare due passi nel borgo. In estate ospita spesso laboratori ed eventi; nel periodo natalizio Ossana si riempie dei suoi famosi presepi.',
@@ -598,7 +793,11 @@ export const guestGuideActivities = [
   tags: ['relax', 'rain'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.buonconsiglio.it/castel-thun/organizza-la-tua-visita/',
+  website: {
+      it: 'https://www.buonconsiglio.it/castel-thun/organizza-la-tua-visita/',
+      en: 'https://www.buonconsiglio.it/castel-thun/organizza-la-tua-visita/',
+      de: 'https://www.buonconsiglio.it/castel-thun/organizza-la-tua-visita/',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Castel+Thun+Vigo+di+Ton',
   description: {
     it: 'Uno dei castelli più belli del Trentino, immerso nei meleti della Val di Non. Vale la visita sia per gli ambienti interni e gli arredi storici sia per il complesso di mura, cortili e giardini che domina la valle. Una bella alternativa quando vuoi fare qualcosa di diverso dalla montagna.',
@@ -615,12 +814,16 @@ export const guestGuideActivities = [
   tags: ['easy_hikes', 'high_altitude'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/activity/passotonalefortemeroefortezaccarana-38242',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/activity/passotonalefortemeroefortezaccarana-38242',
+      en: 'https://www.visitvaldisole.it/en/activity/passotonalefortemeroefortezaccarana-38242',
+      de: 'https://www.visitvaldisole.it/de/activity/passotonalefortemeroefortezaccarana-38242',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ospizio+San+Bartolomeo+Passo+Tonale',
   description: {
-    it: 'Una camminata molto particolare sull’altopiano del Tonale, seguendo le vecchie strade militari tra Forte Mero, le Caserme di Strino e Forte Zaccarana. Il percorso è panoramico e quasi sempre comodo, con resti della Prima Guerra Mondiale sparsi lungo il tragitto. Se ti interessa la storia, lungo la strada che sale da Vermiglio trovi anche Forte Strino, il meglio conservato della zona.',
-    en: 'A very unusual walk across the Tonale plateau, following old military roads between Forte Mero, the Strino barracks and Forte Zaccarana. The route is panoramic and mostly easy underfoot, with First World War remains scattered along the way. If you are interested in history, Forte Strino, the best-preserved fort in the area, is also found along the road up from Vermiglio.',
-    de: 'Eine besondere Wanderung über das Tonale-Plateau auf alten Militärstraßen zwischen Forte Mero, den Strino-Kasernen und Forte Zaccarana. Die Strecke ist aussichtsreich und überwiegend angenehm zu gehen, mit zahlreichen Überresten aus dem Ersten Weltkrieg. Wer sich für Geschichte interessiert, findet an der Straße von Vermiglio außerdem Forte Strino, die am besten erhaltene Festung der Gegend.'
+    it: 'Una camminata molto particolare sull’altopiano del Tonale, seguendo le vecchie strade militari tra Forte Mero, le Caserme di Strino e Forte Zaccarana. Il percorso è panoramico, con resti della Prima Guerra Mondiale sparsi lungo il tragitto. Se ti interessa la storia, lungo la strada che sale da Vermiglio trovi anche Forte Strino, il meglio conservato della zona.',
+    en: 'A very unusual walk across the Tonale plateau, following old military roads between Forte Mero, the Strino barracks and Forte Zaccarana. The route is panoramic, with First World War remains scattered along the way. If you are interested in history, Forte Strino, the best-preserved fort in the area, is also found along the road up from Vermiglio.',
+    de: 'Eine besondere Wanderung über das Tonale-Plateau auf alten Militärstraßen zwischen Forte Mero, den Strino-Kasernen und Forte Zaccarana. Die Strecke ist aussichtsreich, mit zahlreichen Überresten aus dem Ersten Weltkrieg. Wer sich für Geschichte interessiert, findet an der Straße von Vermiglio außerdem Forte Strino, die am besten erhaltene Festung der Gegend.'
   }
 },
 {
@@ -632,7 +835,11 @@ export const guestGuideActivities = [
   tags: ['easy_hikes', 'adventure', 'relax'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/le-case-volanti-pejo',
+  website: {
+      it: 'https://www.visitvaldisole.it/le-case-volanti-pejo',
+      en: 'https://www.visitvaldisole.it/en/pages/case-volanti-pejo-en',
+      de: 'https://www.visitvaldisole.it/de/seiten/case-volanti-pejo-de',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pejo+Kinderland+Tarlenta',
   description: {
     it: 'Un percorso nel bosco pensato soprattutto per le famiglie, con cinque casette sospese tra i larici e piccoli giochi e attività lungo il sentiero. Si raggiunge comodamente con la telecabina da Peio Fonti fino a Tarlenta e il giro richiede circa 2-3 ore senza dislivelli impegnativi.',
@@ -649,7 +856,11 @@ export const guestGuideActivities = [
   tags: ['adventure'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/bike-park-val-di-sole',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/bike-park-val-di-sole',
+      en: 'https://www.visitvaldisole.it/en/val-di-sole-bike-park',
+      de: 'https://www.visitvaldisole.it/de/bike-park-val-di-sole',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Daolasa+Bike+Park+Val+di+Sole',
   description: {
     it: 'Se ti piace la mountain bike, qui sei nel posto giusto: da Daolasa parte la telecabina che serve il Bike Park Val di Sole, teatro delle gare di Coppa del Mondo. Ci sono quattro trail di diversa difficoltà, compresa la leggendaria Black Snake. È downhill vero: servono tecnica, protezioni e una bici adatta.',
@@ -666,7 +877,11 @@ export const guestGuideActivities = [
   tags: ['easy_hikes', 'relax'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/info/area-faunistica',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/info/area-faunistica',
+      en: 'https://www.visitvaldisole.it/en/info/area-faunistica',
+      de: 'https://www.visitvaldisole.it/de/info/area-faunistica',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Area+Faunistica+Runcal+Peio',
   description: {
     it: 'Una piccola area faunistica del Parco Nazionale dello Stelvio dove puoi osservare da vicino soprattutto cervi e caprioli. Si trova tra Peio Fonti e Peio Paese e si raggiunge anche con una breve passeggiata: una bella idea per famiglie o per una giornata più tranquilla.',
@@ -680,15 +895,19 @@ export const guestGuideActivities = [
   location: 'Val di Rabbi',
   coordinates: { lat: 46.425, lng: 10.851 },
   season: 'summer',
-  tags: ['challenging_hikes', 'high_altitude', 'typical_food'],
+  tags: ['challenging_hikes','typical_food'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/activity/malgamaleda_baitforborida-38697',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/activity/malgamaleda_baitforborida-38697',
+      en: 'https://www.visitvaldisole.it/en/activity/malgamaleda_baitforborida-38697',
+      de: 'https://www.visitvaldisole.it/de/activity/malgamaleda_baitforborida-38697',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Malga+Maleda+Alta+Rabbi',
   description: {
-    it: 'Una delle valli laterali più belle e tranquille della Val di Rabbi. Il sentiero sale tra boschi, pascoli, ruscelli e cascate fino a Malga Maleda Alta, a oltre 2000 metri, con grandi panorami sul gruppo dell’Ortles-Cevedale. È una camminata vera, ma il posto ripaga ampiamente la fatica.',
-    en: 'One of the most beautiful and peaceful side valleys of Val di Rabbi. The trail climbs through woods, pastures, streams and waterfalls to Malga Maleda Alta, above 2,000 metres, with wide views over the Ortles-Cevedale group. It is a proper hike, but the scenery easily rewards the effort.',
-    de: 'Eines der schönsten und ruhigsten Seitentäler des Val di Rabbi. Der Weg führt durch Wälder, Almwiesen, Bäche und Wasserfälle hinauf zur Malga Maleda Alta auf über 2.000 Metern, mit weitem Blick auf die Ortler-Cevedale-Gruppe. Eine richtige Wanderung, deren Landschaft die Mühe mehr als belohnt.'
+    it: 'Una delle valli laterali più belle e tranquille della Val di Rabbi. Il sentiero sale tra boschi, pascoli, ruscelli e cascate fino a Malga Maleda Alta, a oltre 2000 metri. È una camminata vera, ma il posto ripaga ampiamente la fatica.',
+    en: 'One of the most beautiful and peaceful side valleys of Val di Rabbi. The trail climbs through woods, pastures, streams and waterfalls to Malga Maleda Alta, above 2,000 metres. It is a proper hike, but the scenery easily rewards the effort.',
+    de: 'Eines der schönsten und ruhigsten Seitentäler des Val di Rabbi. Der Weg führt durch Wälder, Almwiesen, Bäche und Wasserfälle hinauf zur Malga Maleda Alta auf über 2.000 Metern. Eine richtige Wanderung, deren Landschaft die Mühe mehr als belohnt.'
   }
 },
 {
@@ -700,7 +919,11 @@ export const guestGuideActivities = [
   tags: ['relax', 'rain'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.acquacentermale.com/',
+  website: {
+      it: 'https://www.acquacentermale.com/',
+      en: 'https://www.acquacentermale.com/',
+      de: 'https://www.acquacentermale.com/',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Acquacenter+Val+di+Sole+Male',
   description: {
     it: 'La piscina pubblica di Malé è una soluzione molto comoda quando vuoi rallentare o quando il meteo rovina i programmi. Ci sono una vasca da 25 metri, una piscina relax con idromassaggio e una vasca dedicata ai bambini, tutte al coperto.',
@@ -717,7 +940,11 @@ export const guestGuideActivities = [
     tags: ['easy_hikes', 'high_altitude'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.campigliodolomiti.it/it/landing/photopark/dettagli/sentiero-groste-rifugio-tuckett',
+    website: {
+      it: 'https://www.campigliodolomiti.it/it/landing/photopark/dettagli/sentiero-groste-rifugio-tuckett',
+      en: 'https://www.campigliodolomiti.it/en/landing/photopark/dettagli/sentiero-groste-rifugio-tuckett',
+      de: 'https://www.campigliodolomiti.it/de/landing/photopark/dettagli/sentiero-groste-rifugio-tuckett',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.191932,10.882039',
     description: {
       it: 'Rifugio ai piedi delle grandi pareti centrali delle Dolomiti di Brenta. Il collegamento dal Grostè è una splendida camminata in quota relativamente accessibile, pur restando un ambiente di montagna vero.',
@@ -734,7 +961,11 @@ export const guestGuideActivities = [
     tags: ['lakes', 'easy_hikes', 'relax'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.visittrentino.info/it/guida/natura/laghi/lago-di-tovel_md_2273',
+    website: {
+      it: 'https://www.visittrentino.info/it/guida/natura/laghi/lago-di-tovel_md_2273',
+      en: 'https://www.visittrentino.info/en/guide/nature/lakes/lake-tovel_md_2273',
+      de: 'https://www.visittrentino.info/de/guide/natur/seen/tovelsee_md_2273',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.2604138,10.9489099',
     description: {
       it: 'Grande lago naturale ai piedi delle Dolomiti di Brenta, fuori dalla Val di Sole ma abbastanza vicino per una gita in giornata. In estate accessi, parcheggi e navette sono regolati: meglio controllare il sito del Parco prima di partire.',
@@ -751,12 +982,79 @@ export const guestGuideActivities = [
   tags: ['easy_hikes', 'relax'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/outdoor/scegli-la-tua-avventura/ciaspole-e-passeggiate',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/outdoor/scegli-la-tua-avventura/ciaspole-e-passeggiate',
+      en: 'https://www.visitvaldisole.it/en/snowshoeing-and-walks',
+      de: 'https://www.visitvaldisole.it/de/schneeschuhwanderungen',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Val+di+Sole',
   description: {
     it: 'Quando la valle è coperta di neve, le ciaspole sono uno dei modi più belli per viverla lontano dalle piste. Ci sono itinerari facili tra boschi e masi, passeggiate verso malghe e percorsi più lunghi in quota. Nel link trovi una raccolta di itinerari e informazioni aggiornate: scegli sempre il percorso in base alle condizioni della neve e alla tua esperienza.',
     en: 'When snow covers the valley, snowshoeing is one of the best ways to explore it away from the ski slopes. There are easy routes through woods and traditional farmhouses, walks to alpine huts and longer high-altitude itineraries. The link includes a selection of routes and updated information: always choose according to snow conditions and your experience.',
     de: 'Wenn Schnee das Tal bedeckt, gehören Schneeschuhwanderungen zu den schönsten Möglichkeiten, die Landschaft abseits der Skipisten zu entdecken. Es gibt leichte Wege durch Wälder und Höfe, Touren zu Almen und längere Routen in höheren Lagen. Über den Link findest du verschiedene Touren und aktuelle Informationen – wähle die Strecke immer passend zu Schneelage und Erfahrung.'
+  }
+},
+{
+  id: 'skiarea-campiglio-dolomiti-brenta',
+  name: 'Skiarea Campiglio Dolomiti di Brenta',
+  location: 'Folgarida-Marilleva / Madonna di Campiglio / Pinzolo',
+  coordinates: null,
+  season: 'winter',
+  tags: ['ski_snowboard'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: {
+      it: 'https://www.visitvaldisole.it/it/ski-area-campiglio-dolomiti-di-brenta-val-di-sole-val-rendena',
+      en: 'https://www.visitvaldisole.it/en/campiglio-dolomiti-di-brenta-val-di-sole-val-rendena-ski-area',
+      de: 'https://www.visitvaldisole.it/de/skigebiet-campiglio-dolomiti-di-brenta-val-di-sole-val-rendena',
+    },
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Skiarea+Campiglio+Dolomiti+di+Brenta',
+  description: {
+    it: 'La grande skiarea collegata sci ai piedi tra Folgarida-Marilleva, Madonna di Campiglio e Pinzolo: 156 km di piste, 58 impianti e 4 snowpark. Da Casa Tiziana puoi entrare comodamente nel comprensorio dal lato Val di Sole. Se vuoi cambiare zona durante la vacanza, lo skipass SuperSkirama permette di sciare anche a Pejo3000 e Pontedilegno-Tonale, oltre alle altre località del circuito.',
+    en: 'The huge ski area linking Folgarida-Marilleva, Madonna di Campiglio and Pinzolo entirely on skis: 156 km of slopes, 58 lifts and 4 snowparks. From Casa Tiziana you can easily enter the ski area from the Val di Sole side. If you want to explore different resorts during your stay, the SuperSkirama ski pass also covers Pejo3000 and Pontedilegno-Tonale, as well as the other resorts in the circuit.',
+    de: 'Das große zusammenhängende Skigebiet zwischen Folgarida-Marilleva, Madonna di Campiglio und Pinzolo: 156 Pistenkilometer, 58 Liftanlagen und 4 Snowparks. Von Casa Tiziana erreichst du das Skigebiet bequem von der Val-di-Sole-Seite. Wenn du während des Urlaubs auch andere Gebiete ausprobieren möchtest, gilt der SuperSkirama-Skipass außerdem in Pejo3000 und Pontedilegno-Tonale sowie in den weiteren Skigebieten des Verbunds.'
+  }
+},
+{
+  id: 'skiarea-pejo3000',
+  name: 'Skiarea Pejo3000',
+  location: 'Peio',
+  coordinates: null,
+  season: 'winter',
+  tags: ['ski_snowboard'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: {
+      it: 'https://www.visitvaldisole.it/it/ski-area-pejo3000',
+      en: 'https://www.visitvaldisole.it/en/pejo3000-ski-area',
+      de: 'https://www.visitvaldisole.it/de/skigebiet-pejo3000',
+    },
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pejo3000+Peio+Fonti',
+  description: {
+    it: 'La più piccola delle tre skiaree della Val di Sole, ma anche una delle più particolari: 20 km di piste e 7 impianti nel Parco Nazionale dello Stelvio, con la funivia che porta fino a 3000 metri. È una bella alternativa per una giornata di sci più tranquilla, con piste adatte sia alle famiglie sia a chi cerca qualcosa di più impegnativo.',
+    en: 'The smallest of Val di Sole’s three ski areas, but also one of the most distinctive: 20 km of slopes and 7 lifts inside Stelvio National Park, with the cable car reaching 3,000 metres. A great alternative for a quieter ski day, with slopes for families as well as more experienced skiers.',
+    de: 'Das kleinste der drei Skigebiete im Val di Sole, aber auch eines der besonderen: 20 Pistenkilometer und 7 Liftanlagen mitten im Nationalpark Stilfserjoch, mit einer Seilbahn bis auf 3.000 Meter. Eine schöne Alternative für einen ruhigeren Skitag, mit Pisten für Familien ebenso wie für erfahrenere Skifahrer.'
+  }
+},
+{
+  id: 'skiarea-pontedilegno-tonale',
+  name: 'Skiarea Pontedilegno-Tonale',
+  location: 'Passo Tonale / Ponte di Legno',
+  coordinates: null,
+  season: 'winter',
+  tags: ['ski_snowboard'],
+  bookingRecommended: false,
+  driveMinutes: null,
+  website: {
+      it: 'https://www.visitvaldisole.it/it/ski-area-pontedilegno-tonale',
+      en: 'https://www.visitvaldisole.it/en/pontedilegno-tonale-ski-area',
+      de: 'https://www.visitvaldisole.it/de/skigebiet-pontedilegno-tonale',
+    },
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Skiarea+Pontedilegno+Tonale',
+  description: {
+    it: 'Una skiarea molto varia tra Trentino e Lombardia, con 100 km di piste e 30 impianti che salgono fino ai 3000 metri del Ghiacciaio Presena. Dal Tonale puoi sciare fino a Ponte di Legno e Temù, con piste aperte in genere per una stagione molto lunga e tante possibilità anche per snowboard e freeride.',
+    en: 'A very varied ski area between Trentino and Lombardy, with 100 km of slopes and 30 lifts reaching the 3,000 metres of the Presena Glacier. From Passo Tonale you can ski all the way to Ponte di Legno and Temù, with a typically long season and plenty of options for snowboarding and freeriding too.',
+    de: 'Ein sehr abwechslungsreiches Skigebiet zwischen Trentino und Lombardei mit 100 Pistenkilometern und 30 Liftanlagen bis hinauf auf 3.000 Meter zum Presena-Gletscher. Vom Passo Tonale kannst du bis Ponte di Legno und Temù fahren; dazu kommen eine meist sehr lange Saison und viele Möglichkeiten für Snowboard und Freeride.'
   }
 },
 {
@@ -768,7 +1066,11 @@ export const guestGuideActivities = [
   tags: ['adventure', 'ski_snowboard', 'high_altitude'],
   bookingRecommended: true,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/freeride',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/freeride',
+      en: 'https://www.visitvaldisole.it/en/freeride',
+      de: 'https://www.visitvaldisole.it/de/freeride',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Passo+del+Tonale+Presena',
   description: {
     it: 'Il Tonale e il Presena sono tra le zone più interessanti per il freeride, con grandi pendii d’alta quota e itinerari fuoripista come la famosa Sgualdrina. È però vera montagna invernale: questa non è un’attività da improvvisare. Se vuoi provarla, fallo con una guida o un maestro esperto di freeride e con tutta l’attrezzatura di sicurezza necessaria.',
@@ -785,7 +1087,11 @@ export const guestGuideActivities = [
   tags: ['adventure'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/fat-bike',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/fat-bike',
+      en: 'https://www.visitvaldisole.it/en/fat-bike',
+      de: 'https://www.visitvaldisole.it/de/fat-bike',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Val+di+Sole+Fat+Bike',
   description: {
     it: 'Se la bici non la vuoi lasciare in garage nemmeno d’inverno, puoi provare una fat bike o una e-fat bike sulle strade e sui percorsi innevati della valle. Le gomme molto larghe lavorano bene sulla neve battuta e rendono l’esperienza completamente diversa dalla MTB estiva. In valle trovi anche noleggi e proposte accompagnate.',
@@ -802,7 +1108,11 @@ export const guestGuideActivities = [
   tags: ['relax'],
   bookingRecommended: false,
   driveMinutes: null,
-  website: 'https://www.visitvaldisole.it/it/info/stadio-del-ghiaccio',
+  website: {
+      it: 'https://www.visitvaldisole.it/it/info/stadio-del-ghiaccio',
+      en: 'https://www.visitvaldisole.it/en/info/stadio-del-ghiaccio',
+      de: 'https://www.visitvaldisole.it/de/info/stadio-del-ghiaccio',
+    },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Stadio+del+Ghiaccio+Male+TN',
   description: {
     it: 'Per una serata diversa o una giornata più tranquilla, a Malé trovi lo Stadio del Ghiaccio con pista artificiale e noleggio pattini. È comodo anche se non hai mai pattinato e, oltre al pattinaggio libero, vengono organizzate attività e corsi. Controlla gli orari prima di andare perché variano durante la stagione.',
@@ -819,7 +1129,11 @@ export const guestGuideActivities = [
     tags: ['easy_hikes', 'rain'],
     bookingRecommended: false,
     driveMinutes: null,
-    website: 'https://www.visitvaldinon.it/it/attivita/il-santuario-di-san-romedio-in-val-di-non',
+    website: {
+      it: 'https://www.visitvaldinon.it/it/attivita/il-santuario-di-san-romedio-in-val-di-non',
+      en: 'https://www.visitvaldinon.it/en/poi/san-romedio-sanctuary-useful-information',
+      de: 'https://www.visitvaldinon.it/de/poi/wallfahrtskirche-san-romedio-nutzliche-informationen',
+    },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=46.3689553,11.1064686',
     description: {
       it: 'Santuario costruito su uno sperone di roccia, formato da piccole chiese sovrapposte e collegato a Sanzeno anche dal famoso sentiero scavato nella roccia. Una gita diversa dalla montagna classica e valida anche quando vuoi inserire qualcosa di culturale.',
