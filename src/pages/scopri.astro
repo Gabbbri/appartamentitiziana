@@ -1,0 +1,20 @@
+---
+const destination = '/';
+---
+
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content={`0;url=${destination}`} />
+    <title>Appartamenti Tiziana</title>
+    <script is:inline define:vars={{ destination }}>
+      window.location.replace(destination);
+    </script>
+  </head>
+  <body>
+    <p>
+      <a href={destination}>Vai ad Appartamenti Tiziana</a>
+    </p>
+  </body>
+</html>
