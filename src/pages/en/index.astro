@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import FeatureStrip from '../../components/FeatureStrip.astro';
+import NewsTeaser from '../../components/NewsTeaser.astro';
 import { site, whatsappUrl } from '../../data/site.js';
 
 const title = 'Appartamenti Tiziana | Holiday apartment in Dimaro, Val di Sole';
@@ -28,7 +29,7 @@ const homePhotos = [
         <p class="hero-lede">Casa Tiziana is in Carciato, in a quiet corner of Dimaro Folgarida. From here you are close to the centre and have the whole Val di Sole ahead of you: hiking, biking, rafting and skiing.</p>
         <div class="hero-actions">
           <a class="pill-button" href="/en/casa-tiziana/">Discover Casa Tiziana →</a>
-          <a class="pill-button ghost" href="/en/availability/">Check availability</a>
+          <a class="pill-button ghost" href="/en/availability/">Ask about availability</a>
         </div>
       </div>
       <div class="hero-place">
@@ -75,8 +76,8 @@ const homePhotos = [
         <div><span>Bike</span><h3>Bike and MTB</h3><p>A cycle path for the whole family, trails and single tracks if you are looking for something more dynamic.</p></div>
       </article>
       <article class="activity-teaser">
-        <img src="/photos/attivita-inverno.webp" alt="Skiers on the slopes in the Dolomites" loading="lazy" />
-        <div><span>Winter</span><h3>Ski and snow</h3><p>156 km of ski-in/ski-out connected slopes between Folgarida-Marilleva, Madonna di Campiglio and Pinzolo.</p></div>
+        <img src="/photos/inverno-val-di-sole-1600.webp" alt="Snow-covered alpine landscape in Trentino" loading="lazy" />
+        <div><span>Winter</span><h3>Ski and snow</h3><p>From Folgarida-Marilleva to the ski area connected with Madonna di Campiglio and Pinzolo.</p></div>
       </article>
     </div>
     <a class="text-link bright-link" href="/en/val-di-sole/">Discover Val di Sole →</a>
@@ -139,6 +140,8 @@ const homePhotos = [
     </div>
     <p class="review-note">The reviews have been translated from the original text.</p>
   </section>
+
+  <NewsTeaser lang="en" />
 
   <section class="section" id="contatto">
     <div class="cta-panel">

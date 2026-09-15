@@ -2,10 +2,10 @@
 const { lang = 'it', alternatePaths = { it: '/', en: '/en/', de: '/de/' } } = Astro.props;
 const base = lang === 'it' ? '' : `/${lang}`;
 const labels = lang === 'de'
-  ? { home:'Home', apartments:'Casa Tiziana', live:'Val di Sole erleben', guide:'Unsere Tipps', availability:'Verfügbarkeit', contact:'Kontakt' }
+  ? { home:'Home', apartments:'Casa Tiziana', live:'Val di Sole erleben', guide:'Unsere Tipps', news:'Neuigkeiten', availability:'Anfragen', contact:'Kontakt' }
   : lang === 'en'
-    ? { home:'Home', apartments:'Casa Tiziana', live:'Experience Val di Sole', guide:'Our tips', availability:'Availability', contact:'Contacts' }
-    : { home:'Home', apartments:'Casa Tiziana', live:'Vivi la Val di Sole', guide:'I nostri consigli', availability:'Disponibilità', contact:'Contatti' };
+    ? { home:'Home', apartments:'Casa Tiziana', live:'Experience Val di Sole', guide:'Our tips', news:'News', availability:'Ask availability', contact:'Contacts' }
+    : { home:'Home', apartments:'Casa Tiziana', live:'Vivi la Val di Sole', guide:'I nostri consigli', news:'Novità', availability:'Richiedi disponibilità', contact:'Contatti' };
 
 const menuRoutes = lang === 'it'
   ? [
@@ -13,12 +13,14 @@ const menuRoutes = lang === 'it'
       ['/appartamenti/casa-tiziana/', labels.apartments],
       ['/cosa-fare/', labels.live],
       ['/guida-ospiti/', labels.guide],
+      ['/novita/', labels.news],
     ]
   : [
       [`${base}/`, labels.home],
       [`${base}/casa-tiziana/`, labels.apartments],
       [`${base}/val-di-sole/`, labels.live],
       [lang === 'de' ? '/de/gaesteguide/' : '/en/guest-guide/', labels.guide],
+      [lang === 'de' ? '/de/neuigkeiten/' : '/en/news/', labels.news],
     ];
 
 const availabilityHref = lang === 'it' ? '/disponibilita/' : `${base}/availability/`;

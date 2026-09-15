@@ -1,0 +1,89 @@
+---
+import { site } from '../data/site.js';
+
+const { lang = 'it' } = Astro.props;
+const copy = lang === 'de'
+  ? {
+      stay: 'Dein Aufenthalt', title: 'Anreise und Abreise eingeben', intro: 'Wenn deine Daten noch nicht genau feststehen, gib einen ungefähren Zeitraum an und sag uns, wie flexibel du bist',
+      arrival: 'Anreise', departure: 'Abreise', guests: 'Gäste', choose: 'Auswählen', one: '1 Person', many: 'Personen',
+      button: 'Verfügbarkeit anfragen →', dateError: 'Die Abreise muss nach der Anreise liegen.',
+      missingError: 'Wähle Reisedaten und Gäste aus.', message: 'Hallo! Ich möchte die Verfügbarkeit von Casa Tiziana für diese Reisedaten prüfen:', from: 'vom', to: 'bis', forGuests: 'für', guest: 'Person', guestsWord: 'Personen',
+    }
+  : lang === 'en'
+    ? {
+        stay: 'Your stay', title: 'Enter arrival and departure', intro: 'If you have not fixed the exact dates yet, leave an approximate period and tell us how flexible you are',
+        arrival: 'Arrival', departure: 'Departure', guests: 'Guests', choose: 'Choose', one: '1 guest', many: 'guests',
+        button: 'Ask about availability →', dateError: 'Departure must be after arrival.',
+        missingError: 'Choose your dates and number of guests.', message: 'Hi! I would like to check Casa Tiziana availability for these dates:', from: 'from', to: 'to', forGuests: 'for', guest: 'guest', guestsWord: 'guests',
+      }
+    : {
+        stay: 'Il tuo soggiorno', title: 'Inserisci arrivo e partenza', intro: 'Se non hai ancora fissato le date precise, lascia il periodo indicativo e indicaci la tua flessibilità',
+        arrival: 'Arrivo', departure: 'Partenza', guests: 'Ospiti', choose: 'Scegli', one: '1 persona', many: 'persone',
+        button: 'Richiedi disponibilità →', dateError: 'La partenza deve essere successiva all’arrivo.',
+        missingError: 'Scegli le date e il numero di persone.', message: 'Ciao! Vorrei controllare la disponibilità di Casa Tiziana per queste date:', from: 'dal', to: 'al', forGuests: 'per', guest: 'persona', guestsWord: 'persone',
+      };
+---
+<div class="availability-demo">
+  <div class="availability-intro">
+    <span class="kicker">{copy.stay}</span>
+    <h2>{copy.title}</h2>
+    <p>{copy.intro}</p>
+  </div>
+  <form class="availability-form" data-whatsapp={site.whatsapp} data-copy={JSON.stringify(copy)} novalidate>
+    <div class="field"><label for={`arrival-${lang}`}>{copy.arrival}</label><input id={`arrival-${lang}`} name="arrival" type="date" required /></div>
+    <div class="field"><label for={`departure-${lang}`}>{copy.departure}</label><input id={`departure-${lang}`} name="departure" type="date" required /></div>
+    <div class="field">
+      <label for={`guests-${lang}`}>{copy.guests}</label>
+      <select id={`guests-${lang}`} name="guests" required>
+        <option value="">{copy.choose}</option>
+        <option value="1">{copy.one}</option>
+        {[2, 3, 4, 5, 6, 7, 8].map((number) => <option value={number}>{number} {copy.many}</option>)}
+      </select>
+    </div>
+    <button class="pill-button dark" type="submit">{copy.button}</button>
+    <p class="form-error" aria-live="polite"></p>
+  </form>
+</div>
+
+<script>
+  const formatDate = (value) => {
+    const [year, month, day] = value.split('-');
+    return `${day}/${month}/${year}`;
+  };
+
+  document.querySelectorAll('.availability-form').forEach((element) => {
+    if (!(element instanceof HTMLFormElement)) return;
+    const arrival = element.elements.namedItem('arrival');
+    const departure = element.elements.namedItem('departure');
+    const guests = element.elements.namedItem('guests');
+    const error = element.querySelector('.form-error');
+    const copy = JSON.parse(element.dataset.copy ?? '{}');
+    const whatsapp = element.dataset.whatsapp;
+    if (!(arrival instanceof HTMLInputElement) || !(departure instanceof HTMLInputElement) || !(guests instanceof HTMLSelectElement) || !whatsapp) return;
+
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    arrival.min = today;
+    departure.min = today;
+    arrival.addEventListener('change', () => {
+      departure.min = arrival.value || today;
+      if (departure.value && departure.value <= arrival.value) departure.value = '';
+    });
+
+    element.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!arrival.value || !departure.value || !guests.value) {
+        if (error) error.textContent = copy.missingError;
+        return;
+      }
+      if (departure.value <= arrival.value) {
+        if (error) error.textContent = copy.dateError;
+        return;
+      }
+      if (error) error.textContent = '';
+      const guestWord = guests.value === '1' ? copy.guest : copy.guestsWord;
+      const message = `${copy.message} ${copy.from} ${formatDate(arrival.value)} ${copy.to} ${formatDate(departure.value)} ${copy.forGuests} ${guests.value} ${guestWord}.`;
+      window.location.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+    });
+  });
+</script>

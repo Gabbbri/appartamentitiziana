@@ -1,22 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SeasonSelector from '../../components/SeasonSelector.astro';
+import ActivitiesIntro from '../../components/ActivitiesIntro.astro';
 
 const alternatePaths = { it: '/cosa-fare/', en: '/en/val-di-sole/', de: '/de/val-di-sole/' };
 
-const officialSites = [
-  { name: 'Visit Val di Sole', description: 'Alles rund ums Val di Sole', href: 'https://www.visitvaldisole.it/de' },
-  { name: 'Visit Val di Pejo', description: 'Peio und Nationalpark Stilfserjoch', href: 'https://www.visitvaldipejo.it/de' },
-  { name: 'Campiglio Dolomiti', description: 'Campiglio und Brenta-Dolomiten', href: 'https://www.campigliodolomiti.it/de' },
-  { name: 'Visit Trentino', description: 'Ideen aus dem ganzen Trentino', href: 'https://www.visittrentino.info/de' },
-];
-
 const activityLinks = {
   hiking: 'https://www.visitvaldisole.it/de/trekking',
-  bike: 'https://www.visitvaldisole.it/de/outdoor/erlebnis-wahlen/radfahren-und-mountainbiken',
+  bike: 'https://www.visitvaldisole.it/de/radfahren-und-mountainbiken',
   rafting: 'https://www.visitvaldisole.it/de/rafting',
   ferrata: 'https://www.visitvaldisole.it/de/andere-aktivitaten',
   food: 'https://www.visitvaldisole.it/de/genuss',
-  winter: 'https://www.visitvaldisole.it/de/skigebiete',
 };
 ---
 <BaseLayout
@@ -32,27 +26,9 @@ const activityLinks = {
     <p class="page-lede">Von Casa Tiziana aus liegt dir das ganze Val di Sole zu Füßen: Wandern, Radfahren, Rafting, Klettern und im Winter Tage im Schnee. Und wenn du es ruhiger angehen möchtest, warten Almen, Berghütten und jede Menge regionale Spezialitäten.</p>
   </header>
 
-  <section class="section experience-resources-section">
-    <div class="experience-resources">
-      <div class="experience-resources-copy">
-        <span class="kicker">Ein paar nützliche Anlaufstellen</span>
-        <h2>Damit du dich besser orientieren kannst</h2>
-        <p>Hier bekommst du einen Überblick darüber, was du im Tal unternehmen kannst. Für Touren, Veranstaltungen, Bergbahnen und aktuelle Informationen sind diese Seiten besonders praktisch.</p>
-      </div>
+  <SeasonSelector lang="de" />
 
-      <div class="experience-resource-links">
-        {officialSites.map((site) => (
-          <a class="experience-resource-link" href={site.href} target="_blank" rel="noopener noreferrer">
-            <span class="experience-resource-text">
-              <strong>{site.name}</strong>
-              <span>{site.description}</span>
-            </span>
-            <span class="experience-resource-arrow" aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+  <ActivitiesIntro lang="de" />
 
   <section class="experience-grid section">
     <a class="experience-card experience-card-link" id="wandern" href={activityLinks.hiking} target="_blank" rel="noopener noreferrer">
@@ -100,12 +76,12 @@ const activityLinks = {
       </div>
     </a>
 
-    <a class="experience-card experience-card-link" id="winter" href={activityLinks.winter} target="_blank" rel="noopener noreferrer">
-      <img src="/photos/attivita-inverno.webp" alt="Skifahrer auf den Pisten in den Dolomiten" loading="lazy" />
+    <a class="experience-card experience-card-link" id="winter" href="/de/winter-val-di-sole/">
+      <img src="/photos/inverno-val-di-sole-1600.webp" alt="Verschneite Alpenlandschaft im Trentino" loading="lazy" />
       <div class="experience-copy">
         <span>06</span><h2>Ski und Winter</h2>
-        <p>Vom Tal aus erreichst du schnell Folgarida-Marilleva und von dort das große Skigebiet mit Verbindung nach Madonna di Campiglio und Pinzolo: 156 km zum Skifahren, Snowboarden oder einfach für einen Tag im Schnee.</p>
-        <span class="experience-more">Mehr auf Visit Val di Sole ↗</span>
+        <p>Vom Tal aus erreichst du Folgarida-Marilleva und von dort das große Skigebiet mit Verbindung nach Madonna di Campiglio und Pinzolo – zum Skifahren, Snowboarden oder einfach für einen Tag im Schnee.</p>
+        <span class="experience-more">Winter im Val di Sole erleben →</span>
       </div>
     </a>
   </section>
@@ -141,17 +117,6 @@ const activityLinks = {
   </section>
 
   <style>
-    .experience-resources-section { padding-top: 12px; padding-bottom: 48px; background: white; }
-    .experience-resources { display: grid; grid-template-columns: minmax(240px, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 72px); max-width: 1400px; margin: 0 auto; align-items: start; }
-    .experience-resources-copy h2 { margin: 14px 0 12px; max-width: 560px; font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1.04; letter-spacing: -.045em; }
-    .experience-resources-copy p { max-width: 620px; margin: 0; color: var(--muted); line-height: 1.6; }
-    .experience-resource-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .experience-resource-link { display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 88px; padding: 17px 18px; border: 1.5px solid rgba(92, 151, 119, .46); border-radius: 16px; background: #fbfcf8; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
-    .experience-resource-link:hover { transform: translateY(-2px); background: #f2f6eb; border-color: rgba(92, 151, 119, .72); }
-    .experience-resource-text { display: grid; gap: 4px; }
-    .experience-resource-text strong { color: var(--forest); font-size: .94rem; }
-    .experience-resource-text span { color: var(--muted); font-size: .75rem; line-height: 1.35; }
-    .experience-resource-arrow { flex: 0 0 auto; color: var(--forest); font-size: 1rem; font-weight: 900; }
     .experience-card-link { color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
     .experience-card-link:hover { transform: translateY(-3px); }
     .experience-more { display: inline-block; margin-top: 16px; color: white; font-size: .72rem; font-weight: 850; letter-spacing: .02em; }
@@ -168,10 +133,6 @@ const activityLinks = {
     .guide-promo-panel h2 { margin: 16px 0 0; font-size: clamp(2rem, 4vw, 4rem); line-height: .98; letter-spacing: -.055em; }
     .guide-promo-panel p { max-width: 640px; margin: 0 0 24px; font-size: 1.06rem; line-height: 1.6; }
     @media (max-width: 760px) {
-      .experience-resources-section { padding-top: 0; padding-bottom: 34px; }
-      .experience-resources { grid-template-columns: 1fr; gap: 22px; }
-      .experience-resource-links { grid-template-columns: 1fr; }
-      .experience-resource-link { min-height: 76px; padding: 14px 16px; }
       .events-highlight { grid-template-columns: 1fr; gap: 20px; align-items: start; }
       .events-highlight-cta { justify-self: start; }
       .guide-promo-panel { grid-template-columns: 1fr; }

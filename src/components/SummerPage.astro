@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const { lang, copy } = Astro.props;
+const alternatePaths = { it: '/estate-val-di-sole/', en: '/en/summer-val-di-sole/', de: '/de/sommer-val-di-sole/' };
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: copy.title,
+  description: copy.description,
+  url: `https://www.appartamentitiziana.it${copy.canonicalPath}`,
+  inLanguage: lang,
+  about: { '@type': 'TouristDestination', name: 'Val di Sole' },
+};
+---
+<BaseLayout {lang} title={copy.title} description={copy.description} image="/photos/estate-val-di-sole-1600.webp" {alternatePaths} {schema} canonicalPath={copy.canonicalPath}>
+  <header class="page-hero summer-page-hero">
+    <span class="kicker">{copy.hero.kicker}</span>
+    <h1 class="page-title">{copy.hero.title}</h1>
+    <p class="page-lede">{copy.hero.lede}</p>
+  </header>
+
+  <section class="summer-cover" aria-label={copy.coverLabel}>
+    <picture>
+      <source srcset="/photos/estate-val-di-sole-800.webp 800w, /photos/estate-val-di-sole-1600.webp 1600w" sizes="100vw" type="image/webp" />
+      <img src="/photos/estate-val-di-sole-1600.webp" alt={copy.coverAlt} width="1600" height="900" fetchpriority="high" />
+    </picture>
+  </section>
+
+  <section class="section summer-story">
+    <div class="section-head">
+      <div><span class="kicker">{copy.walks.kicker}</span><h2>{copy.walks.title}</h2></div>
+      <div>
+        <p>{copy.walks.text}</p>
+        <a class="text-link" href={copy.walks.href} target="_blank" rel="noopener noreferrer">{copy.walks.link} ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream summer-story">
+    <div class="section-head">
+      <div><span class="kicker">{copy.action.kicker}</span><h2>{copy.action.title}</h2></div>
+      <div>
+        <p>{copy.action.text}</p>
+        <div class="summer-inline-links">
+          <a class="text-link" href={copy.action.bikeHref} target="_blank" rel="noopener noreferrer">{copy.action.bikeLink} ↗</a>
+          <a class="text-link" href={copy.action.raftingHref} target="_blank" rel="noopener noreferrer">{copy.action.raftingLink} ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="summer-home-story">
+    <div class="summer-home-image">
+      <picture>
+        <source srcset="/photos/Carciato/webp/Esterno2-760.webp 760w, /photos/Carciato/webp/Esterno2-1520.webp 1520w" sizes="(max-width: 900px) 100vw, 50vw" type="image/webp" />
+        <img src="/photos/Carciato/webp/Esterno2-1520.webp" alt={copy.home.imageAlt} width="1520" height="1330" loading="lazy" />
+      </picture>
+    </div>
+    <div class="summer-home-copy">
+      <span class="kicker">{copy.home.kicker}</span>
+      <h2>{copy.home.title}</h2>
+      <p>{copy.home.text}</p>
+      <p>{copy.home.text2}</p>
+      <a class="text-link" href={copy.home.href}>{copy.home.link} →</a>
+    </div>
+  </section>
+
+  <section class="section summer-plan">
+    <div class="summer-plan-intro">
+      <span class="kicker">{copy.card.kicker}</span>
+      <h2>{copy.card.title}</h2>
+      <p>{copy.card.text}</p>
+    </div>
+    <div class="summer-links">
+      {copy.card.links.map((link) => (
+        <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}>
+          <span>{link.label}</span><strong>{link.detail} {link.external ? '↗' : '→'}</strong>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta-panel">
+      <div><span class="kicker">Casa Tiziana</span><h2>{copy.cta.title}</h2></div>
+      <div class="cta-actions">
+        <p>{copy.cta.text}</p>
+        <a class="pill-button dark" href={copy.cta.availabilityHref}>{copy.cta.availability} →</a>
+        <a class="pill-button ghost" href={copy.home.href}>{copy.cta.apartment}</a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .summer-page-hero { background: transparent; padding-bottom: 48px; }
+    .summer-page-hero .page-title { max-width: 15ch; }
+    .summer-cover { margin: 0 clamp(12px, 3vw, 44px); height: min(72vh, 760px); min-height: 470px; border-radius: clamp(22px, 3vw, 40px); overflow: hidden; background: var(--forest); }
+    .summer-cover picture, .summer-cover img { width: 100%; height: 100%; }
+    .summer-cover img { object-fit: cover; }
+    .summer-story .section-head { margin-bottom: 0; }
+    .summer-story .section-head > div:last-child { display: grid; gap: 18px; }
+    .summer-story .section-head p { margin: 0; }
+    .summer-inline-links { display: flex; flex-wrap: wrap; gap: 18px 30px; }
+    .summer-inline-links .text-link { margin-top: 0; }
+    .summer-home-story { display: grid; grid-template-columns: 1fr 1fr; background: white; }
+    .summer-home-image { min-height: 650px; overflow: hidden; }
+    .summer-home-image picture, .summer-home-image img { width: 100%; height: 100%; }
+    .summer-home-image img { object-fit: cover; }
+    .summer-home-copy { align-self: center; padding: clamp(56px, 8vw, 120px); }
+    .summer-home-copy h2 { margin: 18px 0 26px; font-size: clamp(2.5rem, 4.7vw, 5rem); line-height: .96; letter-spacing: -.06em; }
+    .summer-home-copy p { max-width: 58ch; color: #3d4a46; line-height: 1.72; }
+    .summer-plan { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(36px, 8vw, 110px); align-items: start; background: var(--cream); }
+    .summer-plan-intro h2 { margin: 18px 0; font-size: clamp(2.4rem, 4.6vw, 4.8rem); line-height: .96; letter-spacing: -.06em; }
+    .summer-plan-intro p { max-width: 54ch; color: var(--muted); line-height: 1.65; }
+    .summer-links { display: grid; gap: 12px; }
+    .summer-links a { display: flex; justify-content: space-between; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .summer-links a:first-child { border-top: 1px solid var(--line); }
+    .summer-links span { color: var(--muted); }
+    .summer-links strong { text-align: right; color: var(--forest); }
+    @media (max-width: 900px) { .summer-home-story, .summer-plan { grid-template-columns: 1fr; } .summer-home-image { min-height: 460px; } }
+    @media (max-width: 620px) { .summer-cover { min-height: 430px; } .summer-cover img { object-position: 52% center; } .summer-home-image { min-height: 340px; } .summer-home-copy { padding: 56px 18px 72px; } .summer-links a { display: grid; gap: 7px; } .summer-links strong { text-align: left; } }
+  </style>
+</BaseLayout>

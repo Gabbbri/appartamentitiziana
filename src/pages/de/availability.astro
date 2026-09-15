@@ -1,27 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { whatsappUrl } from '../../data/site.js';
+import AvailabilityRequest from '../../components/AvailabilityRequest.astro';
 const alternatePaths = { it: '/disponibilita/', en: '/en/availability/', de: '/de/availability/' };
 ---
-<BaseLayout lang="de" title="Verfügbarkeit Casa Tiziana | Appartamenti Tiziana" description="Prüfe die Reisedaten für Casa Tiziana in Dimaro, Val di Sole, und frage direkt nach Verfügbarkeit und Preis für deinen Aufenthalt." {alternatePaths} canonicalPath="/de/availability/">
+<BaseLayout lang="de" title="Verfügbarkeit Casa Tiziana | Appartamenti Tiziana" description="Frage die Verfügbarkeit von Casa Tiziana in Dimaro, Val di Sole, an und erkundige dich direkt nach dem Preis für deinen Aufenthalt." {alternatePaths} canonicalPath="/de/availability/">
   <header class="page-hero availability-hero">
     <span class="kicker">Casa Tiziana · Val di Sole</span>
     <h1 class="page-title">Finde die passenden Daten für deinen Aufenthalt</h1>
-    <p class="page-lede">Wähle deine Reisedaten und prüfe Verfügbarkeit und Preise für deinen Urlaub.</p>
+    <p class="page-lede">Wähle deine Reisedaten und frage Verfügbarkeit und Preise für deinen Urlaub an.</p>
   </header>
-
-  <section class="section availability-section">
-    <div class="availability-demo">
-      <div class="availability-intro">
-        <span class="kicker">Dein Aufenthalt</span>
-        <h2>Anreise und Abreise eingeben</h2>
-        <p>Wenn deine Daten noch nicht genau feststehen, gib einen ungefähren Zeitraum an und sag uns, wie flexibel du bist</p>
-      </div>
-      <form>
-        <div class="field"><label for="arrivo">Anreise</label><input id="arrivo" type="date" /></div>
-        <div class="field"><label for="partenza">Abreise</label><input id="partenza" type="date" /></div>
-        <a class="pill-button dark" href={whatsappUrl('Hallo! Ich möchte die Verfügbarkeit von Casa Tiziana für diese Reisedaten prüfen: ')}>Verfügbarkeit anfragen →</a>
-      </form>
-    </div>
-  </section>
+  <section class="section availability-section"><AvailabilityRequest lang="de" /></section>
 </BaseLayout>

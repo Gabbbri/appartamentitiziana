@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import FeatureStrip from '../../components/FeatureStrip.astro';
+import NewsTeaser from '../../components/NewsTeaser.astro';
 import { site, whatsappUrl } from '../../data/site.js';
 
 const title = 'Appartamenti Tiziana | Ferienwohnung in Dimaro, Val di Sole';
@@ -28,7 +29,7 @@ const homePhotos = [
         <p class="hero-lede">Casa Tiziana liegt in Carciato, in einer ruhigen Ecke von Dimaro Folgarida. Von hier bist du schnell im Zentrum und hast das ganze Val di Sole vor dir: Wandern, Radfahren, Rafting und Skifahren.</p>
         <div class="hero-actions">
           <a class="pill-button" href="/de/casa-tiziana/">Casa Tiziana entdecken →</a>
-          <a class="pill-button ghost" href="/de/availability/">Verfügbarkeit prüfen</a>
+          <a class="pill-button ghost" href="/de/availability/">Verfügbarkeit anfragen</a>
         </div>
       </div>
       <div class="hero-place">
@@ -75,8 +76,8 @@ const homePhotos = [
         <div><span>Bike</span><h3>Bike und MTB</h3><p>Ein Radweg für die ganze Familie, Trails und Singletrails, wenn du etwas Dynamischeres suchst.</p></div>
       </article>
       <article class="activity-teaser">
-        <img src="/photos/attivita-inverno.webp" alt="Skifahrer auf den Pisten in den Dolomiten" loading="lazy" />
-        <div><span>Winter</span><h3>Ski und Schnee</h3><p>156 km miteinander verbundene Pisten zwischen Folgarida-Marilleva, Madonna di Campiglio und Pinzolo.</p></div>
+        <img src="/photos/inverno-val-di-sole-1600.webp" alt="Verschneite Alpenlandschaft im Trentino" loading="lazy" />
+        <div><span>Winter</span><h3>Ski und Schnee</h3><p>Von Folgarida-Marilleva in das verbundene Skigebiet von Madonna di Campiglio und Pinzolo.</p></div>
       </article>
     </div>
     <a class="text-link bright-link" href="/de/val-di-sole/">Val di Sole entdecken →</a>
@@ -139,6 +140,8 @@ const homePhotos = [
     </div>
     <p class="review-note">Die Bewertungen wurden aus dem Originaltext übersetzt.</p>
   </section>
+
+  <NewsTeaser lang="de" />
 
   <section class="section" id="contatto">
     <div class="cta-panel">

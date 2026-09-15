@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
 import FeatureStrip from '../components/FeatureStrip.astro';
+import NewsTeaser from '../components/NewsTeaser.astro';
 import { site, whatsappUrl } from '../data/site.js';
 
 const title = 'Appartamenti Tiziana | Casa vacanze a Dimaro, Val di Sole';
@@ -28,7 +29,7 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
         <p class="hero-lede">Casa Tiziana è a Carciato, in un angolo tranquillo di Dimaro Folgarida. Da qui sei vicino al centro e hai tutta la Val di Sole davanti: trekking, bici, rafting e sci.</p>
         <div class="hero-actions">
           <a class="pill-button" href="/appartamenti/casa-tiziana/">Scopri Casa Tiziana →</a>
-          <a class="pill-button ghost" href="/disponibilita/">Controlla le disponibilità</a>
+          <a class="pill-button ghost" href="/disponibilita/">Richiedi disponibilità</a>
         </div>
       </div>
       <div class="hero-place">
@@ -64,7 +65,7 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
     <div class="activity-teasers">
       <article class="activity-teaser">
         <img src="/photos/attivita-trekking.webp" alt="Trekking nelle Dolomiti del Trentino" loading="lazy" />
-        <div><span>Estate</span><h3>Escursioni</h3><p>Dalle passeggiate piu' facili fino alle giornate in quota tra laghi, boschi e rifugi.</p></div>
+        <div><span>Estate</span><h3>Escursioni</h3><p>Dalle passeggiate più facili fino alle giornate in quota tra laghi, boschi e rifugi.</p></div>
       </article>
       <article class="activity-teaser">
         <img src="/photos/attivita-rafting.webp" alt="Rafting su un fiume di montagna" loading="lazy" />
@@ -75,8 +76,8 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
         <div><span>Bike</span><h3>Bici e MTB</h3><p>Ciclabile per tutta la famiglia, sentieri e trail se cerchi qualcosa di più dinamico.</p></div>
       </article>
       <article class="activity-teaser">
-        <img src="/photos/attivita-inverno.webp" alt="Sciatori sulle piste delle Dolomiti" loading="lazy" />
-        <div><span>Inverno</span><h3>Sci e neve</h3><p>156 km di piste collegate sci ai piedi tra Folgarida-Marilleva, Madonna di Campiglio e Pinzolo.</p></div>
+        <img src="/photos/inverno-val-di-sole-1600.webp" alt="Paesaggio alpino innevato in Trentino" loading="lazy" />
+        <div><span>Inverno</span><h3>Sci e neve</h3><p>Da Folgarida-Marilleva al comprensorio collegato con Madonna di Campiglio e Pinzolo.</p></div>
       </article>
     </div>
     <a class="text-link bright-link" href="/cosa-fare/">Scopri la Val di Sole →</a>
@@ -140,9 +141,11 @@ const alternatePaths = { it: '/', en: '/en/', de: '/de/' };
     <p class="review-note">Le recensioni sono riportate mantenendo il testo originale.</p>
   </section>
 
+  <NewsTeaser lang="it" />
+
   <section class="section" id="contatto">
     <div class="cta-panel">
-      <div><span class="kicker">Contatto diretto</span><h2>Hai gia' in mente quando partire?</h2></div>
+      <div><span class="kicker">Contatto diretto</span><h2>Hai già in mente quando partire?</h2></div>
       <div class="cta-actions">
         <p>Lasciaci le date e quante persone sarete per sapere subito se Casa Tiziana è disponibile.</p>
         <a class="pill-button dark" href={whatsappUrl('Ciao! Vorrei sapere se Casa Tiziana è disponibile nelle mie date.')}>Scrivici su WhatsApp →</a>

@@ -1,73 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { whatsappUrl } from '../data/site.js';
+import AvailabilityRequest from '../components/AvailabilityRequest.astro';
 const alternatePaths = { it: '/disponibilita/', en: '/en/availability/', de: '/de/availability/' };
 ---
-<BaseLayout title="Disponibilità Casa Tiziana | Appartamenti Tiziana" description="Controlla le date per Casa Tiziana a Dimaro, Val di Sole, e chiedi direttamente disponibilità e prezzo per il tuo soggiorno." {alternatePaths}>
+<BaseLayout title="Richiedi disponibilità Casa Tiziana | Appartamenti Tiziana" description="Richiedi disponibilità per Casa Tiziana a Dimaro, Val di Sole, e chiedi direttamente disponibilità e prezzo per il tuo soggiorno." {alternatePaths}>
   <header class="page-hero availability-hero">
     <span class="kicker">Casa Tiziana · Val di Sole</span>
     <h1 class="page-title">Trova le date giuste per il tuo soggiorno</h1>
-    <p class="page-lede">Scegli le date e controlla disponibilità e prezzi per la tua vacanza.</p>
+    <p class="page-lede">Scegli le date e richiedi disponibilità e prezzi per la tua vacanza.</p>
   </header>
-
-  <section class="section availability-section">
-    <div class="availability-demo">
-      <div class="availability-intro">
-        <span class="kicker">Il tuo soggiorno</span>
-        <h2>Inserisci arrivo e partenza</h2>
-        <p>Se non hai ancora fissato le date precise, lascia il periodo indicativo e indicaci la tua flessibilita'</p>
-      </div>
-      <form>
-        <div class="field"><label for="arrivo">Arrivo</label><input id="arrivo" type="date" /></div>
-        <div class="field"><label for="partenza">Partenza</label><input id="partenza" type="date" /></div>
-        <a
-          id="whatsapp-availability"
-          class="pill-button dark"
-          href={whatsappUrl('Ciao! Vorrei controllare la disponibilità di Casa Tiziana per queste date: ')}
-        >
-          Chiedi disponibilità →
-        </a>
-      </form>
-    </div>
-  </section>
-
-  <script>
-    const arrivo = document.querySelector('#arrivo');
-    const partenza = document.querySelector('#partenza');
-    const whatsappLink = document.querySelector('#whatsapp-availability');
-
-    const formatDate = (value) => {
-      if (!value) return '';
-      const [year, month, day] = value.split('-');
-      return `${day}/${month}/${year}`;
-    };
-
-    const updateWhatsappLink = () => {
-      if (!(arrivo instanceof HTMLInputElement)) return;
-      if (!(partenza instanceof HTMLInputElement)) return;
-      if (!(whatsappLink instanceof HTMLAnchorElement)) return;
-
-      let message = 'Ciao! Vorrei controllare la disponibilità di Casa Tiziana';
-
-      if (arrivo.value && partenza.value) {
-        message += ` dal ${formatDate(arrivo.value)} al ${formatDate(partenza.value)}.`;
-      } else if (arrivo.value) {
-        message += ` con arrivo il ${formatDate(arrivo.value)}.`;
-      } else if (partenza.value) {
-        message += ` con partenza il ${formatDate(partenza.value)}.`;
-      } else {
-        message += ' per queste date:';
-      }
-
-      const url = new URL(whatsappLink.href);
-      url.searchParams.set('text', message);
-      whatsappLink.href = url.toString();
-    };
-
-    arrivo?.addEventListener('change', updateWhatsappLink);
-    partenza?.addEventListener('change', updateWhatsappLink);
-    whatsappLink?.addEventListener('click', updateWhatsappLink);
-
-    updateWhatsappLink();
-  </script>
+  <section class="section availability-section"><AvailabilityRequest lang="it" /></section>
 </BaseLayout>

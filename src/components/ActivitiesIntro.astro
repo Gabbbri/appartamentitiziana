@@ -1,0 +1,35 @@
+---
+const { lang = 'it' } = Astro.props;
+const copy = lang === 'de'
+  ? {
+      kicker: 'Aktivitäten im Val di Sole',
+      title: 'Worauf hast du Lust?',
+      text: 'Ein Tag auf den Wanderwegen, eine Raftingtour auf dem Noce, eine Runde mit dem Rad oder Ski an den Füßen: Hier findest du Ideen für deinen Urlaub. Such dir aus, was dich neugierig macht, und entdecke mehr darüber.',
+    }
+  : lang === 'en'
+    ? {
+        kicker: 'Activities in Val di Sole',
+        title: 'What would you like to do?',
+        text: 'A day on the trails, a rafting trip on the Noce, a bike ride or time on the slopes: here are a few ways to start exploring. Pick what catches your eye and find out more.',
+      }
+    : {
+        kicker: 'Attività in Val di Sole',
+        title: 'Cosa ti va di fare?',
+        text: 'Una giornata sui sentieri, una discesa sul Noce, un giro in bici o gli sci ai piedi: qui trovi le attività da cui partire. Scegli quella che ti incuriosisce e scopri come viverla in valle.',
+      };
+---
+<section class="section activities-intro">
+  <div class="activities-intro-content">
+    <div><span class="kicker">{copy.kicker}</span><h2>{copy.title}</h2></div>
+    <p>{copy.text}</p>
+  </div>
+  <style>
+    .activities-intro { padding-top: clamp(68px, 8vw, 110px); padding-bottom: clamp(68px, 8vw, 110px); background: var(--cream); }
+    .activities-intro-content { display: grid; grid-template-columns: .8fr 1.2fr; gap: 7vw; align-items: end; }
+    .activities-intro h2 { margin: 15px 0 0; font-size: clamp(2.4rem, 4.8vw, 5rem); line-height: .95; letter-spacing: -.06em; }
+    .activities-intro p { max-width: 680px; margin: 0; color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.62; }
+    @media (max-width: 800px) {
+      .activities-intro-content { grid-template-columns: 1fr; align-items: start; gap: 22px; }
+    }
+  </style>
+</section>

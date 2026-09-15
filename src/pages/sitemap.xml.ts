@@ -12,11 +12,20 @@ const groups = [
   },
   {
     it: '/cosa-fare/', en: '/en/val-di-sole/', de: '/de/val-di-sole/',
-    images: ['/photos/attivita-trekking.webp', '/photos/attivita-bike.webp', '/photos/attivita-rafting.webp', '/photos/attivita-inverno.webp'],
+    images: ['/photos/attivita-trekking.webp', '/photos/attivita-bike.webp', '/photos/attivita-rafting.webp', '/photos/inverno-val-di-sole-1600.webp'],
   },
   { it: '/disponibilita/', en: '/en/availability/', de: '/de/availability/', images: [] },
   { it: '/contatti/', en: '/en/contacts/', de: '/de/contacts/', images: [] },
   { it: '/guida-ospiti/', en: '/en/guest-guide/', de: '/de/gaesteguide/', images: [] },
+  { it: '/novita/', en: '/en/news/', de: '/de/neuigkeiten/', images: [] },
+  {
+    it: '/inverno-val-di-sole/', en: '/en/winter-val-di-sole/', de: '/de/winter-val-di-sole/',
+    images: ['/photos/inverno-val-di-sole-1600.webp', '/photos/Carciato/webp/Soggiorno1-1520.webp'],
+  },
+  {
+    it: '/estate-val-di-sole/', en: '/en/summer-val-di-sole/', de: '/de/sommer-val-di-sole/',
+    images: ['/photos/estate-val-di-sole-1600.webp', '/photos/Carciato/webp/Esterno2-1520.webp'],
+  },
 ];
 
 const escapeXml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');

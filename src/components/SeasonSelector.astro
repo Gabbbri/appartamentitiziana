@@ -1,0 +1,71 @@
+---
+const { lang = 'it' } = Astro.props;
+
+const content = lang === 'de'
+  ? {
+      kicker: 'Zwei Arten, das Tal zu erleben',
+      title: 'Wähle deine Jahreszeit',
+      intro: 'Manche kommen gern im Sommer zurück, um das Tal zu erkunden; andere freuen sich auf die Tage im Schnee. Zwei ganz unterschiedliche Urlaube, mit einem gemeinsamen Ausgangspunkt: Casa Tiziana. Entdecke die Jahreszeit, die zu dir passt.',
+      seasons: [
+        { label: 'Sommer', title: 'Sommer im Val di Sole', text: 'Wandern, Radfahren, Rafting und jeden Tag ein neuer Weg durch das Tal.', href: '/de/sommer-val-di-sole/', image: '/photos/estate-val-di-sole-1600.webp', alt: 'Wanderer in einer sommerlichen Alpenlandschaft im Trentino', cta: 'Den Sommer entdecken' },
+        { label: 'Winter', title: 'Winter im Val di Sole', text: 'Skifahren, Spaziergänge im Schnee und Zeit, um auch abseits der Pisten Neues zu erleben.', href: '/de/winter-val-di-sole/', image: '/photos/inverno-val-di-sole-1600.webp', alt: 'Verschneite Alpenlandschaft im Trentino', cta: 'Den Winter entdecken' },
+      ],
+    }
+  : lang === 'en'
+    ? {
+        kicker: 'Two ways to experience the valley',
+        title: 'Choose your season',
+        intro: 'Some guests love coming back in summer to explore the valley; others look forward to days in the snow. Two different kinds of holiday, with one place to start: Casa Tiziana. Discover the season that suits you.',
+        seasons: [
+          { label: 'Summer', title: 'Summer in Val di Sole', text: 'Hiking, biking, rafting and a different way to explore the valley every day.', href: '/en/summer-val-di-sole/', image: '/photos/estate-val-di-sole-1600.webp', alt: 'Hikers in a summer alpine landscape in Trentino', cta: 'Discover summer' },
+          { label: 'Winter', title: 'Winter in Val di Sole', text: 'Skiing, walks in the snow and plenty to experience beyond the slopes.', href: '/en/winter-val-di-sole/', image: '/photos/inverno-val-di-sole-1600.webp', alt: 'Snow-covered alpine landscape in Trentino', cta: 'Discover winter' },
+        ],
+      }
+    : {
+        kicker: 'Due modi di vivere la valle',
+        title: 'Scegli la tua stagione',
+        intro: 'C’è chi torna volentieri d’estate per esplorare la valle e chi aspetta le giornate sulla neve. Sono vacanze diverse, con un punto di partenza in comune: Casa Tiziana. Scopri la stagione che fa per te.',
+        seasons: [
+          { label: 'Estate', title: 'Estate in Val di Sole', text: 'Sentieri, bici, rafting e un modo diverso di scoprire la valle ogni giorno.', href: '/estate-val-di-sole/', image: '/photos/estate-val-di-sole-1600.webp', alt: 'Escursionisti in un paesaggio alpino estivo in Trentino', cta: 'Scopri l’estate' },
+          { label: 'Inverno', title: 'Inverno in Val di Sole', text: 'Sci, passeggiate sulla neve e tutto quello che puoi vivere anche lontano dalle piste.', href: '/inverno-val-di-sole/', image: '/photos/inverno-val-di-sole-1600.webp', alt: 'Paesaggio alpino innevato in Trentino', cta: 'Scopri l’inverno' },
+        ],
+      };
+---
+<section class="section season-selector">
+  <div class="season-heading">
+    <div><span class="kicker">{content.kicker}</span><h2>{content.title}</h2></div>
+    <p>{content.intro}</p>
+  </div>
+  <div class="season-grid">
+    {content.seasons.map((season) => (
+      <a class="season-card" href={season.href}>
+        <img src={season.image} alt={season.alt} loading="eager" />
+        <div class="season-copy">
+          <span>{season.label}</span><h3>{season.title}</h3><p>{season.text}</p><strong>{season.cta} →</strong>
+        </div>
+      </a>
+    ))}
+  </div>
+  <style>
+    .season-selector { padding-top: 10px; background: white; }
+    .season-heading { display: grid; grid-template-columns: .8fr 1.2fr; gap: 7vw; align-items: end; margin-bottom: 42px; }
+    .season-heading h2 { margin: 15px 0 0; font-size: clamp(2.4rem, 4.8vw, 5rem); line-height: .95; letter-spacing: -.06em; }
+    .season-heading p { max-width: 680px; margin: 0; color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.62; }
+    .season-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .season-card { position: relative; min-height: 500px; overflow: hidden; border-radius: 30px; background: var(--forest); color: white; transition: transform .22s ease, box-shadow .22s ease; }
+    .season-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .season-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
+    .season-card:hover img { transform: scale(1.025); }
+    .season-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,20,16,.92) 0%, rgba(5,20,16,.08) 72%); }
+    .season-copy { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: clamp(26px, 4vw, 44px); }
+    .season-copy > span { color: var(--lime); font-size: .72rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .season-copy h3 { margin: 10px 0 12px; font-size: clamp(2.3rem, 4vw, 4.3rem); line-height: .93; letter-spacing: -.055em; }
+    .season-copy p { max-width: 48ch; margin: 0 0 20px; color: rgba(255,255,255,.82); line-height: 1.55; }
+    .season-copy strong { display: inline-block; border-bottom: 1px solid rgba(255,255,255,.65); padding-bottom: 4px; font-size: .82rem; }
+    @media (max-width: 800px) {
+      .season-heading, .season-grid { grid-template-columns: 1fr; }
+      .season-heading { align-items: start; gap: 22px; }
+      .season-card { min-height: 430px; border-radius: 22px; }
+    }
+  </style>
+</section>

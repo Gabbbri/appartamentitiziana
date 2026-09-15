@@ -1,27 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { whatsappUrl } from '../../data/site.js';
+import AvailabilityRequest from '../../components/AvailabilityRequest.astro';
 const alternatePaths = { it: '/disponibilita/', en: '/en/availability/', de: '/de/availability/' };
 ---
-<BaseLayout lang="en" title="Casa Tiziana availability | Appartamenti Tiziana" description="Check dates for Casa Tiziana in Dimaro, Val di Sole, and ask directly about availability and price for your stay." {alternatePaths} canonicalPath="/en/availability/">
+<BaseLayout lang="en" title="Casa Tiziana availability | Appartamenti Tiziana" description="Ask about availability for Casa Tiziana in Dimaro, Val di Sole, and ask directly about the price for your stay." {alternatePaths} canonicalPath="/en/availability/">
   <header class="page-hero availability-hero">
     <span class="kicker">Casa Tiziana · Val di Sole</span>
     <h1 class="page-title">Find the right dates for your stay</h1>
-    <p class="page-lede">Choose your dates and check availability and prices for your holiday.</p>
+    <p class="page-lede">Choose your dates and ask about availability and prices for your holiday.</p>
   </header>
-
-  <section class="section availability-section">
-    <div class="availability-demo">
-      <div class="availability-intro">
-        <span class="kicker">Your stay</span>
-        <h2>Enter arrival and departure</h2>
-        <p>If you have not fixed the exact dates yet, leave an approximate period and tell us how flexible you are</p>
-      </div>
-      <form>
-        <div class="field"><label for="arrivo">Arrival</label><input id="arrivo" type="date" /></div>
-        <div class="field"><label for="partenza">Departure</label><input id="partenza" type="date" /></div>
-        <a class="pill-button dark" href={whatsappUrl('Hi! I would like to check Casa Tiziana availability for these dates: ')}>Ask about availability →</a>
-      </form>
-    </div>
-  </section>
+  <section class="section availability-section"><AvailabilityRequest lang="en" /></section>
 </BaseLayout>

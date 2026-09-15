@@ -1,15 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SeasonSelector from '../components/SeasonSelector.astro';
+import ActivitiesIntro from '../components/ActivitiesIntro.astro';
 import { whatsappUrl } from '../data/site.js';
 
 const alternatePaths = { it: '/cosa-fare/', en: '/en/val-di-sole/', de: '/de/val-di-sole/' };
-
-const officialSites = [
-  { name: 'Visit Val di Sole', description: 'Tutta la Val di Sole', href: 'https://www.visitvaldisole.it/it' },
-  { name: 'Visit Val di Pejo', description: 'Peio e Parco dello Stelvio', href: 'https://www.visitvaldipejo.it/it' },
-  { name: 'Campiglio Dolomiti', description: 'Campiglio e Dolomiti di Brenta', href: 'https://www.campigliodolomiti.it/it' },
-  { name: 'Visit Trentino', description: 'Idee in tutto il Trentino', href: 'https://www.visittrentino.info/it' },
-];
 
 const activityLinks = {
   escursioni: 'https://www.visitvaldisole.it/it/trekking',
@@ -17,7 +12,6 @@ const activityLinks = {
   rafting: 'https://www.visitvaldisole.it/it/rafting',
   ferrate: 'https://www.visitvaldisole.it/it/attivita-outdoor',
   sapori: 'https://www.visitvaldisole.it/it/gusto',
-  inverno: 'https://www.visitvaldisole.it/it/sci-e-snowboard',
 };
 ---
 <BaseLayout title="Cosa fare in Val di Sole | Escursioni, bici, rafting e sci" description="Vivi la Val di Sole da Dimaro Folgarida: escursioni, bici, rafting sul Noce, arrampicata, sapori del Trentino, sci e inverno." {alternatePaths}>
@@ -27,27 +21,9 @@ const activityLinks = {
     <p class="page-lede">Da Casa Tiziana hai tutta la Val di Sole a portata di mano: escursioni, bici, rafting, arrampicata e, d’inverno, giornate sulla neve. E quando vuoi prendertela con più calma, restano malghe, rifugi e sapori trentini.</p>
   </header>
 
-  <section class="section experience-resources-section">
-    <div class="experience-resources">
-      <div class="experience-resources-copy">
-        <span class="kicker">Qualche riferimento utile</span>
-        <h2>Per orientarti meglio</h2>
-        <p>Qui trovi una panoramica di quello che puoi fare in valle. Per itinerari, eventi, impianti e informazioni aggiornate, questi sono i siti che vale la pena tenere a portata di mano</p>
-      </div>
+  <SeasonSelector lang="it" />
 
-      <div class="experience-resource-links">
-        {officialSites.map((site) => (
-          <a class="experience-resource-link" href={site.href} target="_blank" rel="noopener noreferrer">
-            <span class="experience-resource-text">
-              <strong>{site.name}</strong>
-              <span>{site.description}</span>
-            </span>
-            <span class="experience-resource-arrow" aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+  <ActivitiesIntro lang="it" />
 
   <section class="experience-grid section">
     <a class="experience-card experience-card-link" id="escursioni" href={activityLinks.escursioni} target="_blank" rel="noopener noreferrer">
@@ -95,12 +71,12 @@ const activityLinks = {
       </div>
     </a>
 
-    <a class="experience-card experience-card-link" id="inverno" href={activityLinks.inverno} target="_blank" rel="noopener noreferrer">
-      <img src="/photos/attivita-inverno.webp" alt="Sciatori sulle piste delle Dolomiti" loading="lazy" />
+    <a class="experience-card experience-card-link" id="inverno" href="/inverno-val-di-sole/">
+      <img src="/photos/inverno-val-di-sole-1600.webp" alt="Paesaggio alpino innevato in Trentino" loading="lazy" />
       <div class="experience-copy">
         <span>06</span><h2>Sci e inverno</h2>
-        <p>Da Dimaro raggiungi rapidamente Folgarida-Marilleva e da lì il grande comprensorio collegato con Madonna di Campiglio e Pinzolo. 156 km tra sci, snowboard o semplicemente per una giornata sulla neve.</p>
-        <span class="experience-more">Approfondisci su Visit Val di Sole ↗</span>
+        <p>Da Dimaro raggiungi Folgarida-Marilleva e da lì il comprensorio collegato con Madonna di Campiglio e Pinzolo. Ma l’inverno qui non è fatto soltanto di piste.</p>
+        <span class="experience-more">Vivi l’inverno in Val di Sole →</span>
       </div>
     </a>
   </section>
@@ -137,17 +113,6 @@ const activityLinks = {
 
 
   <style>
-    .experience-resources-section { padding-top: 12px; padding-bottom: 48px; background: white; }
-    .experience-resources { display: grid; grid-template-columns: minmax(240px, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 72px); max-width: 1400px; margin: 0 auto; align-items: start; }
-    .experience-resources-copy h2 { margin: 14px 0 12px; max-width: 560px; font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1.04; letter-spacing: -.045em; }
-    .experience-resources-copy p { max-width: 620px; margin: 0; color: var(--muted); line-height: 1.6; }
-    .experience-resource-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .experience-resource-link { display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 88px; padding: 17px 18px; border: 1.5px solid rgba(92, 151, 119, .46); border-radius: 16px; background: #fbfcf8; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
-    .experience-resource-link:hover { transform: translateY(-2px); background: #f2f6eb; border-color: rgba(92, 151, 119, .72); }
-    .experience-resource-text { display: grid; gap: 4px; }
-    .experience-resource-text strong { color: var(--forest); font-size: .94rem; }
-    .experience-resource-text span { color: var(--muted); font-size: .75rem; line-height: 1.35; }
-    .experience-resource-arrow { flex: 0 0 auto; color: var(--forest); font-size: 1rem; font-weight: 900; }
     .experience-card-link { color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
     .experience-card-link:hover { transform: translateY(-3px); }
     .experience-more { display: inline-block; margin-top: 16px; color: var(--forest-2); font-size: .72rem; font-weight: 850; letter-spacing: .02em; }
@@ -162,10 +127,6 @@ const activityLinks = {
     .guide-promo-panel h2 { margin: 16px 0 0; font-size: clamp(2rem, 4vw, 4rem); line-height: .98; letter-spacing: -.055em; }
     .guide-promo-panel p { max-width: 640px; margin: 0 0 24px; font-size: 1.06rem; line-height: 1.6; }
     @media (max-width: 760px) {
-      .experience-resources-section { padding-top: 0; padding-bottom: 34px; }
-      .experience-resources { grid-template-columns: 1fr; gap: 22px; }
-      .experience-resource-links { grid-template-columns: 1fr; }
-      .experience-resource-link { min-height: 76px; padding: 14px 16px; }
       .events-highlight { grid-template-columns: 1fr; gap: 20px; align-items: start; }
       .events-highlight-cta { justify-self: start; }
       .guide-promo-panel { grid-template-columns: 1fr; }
